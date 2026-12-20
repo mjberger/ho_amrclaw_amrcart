@@ -8,6 +8,7 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic,          &
     use amr_module, only: yperdom, spheredom, xupper, yupper, alloc
     use amr_module, only: outunit, NEEDS_TO_BE_SET, mcapa
     use amr_module, only: newstl, iregsz, jregsz
+    use amr_module, only: RINFINITY
     
     implicit none
 
@@ -40,10 +41,11 @@ subroutine filval(val, mitot, mjtot, dx, dy, level, time,  mic,          &
     real(kind=8) :: get_max_speed
 
    ! FOR DEBUGGING
-    REAL(8), PARAMETER :: NANVAL =  TRANSFER((/ Z'00000000', Z'7FF80000' /),1.0_8)
+   ! REAL(kind=8), PARAMETER :: NANVAL =  TRANSFER((/ Z'00000000', Z'7FF80000' /),1.0_8)
 
     !! DEBUGGING mjb
-    valc = NANVAL
+    !valc = NANVAL  not allowed by compiler now
+    valc = RINFINITY
 
 
     refinement_ratio_x = intratx(level-1)

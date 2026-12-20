@@ -1,4 +1,4 @@
-      subroutine qmslopes(irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,
+      subroutine qmslopes(ncount,irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,
      &                     lstgrd, numHoods,  mioff, mjoff,
      &                     qMerge, nvar, qmx,qmy,qmxx,qmxy,qmyy)
 
@@ -26,11 +26,12 @@
       include "cuserdt.i"
 
       dimension irr(mitot,mjtot), numHoods(mitot,mjtot)
+      dimension ncount(mitot,mjtot)
 
       dimension qMerge(nvar,mitot,mjtot)
-      dimension qmx(nvar,irrsize), qmy(nvar,irrsize)
-      dimension qmxx(nvar,irrsize), qmyy(nvar,irrsize)
-      dimension qmxy(nvar,irrsize)
+      dimension qmx(nvar,mitot,mjtot), qmy(nvar,mitot,mjtot)
+      dimension qmxx(nvar,mitot,mjtot), qmyy(nvar,mitot,mjtot)
+      dimension qmxy(nvar,mitot,mjtot)
 
       dimension a(9,9), rhs(9,nvar), b(9), f(9), w(9,nvar),G(9,9)
 
@@ -99,12 +100,13 @@
                     cvm = volMerge(koff) ! off vol merge
                  endif
 
-                 if (koff.eq. lstgrd .and. ncount(koff) .ne. 0) then
+                 if (koff .eq. lstgrd .and. 
+     &               ncount(i+ioff,j+joff).ne.0) then
                    write(*,*)"found problem"
                    stop
                  endif
                  ! compute weighted inner product of monomials on this neighborhood
-                 do 897 ic = 0, ncount(koff) 
+                 do 897 ic = 0, ncount(i+ioff,j+joff) 
                     if (ic .eq. 0) then !nhood is itself
                        icurr = i+ioff
                        jcurr = j+joff
@@ -184,11 +186,11 @@
             call cholesky(9, 5, a, G)
             do mm = 1, nvar
                call solve(9,5,G,rhs(:,mm))
-               qmyy(mm,k)  =  2.d0*rhs(5,mm)/dy**2  ! not sure about 0.5
-               qmxy(mm,k)  =  rhs(4,mm)/(dx*dy)
-               qmxx(mm,k)  =  2.d0*rhs(3,mm)/dx**2  ! not sure about 0.5
-               qmy(mm,k)  =  rhs(2,mm)/dy
-               qmx(mm,k)  =  rhs(1,mm)/dx
+               qmyy(mm,i,j)  =  2.d0*rhs(5,mm)/dy**2  ! not sure about 0.5
+               qmxy(mm,i,j)  =  rhs(4,mm)/(dx*dy)
+               qmxx(mm,i,j)  =  2.d0*rhs(3,mm)/dx**2  ! not sure about 0.5
+               qmy(mm,i,j)  =  rhs(2,mm)/dy
+               qmx(mm,i,j)  =  rhs(1,mm)/dx
             end do
 
  820    continue 

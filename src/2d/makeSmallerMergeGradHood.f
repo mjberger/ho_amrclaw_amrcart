@@ -1,8 +1,9 @@
 c
 c ----------------------------------------------------------------------
 c
-        subroutine  makeMergeGradHood(irr,lwidth,mitot,mjtot,lstgrd,
-     &                                dx,dy,xlow,ylow,mptr,mioff,mjoff)
+        subroutine  makeSmallerMergeGradHood(irr,lwidth,mitot,mjtot,
+     &                                lstgrd,dx,dy,xlow,ylow,mptr,
+     &                                mioff,mjoff)
 
         use amr_module
         implicit double precision (a-h,o-z)
@@ -10,7 +11,7 @@ c
         dimension irr(mitot,mjtot)
         dimension mioff(mitot,mjtot),mjoff(mitot,mjtot)
         logical OKstencil, OUT_OF_RANGE
-        logical debug/.true./
+        logical debug
 
 
 
@@ -18,17 +19,22 @@ c
      .                        j .lt. 1 .or. j .gt. mjtot)
 
 
-        ! to get same as previous behavior uncomment next line
-        ! if (numMergeTerms .eq. 2) return  
 
-        ! numMergeTerms is 5, want 2nd gradient
-        tolx = 1.5d0*dx  ! should it be 2? 
-        toly = 1.5d0*dy 
+        ! numMergeTerms is 5, want quadratic merge recon 
+        if (icutSlopes .eq. 1) then
+           initVal = 1 ! initial neighborhood is 1 to each side
+           tolx = 0.5d0 * dx
+           toly = 0.5d0 * dy
+        else
+           tolx = 1.5d0*dx  ! should it be 2? 
+           toly = 1.5d0*dy 
+           initVal = 2   ! to fit quadratic need more cells 
+        endif
 
-        initVal = 1   ! to fit quadratic need more cells 
         mioff = initVal
         mjoff = initVal
 
+        debug = .false.
         do j = 1, mjtot
         do i = 1, mitot
            k = irr(i,j)

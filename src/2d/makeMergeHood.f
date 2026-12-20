@@ -1,13 +1,14 @@
 c
 c   -------------------------------------------------------------
 c
-      subroutine makeMergeHood(irr,numHoods,mitot,mjtot,lwidth,lstgrd,
-     &                         xlow,ylow,hx,hy)
+      subroutine makeMergeHood(ncount,irr,numHoods,mitot,mjtot,lwidth,
+     &                         lstgrd,xlow,ylow,hx,hy)
 
       use amr_module
 
       implicit real*8 (a-h, o-z)
       dimension irr(mitot,mjtot), numHoods(mitot,mjtot)
+      dimension ncount(mitot,mjtot)
       include "cuserdt.i"
 
 c
@@ -19,7 +20,10 @@ c
        do j = 1,mjtot
        do i = 1,mitot
           k = irr(i,j)
-          if (k .eq. -1 .or. k .eq. lstgrd) cycle
+          if (k .eq. -1 .or. k .eq. lstgrd) then
+             ncount(i,j) = 0
+             cycle
+          endif
 
           iidx(1,k) = i
           jidx(1,k) = j
@@ -38,7 +42,7 @@ c
              stop
           endif
       
-         ncount(k) = 0 !count how many cells BESIDES you are in your own nhood
+         ncount(i,j) = 0 !count how many cells BESIDES you are in your own nhood
          do while (vqmerge < areaMin) 
             if (idir .eq. 1) then
                icurr = icurr - 1
@@ -56,9 +60,9 @@ c
                return
             endif
 
-            ncount(k) = ncount(k) + 1
-            iidx(ncount(k),k) = icurr
-            jidx(ncount(k),k) = jcurr
+            ncount(i,j) = ncount(i,j) + 1
+            iidx(ncount(i,j),k) = icurr
+            jidx(ncount(i,j),k) = jcurr
             numHoods(icurr,jcurr) = numHoods(icurr,jcurr) + 1
             vqmerge = vqmerge + ar(kcurr)
          end do
@@ -80,7 +84,7 @@ c
           volMerge(k) = ar(k)/numHoods(i,j)
           xcentMerge(k) = xc*ar(k)/numHoods(i,j)
           ycentMerge(k) = yc*ar(k)/numHoods(i,j)
-          do ic = 1, ncount(k)
+          do ic = 1, ncount(i,j)
              icurr = iidx(ic,k)
              jcurr = jidx(ic,k)
              kcurr = irr(icurr,jcurr)
@@ -99,8 +103,7 @@ c
        end do
        end do
 
-       ncount(lstgrd) = 0   ! for regular cells, remember doesnt include cell itself
-       volMerge(1) = hx * hy
+       volMerge(lstgrd) = hx * hy
 
        return
        end

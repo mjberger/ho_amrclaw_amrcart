@@ -25,16 +25,14 @@ OVERWRITE ?= True                   # False ==> make a copy of OUTDIR first
 
 # Compiler flags can be specified here or set as an environment variable
 #FFLAGS ?= -g -C -CB -CU -fpe0 -ftrapuv 
-FFLAGS ?= -g -C -CB -CU -fpe0 -ftrapuv 
 #FFLAGS ?= -O2 -C -CB -CU -fpe0 -ftrapuv -qopenmp  -mcmodel=large
-#FFLAGS ?= -g -fbounds-check -ffpe-trap=invalid,overflow,zero 
+FFLAGS ?= -g -fbounds-check -ffpe-trap=invalid,overflow,zero 
 
 # ---------------------------------
 # package sources for this program:
 # ---------------------------------
 
-#AMRLIB = $(CLAW)/amrclaw/src/2d
-AMRLIB = /home/berger/amrclaw-amrcart/src/2d
+AMRLIB = /Users/berger/ho_amrclaw_amrcart/src/2d
 include $(AMRLIB)/Makefile.amr_2d
 
 # ---------------------------------------
@@ -46,9 +44,6 @@ include $(AMRLIB)/Makefile.amr_2d
 EXCLUDE_MODULES = \
 
 EXCLUDE_SOURCES = \
-  $(AMRLIB)/AG_qslopes.f \
-  $(AMRLIB)/AG_slopes.f \
-  $(AMRLIB)/mymethod.f \
 
 # ----------------------------------------
 # List of custom sources for this program:
@@ -59,26 +54,33 @@ MODULES = \
 SOURCES = \
   setprob.f \
   qinit.f \
-  ssvInit.f \
+  getCellAvgState.f \
   fbody.f \
   bc2amr.f90 \
-  bound.f90 \
-  mymethod.f \
-  addneighbors.f \
-  qslopesWithGhostAvgQuadratic.f \
-  $(AMRLIB)/SRD_quadratic.f \
-  $(AMRLIB)/vrm_llf.f \
+  ssvInit.f \
   $(AMRLIB)/vrmc_llf.f \
-  $(AMRLIB)/slopes.f \
+  $(AMRLIB)/vrm_llf.f \
+  bound.f90 \
   $(AMRLIB)/fixed_vector_lim_allineq.f \
   $(AMRLIB)/fixed2_Simplex_allineq.f \
   outtec.f \
   dumptec.f \
+  domain.f \
+  estdt.f \
+  advanc.f \
+  irregFlux.f \
+  mkbdry.f \
+  setVerts.f \
+  cellsClose.f \
+  SRD_cellMerge.f \
 
 #  $(AMRLIB)/SRD_normalWithGhostQuadratic.f \
 #  $(AMRLIB)/SRD_normal2.f \
 #  $(AMRLIB)/lp_qslopesPtQuad2.f \
 #  $(AMRLIB)/qslopesWithGhostAvgQuadratic.f \
+#  qslopesWithGhostAvgQuadratic.f \
+#  $(AMRLIB)/vrmc_llf.f \
+#  $(AMRLIB)/vrm_llf.f \
 
 
 #-------------------------------------------------------------------

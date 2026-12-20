@@ -3,7 +3,7 @@ c ---------------------------------------------------------------------
 c
        subroutine SRD_cellMerge(q,nvar,irr,mitot,mjtot,lstgrd,
      .                      dx,dy,lwidth,xlow,ylow,istage,
-     .                      numHoods,mptr)
+     .                      ncount,numHoods,mptr)
 
        use amr_module
        implicit double precision (a-h, o-z)
@@ -11,12 +11,13 @@ c
        include "quadrature.i"
 
        dimension q(nvar,mitot,mjtot),  irr(mitot,mjtot)
-       dimension gradmx(nvar,irrsize), gradmy(nvar,irrsize)
-       dimension gradmxx(nvar,irrsize), gradmyy(nvar,irrsize)
-       dimension gradmxy(nvar,irrsize)
+       dimension gradmx(nvar,mitot,mjtot), gradmy(nvar,mitot,mjtot)
+       dimension gradmxx(nvar,mitot,mjtot), gradmyy(nvar,mitot,mjtot)
+       dimension gradmxy(nvar,mitot,mjtot)
 
        dimension valnew(nvar,mitot,mjtot)
        dimension qMerge(nvar,mitot,mjtot), numHoods(mitot,mjtot)
+       dimension ncount(mitot,mjtot)
        dimension mioff(mitot,mjtot),mjoff(mitot,mjtot)
        dimension fakeStateCons(nvar), qm(nvar), rhs(5,nvar)
        dimension a(5,5),b(5),db(nvar)
@@ -66,16 +67,16 @@ c      some initializations
 
        ! put in 'normal' values to prevent errors e.g. in converting to prim vars
        ! these fake vals are in conserved variables
-       fakeStateCons(1) = 1.4d0
+       fakeStateCons(1) = 1.0d0
        fakeStateCons(2) = 0.d0
        fakeStateCons(3) = 0.d0
        fakeStateCons(4) = 2.5d0 !(p/gm1, corresponding to fakestate in method)
 
 c   merging nhoods make in makeMergeHood, called from setirr
 
-      if (igradChoice .eq. 3 .or. igradChoice .eq. 4) then
-        call merge_shifts(irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,lstgrd,
-     .                  numHoods)
+      if (icutSlopes .ge. 3 .and. icutSlopes .le. 5) then
+        call merge_shifts(ncount,irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,
+     &                    lstgrd,numHoods)
       endif
 
 
@@ -102,7 +103,7 @@ c       form qMerge vals
 
             ! my ncount doesn't include cell itself so initialize qMerge to it, not 0
             qMerge(:,i,j) = ar(k)*q(:,i,j)/numHoods(i,j)
-            do ic = 1, ncount(k)
+            do ic = 1, ncount(i,j)
                icurr = iidx(ic,k)
                jcurr = jidx(ic,k)
                koff = irr(icurr,jcurr)
@@ -123,15 +124,21 @@ c       form qMerge vals
         gradmyy = 0.d0
 
         ! compute stable neighborhood (mioff,mjoff) for gradients on merging tiles
+!        call makeSmallerMergeGradHood(irr,lwidth,mitot,mjtot,lstgrd,dx,
+!     &                      dy,xlow,ylow,mptr,mioff,mjoff)
         call makeMergeGradHood(irr,lwidth,mitot,mjtot,lstgrd,dx,dy,
      &                      xlow,ylow,mptr,mioff,mjoff)
-        if (igradChoice .eq. 3 .or. igradChoice .eq. 4) then
-           call qmslopes(irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,lstgrd,
-     &                numHoods,mioff,mjoff,qMerge,nvar,
+        if (icutSlopes .eq. 3 .or. icutSlopes .eq. 4) then
+           call qmslopes(ncount,irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,
+     &                lstgrd,numHoods,mioff,mjoff,qMerge,nvar,
      &                gradmx,gradmy,gradmxx,gradmxy,gradmyy)
-        else if (igradChoice .eq. 1 .or. igradChoice .eq. 2) then
+        else if (icutSlopes .eq. 5) then  ! higher order acc quadratic
+           call qmslopes3(ncount,irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,
+     &                lstgrd,numHoods,mioff,mjoff,qMerge,nvar,
+     &                gradmx,gradmy,gradmxx,gradmxy,gradmyy)
+        else if (icutSlopes .eq. 1 .or. icutSlopes .eq. 2) then
           call mnslopes(irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,lstgrd,
-     &                numHoods,mioff,mjoff,
+     &                numHoods,ncount,areaMin,mioff,mjoff,
      &                qMerge,nvar,gradmx,gradmy)
         endif
 c
@@ -191,7 +198,7 @@ c     dont use first and last cell since no good update in method
           endif
 
           ! have a cut cell to fix
-          do ic = 0, ncount(k)   ! check if should be +1,  AG/and I differ
+          do ic = 0, ncount(i,j)   ! check if should be +1,  AG/and I differ
              if (ic .eq. 0) then
                ioff = i
                joff = j
@@ -241,11 +248,13 @@ c     dont use first and last cell since no good update in method
                   diffy = yval - ycentMerge(k)
 
                   qm = qm + (artri/arr)*wtri(itq)*(qMerge(:,i,j) +
-     &             diffx * gradmx(:,k) +
-     &             diffy * gradmy(:,k) +
-     &           0.5d0*gradmxx(:,k)*(diffx**2 - (dx**2)*qmshifts(1,k)) +
-     &              gradmxy(:,k)*(diffx*diffy - dx*dy*qmshifts(2,k)) +
-     &           0.5d0*gradmyy(:,k)*(diffy**2 - (dy**2)*qmshifts(3,k)))
+     &             diffx * gradmx(:,i,j) +
+     &             diffy * gradmy(:,i,j) +
+     &             0.5d0*gradmxx(:,i,j) *
+     &                (diffx**2 - (dx**2)*qmshifts(1,k)) +
+     &            gradmxy(:,i,j)*(diffx*diffy - dx*dy*qmshifts(2,k)) +
+     &            0.5d0*gradmyy(:,i,j) *
+     &               (diffy**2 - (dy**2)*qmshifts(3,k)))
 
                end do ! loop over num terms in quadrature rule 
              end do ! loop over ntris per polyhedra
@@ -266,4 +275,4 @@ c      check positivity
      .                   lwidth+1,mjtot-lwidth)
 
        return
-       end
+       end 

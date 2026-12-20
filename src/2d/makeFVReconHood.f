@@ -2,7 +2,7 @@ c
 c -------------------------------------------------------------------
 c
       subroutine makeFVReconHood(irr,mitot,mjtot,lwidth,lstgrd,dx,dy,
-     &                           xlow,ylow,iir,jjr,igradChoice)
+     &                           xlow,ylow,iir,jjr,icutSlopes)
 
       use amr_module
 
@@ -22,14 +22,19 @@ c  igradChoie = 4 fits ordinary quadratic
 c  igradChoie = 5 fits high-order accurate  quadratic
 c                 by fitting cubic but then ignoring cubic terms
 
-      if (igradChoice .eq. 4) then
+      if (icutSlopes .eq. 4) then
         reconTOLx = 1.5d0*dx  ! for cut cells
         reconTOLy = 1.5d0*dy
         iir = 1
         jjr = 1
-      else if (igradChoice .eq. 5) then
+      else if (icutSlopes .eq. 5) then
         reconTOLx = 2.5d0*dx  ! for cut cells
         reconTOLy = 2.5d0*dy
+        iir = 2
+        jjr = 2
+      else if (icutSlopes .eq. 6) then ! fitting cubic, need more cells
+        reconTOLx = 2.9d0*dx  ! for cut cells
+        reconTOLy = 2.9d0*dy
         iir = 2
         jjr = 2
       endif

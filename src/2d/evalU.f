@@ -1,7 +1,7 @@
 c
 c ------------------------------------------------------------------
 c
-       subroutine evalU(Uout,deltax,deltay,dx,dy,q,qx,qy,
+       subroutine evalU(Uout,deltax,deltay,q,qx,qy,
      &                  qxx,qxy,qyy,i,j,kirr,mitot,mjtot,nvar)
 
        use amr_module
@@ -17,10 +17,8 @@ c
        ! this assumes ssw = 2 for now, meaning quadratic poly in each cell
        ! and linear boundary segments
 
-       ! deltax,y is distance from centroid to edge
-       ! dx,dy is mesh width
+       ! deltax,y = distance from centroid to edge
 
-       Uout = 0.d0
        shiftxx = poly(8,1,kirr)
        shiftxy = poly(9,1,kirr)
        shiftyy = poly(10,1,kirr)

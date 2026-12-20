@@ -1,13 +1,16 @@
 c
 c ---------------------------------------------------------------------
 c
-       subroutine qslopesPtQuad2(qp,qx,qy,mitot,mjtot,irr,lstgrd,
+       subroutine qslopesPtQuad2(qp,qx,qy,qxx,qxy,qyy,
+     &                           mitot,mjtot,irr,lstgrd,
      &                           lwidth,hx,hy,xlow,ylow,mptr,nvar) 
       use amr_module
       implicit double precision(a-h,o-z)
 
       dimension qp(nvar,mitot,mjtot),qx(nvar,mitot,mjtot),
      &          qy(nvar,mitot,mjtot),irr(mitot,mjtot)
+      dimension qxx(nvar,mitot,mjtot),qxy(nvar,mitot,mjtot)
+      dimension qyy(nvar,mitot,mjtot)
       logical nolimiter
       common /order2/ ssw, quad, nolimiter
       include "cuserdt.i"
@@ -19,8 +22,10 @@ c
       dimension sxx(nvar),syy(nvar),qtop(nvar),qbot(nvar)
       dimension qlft(nvar), qrgt(nvar)
       logical   prflag, quad, enufNbor, outside, almost_outside
+      !data      prflag/.true./
       data      prflag/.false./
       logical ALL_NBORS_EXIST, adj_reg, GOODX, GOODY, no_good_dir
+      logical X_NBORS_EXIST
 
 
 c
@@ -46,6 +51,7 @@ c    .                (i.gt.mitot) .or. (j.gt.mjtot))
 
       ALL_NBORS_EXIST(i,j) = (i .gt. 1 .and. i .lt.mitot .and.
      .                        j .gt. 1 .and. j .lt. mjtot)
+      X_NBORS_EXIST(i) = (i .gt. 1 .and. i .lt.mitot) 
 
       GOODX(i,j) = (irr(i+1,j).eq.lstgrd .and. irr(i-1,j).eq.lstgrd)
       GOODY(i,j) = (irr(i,j+1).eq.lstgrd .and. irr(i,j-1).eq.lstgrd) 
@@ -69,10 +75,12 @@ c     on flow cells. will add unlimited cut gradients
       tot_iters = 0
       max_iters = 0
 
-      do 110 ix0 = 2, mitot-1
-      do 110 iy0 = 2, mjtot-1
-c     do 110 ix0 = 1, mitot
-c     do 110 iy0 = 1, mjtot
+c     when loop indices start at 2,  the regular stuff wasn't
+c     overwritten that was set in reg slopes
+c     do 110 ix0 = 2, mitot-1
+c     do 110 iy0 = 2, mjtot-1
+      do 110 ix0 = 1, mitot
+      do 110 iy0 = 1, mjtot
          k = irr(ix0,iy0)
          if (k .eq. -1) go to 110
          if (k .eq. lstgrd .and. ALL_NBORS_EXIST(ix0,iy0)) then
@@ -85,6 +93,9 @@ c
          if (ar(k)/ar(lstgrd) .lt. gradThreshold) then
             qx(:,ix0,iy0) = 0.d0
             qy(:,ix0,iy0) = 0.d0
+            qxy(:,ix0,iy0) = 0.d0
+            qxy(:,ix0,iy0) = 0.d0
+            qyy(:,ix0,iy0) = 0.d0
             go to 110           ! leave 0 gradient:  more stable for teeny cells w/o slopes
          endif
 c     
@@ -132,6 +143,9 @@ c         endif
          if (newend .le. 2) then !could happen since starting at r/c=1
             qx(:,ix0,iy0) = 0.d0
             qy(:,ix0,iy0) = 0.d0
+            qxy(:,ix0,iy0) = 0.d0
+            qxy(:,ix0,iy0) = 0.d0
+            qyy(:,ix0,iy0) = 0.d0
             go to 110    ! leave 0 gradient
          endif
 
@@ -139,15 +153,18 @@ c         endif
          !if (nToUse .eq. 5 .and. newend .lt. 7) then
          !   nToUse = 2
          !endif
-         if (igradChoice .eq. 1) nTerms = 2
-         if (igradChoice .eq. 2) nTerms = 5
+         if (icutSlopes .eq. 1) nTerms = 2
+         if (icutSlopes .eq. 2) nTerms = 5
          nToUse = nTerms
-         if (igradChoice .eq. 2 .and. newend .lt. 7) then 
+         if (icutSlopes .eq. 2 .and. newend .lt. 7) then 
             nToUse = 2
          endif
 
 c        changed code to directly do second order diff in one direction on full cell
-         no_good_dir = .not. GOODX(ix0,iy0) .and. .not. GOODY(ix0,iy0)
+         no_good_dir = .true.
+         if (ALL_NBORS_EXIST(ix0,iy0)) then
+            no_good_dir = .not.GOODX(ix0,iy0) .and. .not.GOODY(ix0,iy0)
+         endif
 
          if (k .eq. lstgrd .or. no_good_dir) then ! regular lst sq fit
          adj_reg = .false.
@@ -179,7 +196,7 @@ c
                b(irow,m) = qp(m,ixn,iyn) - qp(m,ix0,iy0)
             end do
  22      continue
-         else if (GOODX(ix0,iy0)) then ! linear fit in other dir for now
+         else if (X_NBORS_EXIST(ix0) .and. GOODX(ix0,iy0)) then ! linear fit in other dir for now
             adj_reg = .true.
             qx(:,ix0,iy0)=(qp(:,ix0+1,iy0)-qp(:,ix0-1,iy0))/(2.d0*hx)
             nToUse = 1
@@ -302,6 +319,10 @@ c     # at*a = c. solve at*b = d, aw = b.  reuse b.
                 w1 = (b(1,m)-a(1,2)*w2)/a(1,1)
                 qy(m,ix0,iy0) = w2
                 qx(m,ix0,iy0) = w1
+                ! zero out other terms in case they were set in reg slopes
+                qxx(m,ix0,iy0) = 0.d0
+                qxy(m,ix0,iy0) = 0.d0
+                qyy(m,ix0,iy0) = 0.d0
  61          continue
 
            else ! nterms 5, do quadratic
@@ -350,6 +371,10 @@ c     # at*a = c. solve at*b = d, aw = b.  reuse b.
 
                 qy(m,ix0,iy0)  =  w(2)
                 qx(m,ix0,iy0)  =  w(1)
+                ! zero out other terms in case they were set in reg slopes
+                qxx(m,ix0,iy0) = 0.d0
+                qxy(m,ix0,iy0) = 0.d0
+                qyy(m,ix0,iy0) = 0.d0
 c
  60       continue
         endif ! irreg for nterms 2 or 5      
@@ -363,7 +388,7 @@ c       should we limit?
  109    if (nolimiter)  go to 110
 
         ! BJ called at end on entire patch
-        if (limiterTile .eq. 2) then
+        if (limitTile .eq. 2) then
            num_neighb = newend-1 ! dont count cell itself
            count_cells = count_cells + 1
            call limitCellLP(qp,qx,qy,mitot,mjtot,irr,lstgrd,
@@ -473,21 +498,30 @@ c
 c
  120  if (prflag) then
          write(21,*)' qx '
-         do 180 i = 2, mitot-1
-         do 180 j = 2, mjtot-1
-            if (irr(i,j) .ne. -1) then
-               write(21,190)i,j,(qx(m,i,j),m=1,nvar)
- 190           format('  i,j  ',2i4,4e14.6)
-            endif
- 180     continue
+         call prDeriv(qx,irr,mitot,mjtot,nvar,lstgrd)
          write(21,*)' qy '
-         do 182 i = 2, mitot-1
-         do 181 j = 2, mjtot-1
-            if (irr(i,j) .ne. -1) then
-               write(21,190)i,j,(qy(m,i,j),m=1,nvar)
-            endif
- 181     continue
- 182     continue
+         call prDeriv(qy,irr,mitot,mjtot,nvar,lstgrd)
+         !write(21,*)' qxx'
+         !call prDeriv(qxx,irr,mitot,mjtot,nvar,lstgrd)
+         !write(21,*)' qxy'
+         !call prDeriv(qxy,irr,mitot,mjtot,nvar,lstgrd)
+!        write(21,*)' qyy'
+!        write(21,*)' qx '
+!        do 180 i = 2, mitot-1
+!        do 180 j = 2, mjtot-1
+!           if (irr(i,j) .ne. -1) then
+!              write(21,190)i,j,(qx(m,i,j),m=1,nvar)
+!190           format('  i,j  ',2i4,4e14.6)
+!           endif
+!180     continue
+!        write(21,*)' qy '
+!        do 182 i = 2, mitot-1
+!        do 181 j = 2, mjtot-1
+!           if (irr(i,j) .ne. -1) then
+!              write(21,190)i,j,(qy(m,i,j),m=1,nvar)
+!           endif
+!181     continue
+!182     continue
 
       endif
 c

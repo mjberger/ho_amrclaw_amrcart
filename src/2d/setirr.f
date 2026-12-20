@@ -2,11 +2,12 @@ c
 c ------------------------------------------------------
 c
       subroutine setirr(mitot,mjtot,mptr,quad,irr,
-     &                  numHoods,iir,jjr)
+     &                  ncount,numHoods,iir,jjr)
 c
       use amr_module
       implicit double precision (a-h,o-z)
       integer  irr(mitot,mjtot), numHoods(mitot,mjtot)
+      integer  ncount(mitot,mjtot)
       integer  iir(mitot,mjtot),  jjr(mitot,mjtot)
       logical  debug/.false./,done
       character ch
@@ -30,6 +31,7 @@ c  has been found,  call mkbdry to make the list for that
 c  boundary piece. must also take care of completely closed
 c  loops inside the grid.
 c
+       write(*,*) "exactCircle ",exactCircle
        irr = iinfinity
        node(lstptr,mptr) = lstget(dummy)
        lstgrd          = node(lstptr,mptr)
@@ -170,17 +172,17 @@ c             save tots in rest of poly
   71      continue
 
        !! set up 3rd order reconstruction stencils and merging nhoods
-       if (igradChoice .eq. 4 .or. igradChoice .eq. 5) then
+       if (icutSlopes .ge. 4 .and. icutSlopes .le. 6) then
          call makeFVReconHood(irr,mitot,mjtot,nghost,lstgrd,hx,hy,
-     &                        xlow,ylow,iir,jjr,igradChoice)
-       else if (igradChoice .eq. 3) then
+     &                        xlow,ylow,iir,jjr,icutSlopes)
+       else ! if (icutSlopes .eq. 3) then
         ! initialize to something to avoid nan but shouldnt be using them
         iir = 1
         jjr = 1
       endif
 
        !! make merging nhood
-       call makeMergeHood(irr,numHoods,mitot,mjtot,nghost,lstgrd,
+       call makeMergeHood(ncount,irr,numHoods,mitot,mjtot,nghost,lstgrd,
      &                    xlow,ylow,hx,hy)
 
        if (debug) then

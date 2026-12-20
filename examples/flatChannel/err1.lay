@@ -284,19 +284,19 @@ $!GlobalContour  1
     ColorMapDistribution = Continuous
     ContinuousColor
       {
-      CMin = -2.5829430649E-06
-      CMax = 1.41309610748E-06
+      CMin = -2.58294E-08
+      CMax = 1.4131E-08
       }
     }
 $!ContourLevels New
   ContourGroup = 1
   RawData
 5
--2.5829430649E-06
--1.5839332718E-06
--5.84923478708E-07
-4.14086314386E-07
-1.41309610748E-06
+-2.58294E-08
+-1.58393E-08
+-5.8492E-09
+4.1409E-09
+1.4131E-08
 $!GlobalContour  2
   Var = 6
   ColorMapName = 'Sequential - Viridis'
@@ -658,15 +658,15 @@ $!TwoDAxis
 $!TwoDAxis 
   XDetail
     {
-    RangeMin = -0.040776200955302571716
-    RangeMax = 0.92816061401624594396
-    GRSpacing = 0.2
+    RangeMin = 0.18713571782930676912
+    RangeMax = 0.61017854326730835979
+    GRSpacing = 0.05
     }
 $!TwoDAxis 
   YDetail
     {
-    RangeMin = 0.050842898740780517741
-    RangeMax = 0.93508745877407517533
+    RangeMin = 0.053066774528090956964
+    RangeMax = 0.4391325233722523369
     GRSpacing = 0.1
     }
 $!IsoSurfaceAttributes  1

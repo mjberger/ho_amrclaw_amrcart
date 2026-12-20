@@ -10,14 +10,15 @@ c
 
       totmass = 0.d0
 
-      do 10 j = lwidth+1, mjtot-lwidth
-      do 10 i = lwidth+1, mitot-lwidth
+      do  j = lwidth+1, mjtot-lwidth
+      do  i = lwidth+1, mitot-lwidth
 
          k = irr(i,j)
          if (k .eq. -1) cycle 
          totmass = totmass + q(1,i,j)*ar(k)
 
- 10   continue
+      end do
+      end do
 
       bigconck = totmass
 
@@ -177,18 +178,18 @@ c
        eps = 1d-4
 
        do 30 j = lwidth+1, mjtot-lwidth
-       do 30 i = lwidth+1, mitot-lwidth
+       do 29 i = lwidth+1, mitot-lwidth
 
           k = irr(i,j)
-          if (k .eq. -1) go to 30  ! solid cells have no gradient
-          if (k .eq. lstgrd) go to 30 ! full cells dont use a gradient
+          if (k .eq. -1) go to 29  ! solid cells have no gradient
+          if (k .eq. lstgrd) go to 29 ! full cells dont use a gradient
 c         write(*,900) i,j,gradmx(1,i,j),gradmy(1,i,j)
  900      format(2i4,2e15.7)
 
             ! find max and min needed for BJ limiting
             dumax = 0.d0 
             dumin = 0.d0
-            do 31 joff = -mjoff(i,j), mjoff(i,j)
+            do 32 joff = -mjoff(i,j), mjoff(i,j)
             do 31 ioff = -mioff(i,j), mioff(i,j)
               if (ioff .eq. 0 .and. joff .eq. 0) go to 31
               if (IS_GHOST(i+ioff,j+joff)) go to 31
@@ -197,14 +198,15 @@ c         write(*,900) i,j,gradmx(1,i,j),gradmy(1,i,j)
               dumax = max(dumax,qmerge(:,i+ioff,j+joff)-qmerge(:,i,j))
               dumin = min(dumin,qmerge(:,i+ioff,j+joff)-qmerge(:,i,j))
  31         continue
+ 32         continue
 
            phimin = 1.d0
-            do 32 joff = -mjoff(i,j), mjoff(i,j)
-            do 32 ioff = -mioff(i,j), mioff(i,j)
-                if (ioff .eq. 0 .and. joff .eq. 0) go to 32 
-                if (IS_GHOST(i+ioff,j+joff)) go to 32
+            do joff = -mjoff(i,j), mjoff(i,j)
+            do ioff = -mioff(i,j), mioff(i,j)
+                if (ioff .eq. 0 .and. joff .eq. 0) cycle 
+                if (IS_GHOST(i+ioff,j+joff)) cycle   
                 koff = irr(i+ioff,j+joff)
-                if (koff .eq. -1) go to 32
+                if (koff .eq. -1) cycle   
                 call getCellCentroid(lstgrd,i+ioff,j+joff,xcn,ycn,
      &                               xlow,ylow,dx,dy,koff)
                 if (koff .ne. lstgrd) then
@@ -230,12 +232,14 @@ c         write(*,900) i,j,gradmx(1,i,j),gradmy(1,i,j)
                   !xymomsq = recon(2)**2+recon(3)**2
                   !press = .4d0*(recon(4)-0.5d0*xymomsq/recon(1))
                   !if (recon(1).le.0.d0 .or. press.le.0.d0) alpha = 0.d0
- 32       continue
+          end do
+          end do
           gradmx(:,i,j) = gradmx(:,i,j)*phimin(:)
           gradmy(:,i,j) = gradmy(:,i,j)*phimin(:)
 c         write(*,901) gradmx(1,i,j),gradmy(1,i,j)
  901      format(8x,2e15.7)
 
+ 29     continue
  30     continue
 
         return 
@@ -283,12 +287,12 @@ c      sandras variables
 
 
        do 30 j = lwidth+1, mjtot-lwidth
-       do 30 i = lwidth+1, mitot-lwidth
+       do 29 i = lwidth+1, mitot-lwidth
 
           k = irr(i,j)
-          if (k .eq. -1) go to 30  ! solid cells have no gradient
-          if (k .eq. lstgrd) go to 30 ! full cells dont use a gradient
-          if (ar(k) .gt. areaMin) go to 30 ! no gradient needed
+          if (k .eq. -1) go to 29  ! solid cells have no gradient
+          if (k .eq. lstgrd) go to 29 ! full cells dont use a gradient
+          if (ar(k) .gt. areaMin) go to 29 ! no gradient needed
 
             ! convert to sandra lp routine
             call getBndryPt(bxpt,bypt,k)
@@ -296,7 +300,7 @@ c      sandras variables
             center_y = ycentMerge(k)
             num_neighb = 0
 
-            do 31 joff = -mjoff(i,j), mjoff(i,j)
+            do 32 joff = -mjoff(i,j), mjoff(i,j)
             do 31 ioff = -mioff(i,j), mioff(i,j)
               if (ioff .eq. 0 .and. joff .eq. 0) go to 31
               if (INDEX_OUTSIDE(i+ioff,j+joff)) go to 31
@@ -315,6 +319,7 @@ c      sandras variables
               neighb_y(num_neighb) = ycn
               allu(:,num_neighb) = qmerge(:,i+ioff,j+joff)
  31         continue
+ 32         continue
             row_A     = 2*num_neighb + 4
             do_pos_constr = .false.
               do m = 1, nvar
@@ -338,6 +343,7 @@ c      sandras variables
                    gradmy(m,i,j) = 0.d0
                 endif
               end do
+ 29     continue
  30     continue
 
         return 
@@ -423,7 +429,7 @@ c
        eps = 1d-4
        dumax = 0.d0 
        dumin = 0.d0
-       do 31 joff = -mjoff(i,j), mjoff(i,j)
+       do 33 joff = -mjoff(i,j), mjoff(i,j)
        do 31 ioff = -mioff(i,j), mioff(i,j)
           if (ioff .eq. 0 .and. joff .eq. 0) go to 31
           if (IS_GHOST(i+ioff,j+joff)) go to 31
@@ -432,10 +438,11 @@ c
           dumax = max(dumax,qmerge(:,i+ioff,j+joff)-qmerge(:,i,j))
           dumin = min(dumin,qmerge(:,i+ioff,j+joff)-qmerge(:,i,j))
  31    continue
+ 33    continue
 
 
        phimin = 1.d0
-       do 32 joff = -mjoff(i,j), mjoff(i,j)
+       do 34 joff = -mjoff(i,j), mjoff(i,j)
        do 32 ioff = -mioff(i,j), mioff(i,j)
           if (ioff .eq. 0 .and. joff .eq. 0) go to 32 ! no eqn to solve
           if (IS_GHOST(i+ioff,j+joff)) go to 32
@@ -465,6 +472,7 @@ c
        
          phimin = min(phimin, alpha)
  32    continue
+ 34    continue
 
  ! NB took out one last positivity test reconstructing again
 

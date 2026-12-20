@@ -32,12 +32,12 @@ COMMON_SOURCES += \
   $(AMRLIB)/getYface.f \
   $(AMRLIB)/getXface_gauss.f \
   $(AMRLIB)/getYface_gauss.f \
-  $(AMRLIB)/getCellAvgState.f \
   $(AMRLIB)/irregFlux_gauss.f \
+  $(AMRLIB)/irregFlux.f \
   $(AMRLIB)/evalU.f \
   $(AMRLIB)/vctoprm.f \
+  $(AMRLIB)/cons2prim.f \
   $(AMRLIB)/vprmtoc.f \
-  $(AMRLIB)/addneighbors.f \
   $(AMRLIB)/makep.f \
   $(AMRLIB)/triangle_area.f \
   $(AMRLIB)/isig.f \
@@ -86,9 +86,10 @@ COMMON_SOURCES += \
   $(AMRLIB)/makeSmallerFVReconHood.f \
   $(AMRLIB)/makeMergeHood.f \
   $(AMRLIB)/makeMergeGradHood.f \
+  $(AMRLIB)/makeSmallerMergeGradHood.f \
   $(AMRLIB)/weights.f \
-  $(AMRLIB)/computeCubicShifts.f \
-  $(AMRLIB)/setquadrature.f \
+  $(AMRLIB)/computeCubicShifts.f90 \
+  $(AMRLIB)/setquadrature.f90 \
   $(AMRLIB)/mkbdry.f \
   $(AMRLIB)/centrd.f \
   $(AMRLIB)/fs.f \
@@ -96,15 +97,18 @@ COMMON_SOURCES += \
   $(AMRLIB)/cholesky.f90 \
   $(AMRLIB)/solve.f \
   $(AMRLIB)/reg_slopes.f \
+  $(AMRLIB)/reg_slopes1.f \
   $(AMRLIB)/reg_slopes2.f \
   $(AMRLIB)/reg_slopes3.f \
-  $(AMRLIB)/qslopes.f \
+  $(AMRLIB)/slopes.f \
   $(AMRLIB)/qslopesQuadWithIIR.f \
   $(AMRLIB)/qslopesCellAvgQuad.f \
-  $(AMRLIB)/qslopes3.f \
+  $(AMRLIB)/qslopes3_intAvg.f \
   $(AMRLIB)/prDeriv.f \
+  $(AMRLIB)/all_nbors_exist.f \
   $(AMRLIB)/qslopesPtQuad2.f \
   $(AMRLIB)/qmslopes.f \
+  $(AMRLIB)/qmslopes3.f \
   $(AMRLIB)/mnslopes.f \
   $(AMRLIB)/limitCellBJ.f \
   $(AMRLIB)/limitCellLP.f \
@@ -162,5 +166,9 @@ COMMON_SOURCES += \
   $(AMRLIB)/griddomshrink.f \
   $(AMRLIB)/griddomup.f \
   $(AMRLIB)/baseCheck.f \
+  $(AMRLIB)/addneighbors.f \
+  $(AMRLIB)/mymethod.f \
+
+# $(AMRLIB)/getCellAvgState.f \
 # $(AMRLIB)/resize_alloc_static.f90 \
 # $(AMRLIB)/fbody.f \

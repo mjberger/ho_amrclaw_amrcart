@@ -180,14 +180,16 @@ c
          locaux = node(storeaux,mptr)
          time   = rnode(timemult,mptr)
          locirr = node(permstore,mptr)
-         locnumHoods = locirr + mitot*mjtot
+         locncount = locirr + mitot*mjtot
+         locnumHoods = locncount + mitot*mjtot
          lstgrd = node(lstptr,mptr)
          xlow = rnode(cornxlo,mptr) - nghost*hx
          ylow = rnode(cornylo,mptr) - nghost*hy
          if (ismp .eq. 1) then
             call srd_cellMerge(alloc(locnew),nvar,alloc(locirr),
      &                       mitot,mjtot,lstgrd,hx,hy,nghost,xlow,ylow,
-     &                       istage,alloc(locnumHoods),mptr)
+     &                       istage,alloc(locncount),
+     &                       alloc(locnumHoods),mptr)
          endif
 
          if (istage .eq. mstage) then ! final rk update & set new time step
@@ -292,7 +294,7 @@ c
 
          locaux = node(storeaux,mptr)
          locirr = node(permstore,mptr)
-         locnumHoods = locirr + mitot*mjtot
+         locnumHoods = locirr + 2*mitot*mjtot  ! skipping ncount
          locreconx  = locnumHoods + mitot*mjtot
          locrecony  = locreconx + mitot*mjtot
 c
@@ -322,7 +324,7 @@ c
           call mymethod(alloc(locnew),alloc(locold),mitot,mjtot,nghost,
      1                  delt,dtnew,hx,hy,nvar,xlow,ylow,mptr,naux,
      2                  alloc(locaux),alloc(locirr),node(lstptr,mptr),
-     3                  alloc(locnumHoods),vtime,
+     3                  vtime,
      4                  istage,time,alloc(locreconx),alloc(locrecony))
          else if (dimensional_split .eq. 1) then
 c           # Godunov splitting

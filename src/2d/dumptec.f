@@ -68,14 +68,15 @@ c     fill ghost cells if need them for output or to compute gradients
 
               ! remember got 3 times size of irr to include other arrays
               locirr = node(permstore,mptr)
-              locnumHoods = locirr + mitot*mjtot
+              locncount = locirr + mitot*mjtot
+              locnumHoods = locncount + mitot*mjtot
               locreconx = locnumHoods + mitot*mjtot
               locrecony = locreconx + mitot*mjtot
 
               call outtec(alloc(locnew),nvar,mptr,
      1                    alloc(locirr),mitot,mjtot,
      2                    lstgrd,hx,hy,xlow,ylow,time,
-     3                    alloc(locnumHoods),
+     3                    alloc(locncount),alloc(locnumHoods),
      4                    ibunit,alloc(locreconx),alloc(locrecony))
 c
               mptr = node(levelptr,mptr)

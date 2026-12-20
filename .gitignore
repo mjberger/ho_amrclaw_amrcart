@@ -11,12 +11,21 @@ xgeoclaw
 _output/
 _plots/
 *~
-fort.*
-*.dat
+fort*
+*dat
 timing.*
 
 # log files
 *.log
+
+# editor/OS/debugger junk and convergence-run subdirectories (Dec 2026)
+.DS_Store
+*.dSYM/
+__pycache__/
+.claude/
+conv_*/
+# local backup of src/2d from before the Dec 2026 session (content is in git history)
+src/2dPreClaude/
 
 # py3k cache directories
 __pycache__

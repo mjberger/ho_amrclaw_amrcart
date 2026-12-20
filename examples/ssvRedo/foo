@@ -1,0 +1,1139 @@
+rm -f .output
+python /Users/berger/claw54_frozen//clawutil/src/python/clawutil/runclaw.py xamr                           _output \
+	True                    None . False False None setrun.py             
+Reading data file: claw.data
+         first 5 lines are comments and will be skipped
+Reading data file: amr.data
+         first 5 lines are comments and will be skipped
+  
+ Running amrclaw ...  
+  
+Reading data file: setprob.data             
+         first 5 lines are comments and will be skipped
+ will use evolution scheme with            1  stages
+ Using stabilization ismp =            0
+ Plotting output with pwconst =  F
+ Using grid patches of size  max1d =         1900
+ This geometry has            2  loops
+ Use of ghost cells in gradients =  F
+ Tile limiter: 0 (none), 1 (BJ), 2 (LP) =            0
+ lpChoice (if used): 1 (standard), 2 (relaxed) =            2
+  Use            4  choice for cut cell gradient
+  0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad.
+  Use            2  choice for regular cell gradient
+  1=AG , 2=my orig, 3=my new ho quad 
+ merging cell volume fraction =   0.50000000000000000     
+ Plotting incude ghost cells with ghostOut  =  F
+  Setting preMerge =  F
+ Setprob is setting iprob =           19
+Reading data file: regions.data
+         first 5 lines are comments and will be skipped
+Reading data file: gauges.data
+         first 5 lines are comments and will be skipped
+ rnode allocated...
+ node allocated...
+ listOfGrids allocated...
+ Storage allocated...
+ bndList allocated...
+ mkdry    i   j   k   oldarea newarea theta
+ top          30           1           2   2.4996808126975098E-003   2.5088785270060273E-003  -3.8621261732327702E-002
+ top          30           2           3   2.7831102008136826E-003   2.7836198574767825E-003  -1.4714245558428110E-002
+ top          31           2           4   4.7490425062264162E-005   4.9626604474492097E-005  -2.3735280778590315E-002
+ top          31           3           5   2.3442533448929793E-004   2.4342100970785731E-004  -3.8336301322273281E-002
+ top          31           4           6   3.4195030828756924E-004   3.5090646285106759E-004  -3.8280062812995772E-002
+ top          31           5           7   3.4195030828756924E-004   3.5090646285106759E-004  -3.8280062812995772E-002
+ top          31           6           8   2.3442533448929793E-004   2.4342100970785731E-004  -3.8336301322273281E-002
+ top          31           7           9   4.7490425062264162E-005   4.9626604474492097E-005  -2.3735280778590315E-002
+ top          30           7          10   2.7831102008136826E-003   2.7836198574767825E-003  -1.4714245558428110E-002
+ top          30           8          11   2.4996808126975098E-003   2.5088785270060273E-003  -3.8621261732327702E-002
+ top          30           9          12   2.0647552976039204E-003   2.0741201543745379E-003  -3.8853865089434447E-002
+ top          30          10          13   1.5173800457571347E-003   1.5269610660811426E-003  -3.9150619846947121E-002
+ top          30          11          14   8.5494949493891866E-004   8.6480110650278587E-004  -3.9515869033405954E-002
+ top          30          12          15   1.4977238604603135E-004   1.5201973434431429E-004  -2.4140313287605908E-002
+ top          29          12          16   2.7370042390759916E-003   2.7376368405170244E-003  -1.5814888402742477E-002
+ top          29          13          17   1.9764005953554192E-003   1.9869874761502728E-003  -4.0475708536902355E-002
+ top          29          14          18   9.4614085568214823E-004   9.5721402250423943E-004  -4.1086331429471434E-002
+ top          29          15          19   6.7011609683417968E-005   6.7447977715036529E-005  -1.3970996134132718E-002
+ top          28          15          20   2.5288641126290142E-003   2.5323057336201268E-003  -2.7827347193496832E-002
+ top          28          16          21   1.2846467078310372E-003   1.2970116540746840E-003  -4.2626014499896503E-002
+ top          28          17          22   1.2025203727893986E-004   1.2109975885844955E-004  -1.7437768240165352E-002
+ top          27          17          23   2.5270670300707333E-003   2.5299232396364998E-003  -2.6149783112108582E-002
+ top          27          18          24   1.0266669080758045E-003   1.0409316500555113E-003  -4.4706445201622813E-002
+ top          27          19          25   9.0465528387179139E-006   9.0620887613088522E-006  -4.5645526427050553E-003
+ top          26          19          26   2.0442548578745723E-003   2.0556236949665421E-003  -4.1448903280106641E-002
+ top          26          20          27   3.0640355309424772E-004   3.0920190525390856E-004  -2.5971918916714576E-002
+ top          25          20          28   2.5906613687608510E-003   2.5922666482570984E-003  -2.1577693086306304E-002
+ top          25          21          29   7.5590530876697495E-004   7.6626844846723260E-004  -4.0188467950482476E-002
+ top          24          21          30   2.7654321403629755E-003   2.7655564394745329E-003  -9.1824332559961030E-003
+ top          24          22          31   1.1125966560504782E-003   1.1306306548003256E-003  -4.8341531501747026E-002
+ top          23          22          32   2.8003311517428332E-003   2.8003367033095942E-003  -3.2143707002898481E-003
+ top          23          23          33   1.2451004114459249E-003   1.2662716087570511E-003  -5.0996829172420099E-002
+ top          22          23          34   2.8003077559106879E-003   2.8003133458326811E-003  -3.2219849310889392E-003
+ top          22          24          35   1.1119292882123336E-003   1.1299474481659758E-003  -4.8327371909838268E-002
+ top          21          24          36   2.7652309977772051E-003   2.7653562402191866E-003  -9.2056929955690592E-003
+ top          21          25          37   7.5479228302384460E-004   7.6513300511108634E-004  -4.0159460973972827E-002
+ top          20          25          38   2.5898684494646482E-003   2.5914827289160135E-003  -2.1617971581322948E-002
+ top          20          26          39   3.0531843238212203E-004   3.0810213864903430E-004  -2.5926506490485446E-002
+ top          19          26          40   2.0420967318609887E-003   2.0535150698938812E-003  -4.1508988411791403E-002
+ top          19          27          41   8.7911384417773200E-006   8.8060325462704578E-006  -4.4998155389099903E-003
+ top          18          27          42   1.0238821451097613E-003   1.0381428043905253E-003  -4.4702178685935623E-002
+ top          17          27          43   2.5251873203255629E-003   2.5280729692055172E-003  -2.6239363793464365E-002
+ top          17          28          44   1.1895201486323767E-004   1.1978618275455821E-004  -1.7344233568520329E-002
+ top          16          28          45   1.2811543609395487E-003   1.2935160901305573E-003  -4.2622316549271178E-002
+ top          15          28          46   2.5263255186702693E-003   2.5298155550298497E-003  -2.7957285891840433E-002
+ top          15          29          47   6.5725565256673918E-005   6.6149570707609365E-005  -1.3837570809255295E-002
+ top          14          29          48   9.4209699298687666E-004   9.5316748331548962E-004  -4.1083020015044269E-002
+ top          13          29          49   1.9721307570711305E-003   1.9827151544446059E-003  -4.0472542620096030E-002
+ top          12          29          50   2.7352270911388636E-003   2.7358848810459298E-003  -1.6022333717907955E-002
+ top          12          30          51   1.4711432665260454E-004   1.4930343248719183E-004  -2.3929822659620292E-002
+ top          11          30          52   8.5031546366179378E-004   8.6016487262967345E-004  -3.9512923097825725E-002
+ top          10          30          53   1.5126044006502776E-003   1.5221833183085634E-003  -3.9147754864376827E-002
+ top           9          30          54   2.0598633150939877E-003   2.0692261476888268E-003  -3.8851064775289545E-002
+ top           8          30          55   2.4946968212025689E-003   2.5038925712036891E-003  -3.8618511420399848E-002
+ top           7          30          56   2.7810649755416056E-003   2.7816494977671146E-003  -1.5403085264413141E-002
+ top           7          31          57   4.4587694985068205E-005   4.6542648249579127E-005  -2.3043727293487803E-002
+ top           6          31          58   2.2932761922200839E-004   2.3832140153717818E-004  -3.8333611451237370E-002
+ top           5          31          59   3.3683001637170584E-004   3.4578429187512305E-004  -3.8277384764615840E-002
+ top           4          31          60   3.3683001637169196E-004   3.4578429187534510E-004  -3.8277384764616063E-002
+ top           3          31          61   2.2932761922200839E-004   2.3832140153715736E-004  -3.8333611451237370E-002
+ top           2          31          62   4.4587694985068205E-005   4.6542648249339735E-005  -2.3043727293487581E-002
+ top           2          30          63   2.7810649755416056E-003   2.7816494977673280E-003  -1.5403085264413363E-002
+ top           1          30          64   2.4946968212025689E-003   2.5038925712037169E-003  -3.8618511420399848E-002
+ mkdry    i   j   k   oldarea newarea theta
+ bot           1          23          65   1.2746879795242846E-003   1.2616375241825475E-003   5.3904290689944068E-002
+ bot           2          23          66   8.2259000545486377E-004   8.0987375431590403E-004   5.3440123386027549E-002
+ bot           3          23          67   5.2334908797361385E-004   5.1084779248127682E-004   5.3137264512055582E-002
+ bot           4          23          68   3.7436489021602098E-004   3.6196881088160562E-004   5.2987755121631785E-002
+ bot           5          23          69   3.7436489021602098E-004   3.6196881088161950E-004   5.2987755121631785E-002
+ bot           6          23          70   5.2334908797361385E-004   5.1084779248137396E-004   5.3137264512055360E-002
+ bot           7          23          71   8.2259000545486377E-004   8.0987375431589015E-004   5.3440123386027549E-002
+ bot           8          23          72   1.2746879795242777E-003   1.2616375241824296E-003   5.3904290689944290E-002
+ bot           9          23          73   1.8836874873503703E-003   1.8701680723722455E-003   5.4542442351922293E-002
+ bot          10          23          74   2.6042103809344533E-003   2.5994651744993338E-003   3.8473010064083324E-002
+ bot          10          22          75   4.2057742687744495E-005   4.1655516489729275E-005   1.6899970010301191E-002
+ bot          11          22          76   7.9175336760341913E-004   7.7678804068747470E-004   5.6421616814021913E-002
+ bot          12          22          77   1.9136247633970427E-003   1.8975992569515709E-003   5.7723827645781878E-002
+ bot          13          22          78   2.7749711050319842E-003   2.7748082929993784E-003   1.2501353793238357E-002
+ bot          13          21          79   4.4483894409489549E-004   4.3628297949286493E-004   4.6827317550590442E-002
+ bot          14          21          80   1.9478066049966186E-003   1.9286100814302348E-003   6.1304894258195297E-002
+ bot          15          21          81   2.8048069626638366E-003   2.8048067150031114E-003   1.4377369728912903E-003
+ bot          15          20          82   8.9781827934432706E-004   8.7765892183961497E-004   6.2313299822588930E-002
+ bot          16          20          83   2.5799667425652276E-003   2.5775562054630788E-003   3.0697653268806580E-002
+ bot          16          19          84   3.1749832994441840E-004   3.1357309886027862E-004   3.6115330991479233E-002
+ bot          17          19          85   2.2656389042386392E-003   2.2571440664333163E-003   4.6715525878703201E-002
+ bot          17          18          86   1.4358856892894567E-004   1.4243648013138877E-004   2.4000847057309427E-002
+ bot          18          18          87   2.1335390400457135E-003   2.1219301449039510E-003   5.1841413117112767E-002
+ bot          18          17          88   1.4345988604799569E-004   1.4230936452727487E-004   2.3989958497410924E-002
+ bot          19          17          89   2.2651726869683600E-003   2.2566670908718070E-003   4.6735239960764674E-002
+ bot          19          16          90   3.1691345121128214E-004   3.1299926646354351E-004   3.6081419251034030E-002
+ bot          20          16          91   2.5793496071234209E-003   2.5769293155751601E-003   3.0739005743066650E-002
+ bot          20          15          92   8.9610713487014992E-004   8.7600739388118964E-004   6.2251805625938794E-002
+ bot          21          15          93   2.8047619621347154E-003   2.8047616776698749E-003   1.5056936576371971E-003
+ bot          21          14          94   1.9456990442078062E-003   1.9264971231248221E-003   6.1310640170745834E-002
+ bot          21          13          95   4.4287065150619941E-004   4.3437309276514978E-004   4.6720513441976919E-002
+ bot          22          13          96   2.7744212429302276E-003   2.7742540152281528E-003   1.2613365317692748E-002
+ bot          22          12          97   1.9108686363243713E-003   1.8948391357048525E-003   5.7728623448003502E-002
+ bot          22          11          98   7.8874896943528783E-004   7.7378007916489855E-004   5.6426095067912518E-002
+ bot          22          10          99   4.1094520255048877E-005   4.0706227961425073E-005   1.6702520945644339E-002
+ bot          23          10         100   2.6020217747773373E-003   2.5972015546702771E-003   3.8674692128881138E-002
+ bot          23           9         101   1.8803116695345055E-003   1.8667892465473583E-003   5.4546487602381538E-002
+ bot          23           8         102   1.2711822451548958E-003   1.2581289537539518E-003   5.3908195521597868E-002
+ bot          23           7         103   8.1898850119278919E-004   8.0626953404848520E-004   5.3443928153787970E-002
+ bot          23           6         104   5.1968450238929430E-004   5.0718056700578703E-004   5.3141004922496349E-002
+ bot          23           5         105   3.7066898805964592E-004   3.5827030577374774E-004   5.2991464031238458E-002
+ bot          23           4         106   3.7066898805964592E-004   3.5827030577374774E-004   5.2991464031238458E-002
+ bot          23           3         107   5.1968450238929430E-004   5.0718056700578703E-004   5.3141004922496349E-002
+ bot          23           2         108   8.1898850119278919E-004   8.0626953404848520E-004   5.3443928153787970E-002
+ bot          23           1         109   1.2711822451548958E-003   1.2581289537539518E-003   5.3908195521597868E-002
+ areas differ:    1.2746879795242846E-003   1.2616375241825475E-003
+ areas differ:    2.4946968212025689E-003   2.5038925712037169E-003
+ areas differ:    8.2259000545486377E-004   8.0987375431590403E-004
+ areas differ:    2.7810649755416065E-003   2.7816494977673280E-003
+ areas differ:    4.4587694985069939E-005   4.6542648249339735E-005
+ areas differ:    5.2334908797361385E-004   5.1084779248127682E-004
+ areas differ:    2.2932761922200839E-004   2.3832140153715736E-004
+ areas differ:    3.7436489021602098E-004   3.6196881088160562E-004
+ areas differ:    3.3683001637169196E-004   3.4578429187534510E-004
+ areas differ:    3.7436489021602098E-004   3.6196881088161950E-004
+ areas differ:    3.3683001637170584E-004   3.4578429187512305E-004
+ areas differ:    5.2334908797361385E-004   5.1084779248137396E-004
+ areas differ:    2.2932761922200839E-004   2.3832140153717818E-004
+ areas differ:    8.2259000545486377E-004   8.0987375431589015E-004
+ areas differ:    2.7810649755416039E-003   2.7816494977671146E-003
+ areas differ:    4.4587694985068205E-005   4.6542648249579127E-005
+ areas differ:    1.2746879795242777E-003   1.2616375241824296E-003
+ areas differ:    2.4946968212025689E-003   2.5038925712036891E-003
+ areas differ:    1.8836874873503703E-003   1.8701680723722455E-003
+ areas differ:    2.0598633150939877E-003   2.0692261476888268E-003
+ areas differ:    4.2057742687744495E-005   4.1655516489729275E-005
+ areas differ:    2.6042103809344568E-003   2.5994651744993338E-003
+ areas differ:    1.5126044006502776E-003   1.5221833183085634E-003
+ areas differ:    7.9175336760341913E-004   7.7678804068747470E-004
+ areas differ:    8.5031546366179378E-004   8.6016487262967345E-004
+ areas differ:    1.9136247633970427E-003   1.8975992569515709E-003
+ areas differ:    2.7352270911388636E-003   2.7358848810459298E-003
+ areas differ:    1.4711432665260454E-004   1.4930343248719183E-004
+ areas differ:    4.4483894409489549E-004   4.3628297949286493E-004
+ areas differ:    2.7749711050319825E-003   2.7748082929993784E-003
+ areas differ:    1.9721307570711305E-003   1.9827151544446059E-003
+ areas differ:    1.9478066049966186E-003   1.9286100814302348E-003
+ areas differ:    9.4209699298687666E-004   9.5316748331548962E-004
+ areas differ:    8.9781827934432706E-004   8.7765892183961497E-004
+ areas differ:    2.8048069626638375E-003   2.8048067150031114E-003
+ areas differ:    2.5263255186702676E-003   2.5298155550298497E-003
+ areas differ:    6.5725565256673918E-005   6.6149570707609365E-005
+ areas differ:    3.1749832994441840E-004   3.1357309886027862E-004
+ areas differ:    2.5799667425652276E-003   2.5775562054630788E-003
+ areas differ:    1.2811543609395452E-003   1.2935160901305573E-003
+ areas differ:    1.4358856892894567E-004   1.4243648013138877E-004
+ areas differ:    2.2656389042386409E-003   2.2571440664333163E-003
+ areas differ:    2.5251873203255646E-003   2.5280729692055172E-003
+ areas differ:    1.1895201486323767E-004   1.1978618275455821E-004
+ areas differ:    1.4345988604799525E-004   1.4230936452727487E-004
+ areas differ:    2.1335390400457135E-003   2.1219301449039510E-003
+ areas differ:    1.0238821451097613E-003   1.0381428043905253E-003
+ areas differ:    3.1691345121128128E-004   3.1299926646354351E-004
+ areas differ:    2.2651726869683617E-003   2.2566670908718070E-003
+ areas differ:    2.0420967318609956E-003   2.0535150698938812E-003
+ areas differ:    8.7911384417773200E-006   8.8060325462704578E-006
+ areas differ:    8.9610713487015079E-004   8.7600739388118964E-004
+ areas differ:    2.5793496071234226E-003   2.5769293155751601E-003
+ areas differ:    2.5898684494646482E-003   2.5914827289160135E-003
+ areas differ:    3.0531843238212029E-004   3.0810213864903430E-004
+ areas differ:    4.4287065150619941E-004   4.3437309276514978E-004
+ areas differ:    1.9456990442078066E-003   1.9264971231248221E-003
+ areas differ:    2.8047619621347133E-003   2.8047616776698749E-003
+ areas differ:    2.7652309977772051E-003   2.7653562402191866E-003
+ areas differ:    7.5479228302384634E-004   7.6513300511108634E-004
+ areas differ:    4.1094520255048985E-005   4.0706227961425073E-005
+ areas differ:    7.8874896943528739E-004   7.7378007916489855E-004
+ areas differ:    1.9108686363243717E-003   1.8948391357048525E-003
+ areas differ:    2.7744212429302272E-003   2.7742540152281528E-003
+ areas differ:    2.8003077559106866E-003   2.8003133458326811E-003
+ areas differ:    1.1119292882123370E-003   1.1299474481659758E-003
+ areas differ:    1.2711822451548958E-003   1.2581289537539518E-003
+ areas differ:    8.1898850119278919E-004   8.0626953404848520E-004
+ areas differ:    5.1968450238929430E-004   5.0718056700578703E-004
+ areas differ:    3.7066898805964598E-004   3.5827030577374774E-004
+ areas differ:    3.7066898805964592E-004   3.5827030577374774E-004
+ areas differ:    5.1968450238929419E-004   5.0718056700578703E-004
+ areas differ:    8.1898850119278919E-004   8.0626953404848520E-004
+ areas differ:    1.2711822451548958E-003   1.2581289537539518E-003
+ areas differ:    1.8803116695345055E-003   1.8667892465473583E-003
+ areas differ:    2.6020217747773364E-003   2.5972015546702771E-003
+ areas differ:    2.8003311517428332E-003   2.8003367033095942E-003
+ areas differ:    1.2451004114459249E-003   1.2662716087570511E-003
+ areas differ:    2.7654321403629764E-003   2.7655564394745329E-003
+ areas differ:    1.1125966560504765E-003   1.1306306548003256E-003
+ areas differ:    2.5906613687608528E-003   2.5922666482570984E-003
+ areas differ:    7.5590530876697669E-004   7.6626844846723260E-004
+ areas differ:    2.0442548578745723E-003   2.0556236949665421E-003
+ areas differ:    3.0640355309424772E-004   3.0920190525390856E-004
+ areas differ:    2.5270670300707333E-003   2.5299232396364998E-003
+ areas differ:    1.0266669080758045E-003   1.0409316500555113E-003
+ areas differ:    9.0465528387179139E-006   9.0620887613088522E-006
+ areas differ:    2.5288641126290159E-003   2.5323057336201268E-003
+ areas differ:    1.2846467078310379E-003   1.2970116540746840E-003
+ areas differ:    1.2025203727893986E-004   1.2109975885844955E-004
+ areas differ:    2.7370042390759911E-003   2.7376368405170244E-003
+ areas differ:    1.9764005953554192E-003   1.9869874761502728E-003
+ areas differ:    9.4614085568214801E-004   9.5721402250423943E-004
+ areas differ:    6.7011609683417968E-005   6.7447977715036529E-005
+ areas differ:    2.4996808126975098E-003   2.5088785270060273E-003
+ areas differ:    2.7831102008136822E-003   2.7836198574767825E-003
+ areas differ:    2.7831102008136826E-003   2.7836198574767825E-003
+ areas differ:    2.4996808126975098E-003   2.5088785270060273E-003
+ areas differ:    2.0647552976039200E-003   2.0741201543745379E-003
+ areas differ:    1.5173800457571342E-003   1.5269610660811426E-003
+ areas differ:    8.5494949493891811E-004   8.6480110650278587E-004
+ areas differ:    1.4977238604603135E-004   1.5201973434431429E-004
+ areas differ:    4.7490425062264176E-005   4.9626604474492097E-005
+ areas differ:    2.3442533448929793E-004   2.4342100970785731E-004
+ areas differ:    3.4195030828756924E-004   3.5090646285106759E-004
+ areas differ:    3.4195030828756924E-004   3.5090646285106759E-004
+ areas differ:    2.3442533448929793E-004   2.4342100970785731E-004
+ areas differ:    4.7490425062264162E-005   4.9626604474492097E-005
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           20          15
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           19          16
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           18          17
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           17          18
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           16          19
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           15          20
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           26          20
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           25          21
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           24          22
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           23          23
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           22          24
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           21          25
+ not sure this can happen and still meet 
+ tolerances - bneed more cells in stencil
+ look at cell           20          26
+  getCellAvg: cell            1          23
+ triangle sum   0.1274688E-02 cut cell area   0.1261638E-02 dif  -0.1305046E-04
+  getCellAvg: cell            1          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            1          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            1          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            1          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            1          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            1          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            1          30
+ triangle sum   0.2494697E-02 cut cell area   0.2503893E-02 dif   0.9195750E-05
+  getCellAvg: cell            2          23
+ triangle sum   0.8225900E-03 cut cell area   0.8098738E-03 dif  -0.1271625E-04
+  getCellAvg: cell            2          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            2          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            2          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            2          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            2          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            2          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            2          30
+ triangle sum   0.2781065E-02 cut cell area   0.2781649E-02 dif   0.5845222E-06
+  getCellAvg: cell            2          31
+ triangle sum   0.4458769E-04 cut cell area   0.4654265E-04 dif   0.1954953E-05
+  getCellAvg: cell            3          23
+ triangle sum   0.5233491E-03 cut cell area   0.5108478E-03 dif  -0.1250130E-04
+  getCellAvg: cell            3          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            3          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            3          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            3          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            3          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            3          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            3          30
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            3          31
+ triangle sum   0.2293276E-03 cut cell area   0.2383214E-03 dif   0.8993782E-05
+  getCellAvg: cell            4          23
+ triangle sum   0.3743649E-03 cut cell area   0.3619688E-03 dif  -0.1239608E-04
+  getCellAvg: cell            4          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            4          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            4          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            4          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            4          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            4          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            4          30
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            4          31
+ triangle sum   0.3368300E-03 cut cell area   0.3457843E-03 dif   0.8954276E-05
+  getCellAvg: cell            5          23
+ triangle sum   0.3743649E-03 cut cell area   0.3619688E-03 dif  -0.1239608E-04
+  getCellAvg: cell            5          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            5          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            5          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            5          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            5          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            5          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            5          30
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            5          31
+ triangle sum   0.3368300E-03 cut cell area   0.3457843E-03 dif   0.8954276E-05
+  getCellAvg: cell            6          23
+ triangle sum   0.5233491E-03 cut cell area   0.5108478E-03 dif  -0.1250130E-04
+  getCellAvg: cell            6          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            6          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            6          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            6          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            6          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            6          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            6          30
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            6          31
+ triangle sum   0.2293276E-03 cut cell area   0.2383214E-03 dif   0.8993782E-05
+  getCellAvg: cell            7          23
+ triangle sum   0.8225900E-03 cut cell area   0.8098738E-03 dif  -0.1271625E-04
+  getCellAvg: cell            7          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            7          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            7          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            7          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            7          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            7          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            7          30
+ triangle sum   0.2781065E-02 cut cell area   0.2781649E-02 dif   0.5845222E-06
+  getCellAvg: cell            7          31
+ triangle sum   0.4458769E-04 cut cell area   0.4654265E-04 dif   0.1954953E-05
+  getCellAvg: cell            8          23
+ triangle sum   0.1274688E-02 cut cell area   0.1261638E-02 dif  -0.1305046E-04
+  getCellAvg: cell            8          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            8          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            8          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            8          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            8          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            8          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            8          30
+ triangle sum   0.2494697E-02 cut cell area   0.2503893E-02 dif   0.9195750E-05
+  getCellAvg: cell            9          23
+ triangle sum   0.1883687E-02 cut cell area   0.1870168E-02 dif  -0.1351941E-04
+  getCellAvg: cell            9          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            9          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            9          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            9          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            9          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            9          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            9          30
+ triangle sum   0.2059863E-02 cut cell area   0.2069226E-02 dif   0.9362833E-05
+  getCellAvg: cell           10          22
+ triangle sum   0.4205774E-04 cut cell area   0.4165552E-04 dif  -0.4022262E-06
+  getCellAvg: cell           10          23
+ triangle sum   0.2604210E-02 cut cell area   0.2599465E-02 dif  -0.4745206E-05
+  getCellAvg: cell           10          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           10          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           10          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           10          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           10          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           10          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           10          30
+ triangle sum   0.1512604E-02 cut cell area   0.1522183E-02 dif   0.9578918E-05
+  getCellAvg: cell           11          22
+ triangle sum   0.7917534E-03 cut cell area   0.7767880E-03 dif  -0.1496533E-04
+  getCellAvg: cell           11          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           11          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           11          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           11          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           11          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           11          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           11          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           11          30
+ triangle sum   0.8503155E-03 cut cell area   0.8601649E-03 dif   0.9849409E-05
+  getCellAvg: cell           12          22
+ triangle sum   0.1913625E-02 cut cell area   0.1897599E-02 dif  -0.1602551E-04
+  getCellAvg: cell           12          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           12          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           12          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           12          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           12          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           12          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           12          29
+ triangle sum   0.2735227E-02 cut cell area   0.2735885E-02 dif   0.6577899E-06
+  getCellAvg: cell           12          30
+ triangle sum   0.1471143E-03 cut cell area   0.1493034E-03 dif   0.2189106E-05
+  getCellAvg: cell           13          21
+ triangle sum   0.4448389E-03 cut cell area   0.4362830E-03 dif  -0.8555965E-05
+  getCellAvg: cell           13          22
+ triangle sum   0.2774971E-02 cut cell area   0.2774808E-02 dif  -0.1628120E-06
+  getCellAvg: cell           13          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           13          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           13          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           13          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           13          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           13          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           13          29
+ triangle sum   0.1972131E-02 cut cell area   0.1982715E-02 dif   0.1058440E-04
+  getCellAvg: cell           14          21
+ triangle sum   0.1947807E-02 cut cell area   0.1928610E-02 dif  -0.1919652E-04
+  getCellAvg: cell           14          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           14          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           14          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           14          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           14          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           14          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           14          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           14          29
+ triangle sum   0.9420970E-03 cut cell area   0.9531675E-03 dif   0.1107049E-04
+  getCellAvg: cell           15          20
+ triangle sum   0.8978183E-03 cut cell area   0.8776589E-03 dif  -0.2015936E-04
+  getCellAvg: cell           15          21
+ triangle sum   0.2804807E-02 cut cell area   0.2804807E-02 dif  -0.2476607E-09
+  getCellAvg: cell           15          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1387779E-16
+  getCellAvg: cell           15          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           15          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           15          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           15          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           15          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           15          28
+ triangle sum   0.2526326E-02 cut cell area   0.2529816E-02 dif   0.3490036E-05
+  getCellAvg: cell           15          29
+ triangle sum   0.6572557E-04 cut cell area   0.6614957E-04 dif   0.4240055E-06
+  getCellAvg: cell           16          19
+ triangle sum   0.3174983E-03 cut cell area   0.3135731E-03 dif  -0.3925231E-05
+  getCellAvg: cell           16          20
+ triangle sum   0.2579967E-02 cut cell area   0.2577556E-02 dif  -0.2410537E-05
+  getCellAvg: cell           16          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           16          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1387779E-16
+  getCellAvg: cell           16          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           16          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           16          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           16          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           16          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           16          28
+ triangle sum   0.1281154E-02 cut cell area   0.1293516E-02 dif   0.1236173E-04
+  getCellAvg: cell           17          18
+ triangle sum   0.1435886E-03 cut cell area   0.1424365E-03 dif  -0.1152089E-05
+  getCellAvg: cell           17          19
+ triangle sum   0.2265639E-02 cut cell area   0.2257144E-02 dif  -0.8494838E-05
+  getCellAvg: cell           17          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           17          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           17          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1387779E-16
+  getCellAvg: cell           17          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           17          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           17          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           17          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           17          27
+ triangle sum   0.2525187E-02 cut cell area   0.2528073E-02 dif   0.2885649E-05
+  getCellAvg: cell           17          28
+ triangle sum   0.1189520E-03 cut cell area   0.1197862E-03 dif   0.8341679E-06
+  getCellAvg: cell           18          17
+ triangle sum   0.1434599E-03 cut cell area   0.1423094E-03 dif  -0.1150522E-05
+  getCellAvg: cell           18          18
+ triangle sum   0.2133539E-02 cut cell area   0.2121930E-02 dif  -0.1160890E-04
+  getCellAvg: cell           18          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           18          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           18          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           18          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1387779E-16
+  getCellAvg: cell           18          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           18          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           18          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           18          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           18          27
+ triangle sum   0.1023882E-02 cut cell area   0.1038143E-02 dif   0.1426066E-04
+  getCellAvg: cell           19          16
+ triangle sum   0.3169135E-03 cut cell area   0.3129993E-03 dif  -0.3914185E-05
+  getCellAvg: cell           19          17
+ triangle sum   0.2265173E-02 cut cell area   0.2256667E-02 dif  -0.8505596E-05
+  getCellAvg: cell           19          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           19          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           19          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           19          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           19          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           19          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           19          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           19          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           19          26
+ triangle sum   0.2042097E-02 cut cell area   0.2053515E-02 dif   0.1141834E-04
+  getCellAvg: cell           19          27
+ triangle sum   0.8791138E-05 cut cell area   0.8806033E-05 dif   0.1489410E-07
+  getCellAvg: cell           20          15
+ triangle sum   0.8961071E-03 cut cell area   0.8760074E-03 dif  -0.2009974E-04
+  getCellAvg: cell           20          16
+ triangle sum   0.2579350E-02 cut cell area   0.2576929E-02 dif  -0.2420292E-05
+  getCellAvg: cell           20          17
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           20          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           20          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1387779E-16
+  getCellAvg: cell           20          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           20          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           20          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1387779E-16
+  getCellAvg: cell           20          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           20          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           20          25
+ triangle sum   0.2589868E-02 cut cell area   0.2591483E-02 dif   0.1614279E-05
+  getCellAvg: cell           20          26
+ triangle sum   0.3053184E-03 cut cell area   0.3081021E-03 dif   0.2783706E-05
+  getCellAvg: cell           21          13
+ triangle sum   0.4428707E-03 cut cell area   0.4343731E-03 dif  -0.8497559E-05
+  getCellAvg: cell           21          14
+ triangle sum   0.1945699E-02 cut cell area   0.1926497E-02 dif  -0.1920192E-04
+  getCellAvg: cell           21          15
+ triangle sum   0.2804762E-02 cut cell area   0.2804762E-02 dif  -0.2844648E-09
+  getCellAvg: cell           21          16
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.3469447E-17
+  getCellAvg: cell           21          17
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           21          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           21          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           21          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           21          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           21          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           21          23
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           21          24
+ triangle sum   0.2765231E-02 cut cell area   0.2765356E-02 dif   0.1252424E-06
+  getCellAvg: cell           21          25
+ triangle sum   0.7547923E-03 cut cell area   0.7651330E-03 dif   0.1034072E-04
+  getCellAvg: cell           22          10
+ triangle sum   0.4109452E-04 cut cell area   0.4070623E-04 dif  -0.3882923E-06
+  getCellAvg: cell           22          11
+ triangle sum   0.7887490E-03 cut cell area   0.7737801E-03 dif  -0.1496889E-04
+  getCellAvg: cell           22          12
+ triangle sum   0.1910869E-02 cut cell area   0.1894839E-02 dif  -0.1602950E-04
+  getCellAvg: cell           22          13
+ triangle sum   0.2774421E-02 cut cell area   0.2774254E-02 dif  -0.1672277E-06
+  getCellAvg: cell           22          14
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           22          15
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.3469447E-17
+  getCellAvg: cell           22          16
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.3469447E-17
+  getCellAvg: cell           22          17
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           22          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           22          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           22          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           22          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           22          22
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           22          23
+ triangle sum   0.2800308E-02 cut cell area   0.2800313E-02 dif   0.5589922E-08
+  getCellAvg: cell           22          24
+ triangle sum   0.1111929E-02 cut cell area   0.1129947E-02 dif   0.1801816E-04
+  getCellAvg: cell           23           1
+ triangle sum   0.1271182E-02 cut cell area   0.1258129E-02 dif  -0.1305329E-04
+  getCellAvg: cell           23           2
+ triangle sum   0.8189885E-03 cut cell area   0.8062695E-03 dif  -0.1271897E-04
+  getCellAvg: cell           23           3
+ triangle sum   0.5196845E-03 cut cell area   0.5071806E-03 dif  -0.1250394E-04
+  getCellAvg: cell           23           4
+ triangle sum   0.3706690E-03 cut cell area   0.3582703E-03 dif  -0.1239868E-04
+  getCellAvg: cell           23           5
+ triangle sum   0.3706690E-03 cut cell area   0.3582703E-03 dif  -0.1239868E-04
+  getCellAvg: cell           23           6
+ triangle sum   0.5196845E-03 cut cell area   0.5071806E-03 dif  -0.1250394E-04
+  getCellAvg: cell           23           7
+ triangle sum   0.8189885E-03 cut cell area   0.8062695E-03 dif  -0.1271897E-04
+  getCellAvg: cell           23           8
+ triangle sum   0.1271182E-02 cut cell area   0.1258129E-02 dif  -0.1305329E-04
+  getCellAvg: cell           23           9
+ triangle sum   0.1880312E-02 cut cell area   0.1866789E-02 dif  -0.1352242E-04
+  getCellAvg: cell           23          10
+ triangle sum   0.2602022E-02 cut cell area   0.2597202E-02 dif  -0.4820220E-05
+  getCellAvg: cell           23          11
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           23          12
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           23          13
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.3469447E-17
+  getCellAvg: cell           23          14
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           23          15
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           23          16
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           23          17
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           23          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           23          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           23          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           23          21
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell           23          22
+ triangle sum   0.2800331E-02 cut cell area   0.2800337E-02 dif   0.5551567E-08
+  getCellAvg: cell           23          23
+ triangle sum   0.1245100E-02 cut cell area   0.1266272E-02 dif   0.2117120E-04
+  getCellAvg: cell           24           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           24           2
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           24           3
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           24           4
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           24           5
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           24           6
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           24           7
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           24           8
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           24           9
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.8673617E-17
+  getCellAvg: cell           24          10
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           24          11
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           24          12
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           24          13
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           24          14
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           24          15
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           24          16
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           24          17
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           24          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           24          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1387779E-16
+  getCellAvg: cell           24          20
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell           24          21
+ triangle sum   0.2765432E-02 cut cell area   0.2765556E-02 dif   0.1242991E-06
+  getCellAvg: cell           24          22
+ triangle sum   0.1112597E-02 cut cell area   0.1130631E-02 dif   0.1803400E-04
+  getCellAvg: cell           25           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+  getCellAvg: cell           25           2
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1647987E-16
+  getCellAvg: cell           25           3
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           25           4
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           25           5
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           25           6
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           25           7
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1647987E-16
+  getCellAvg: cell           25           8
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+  getCellAvg: cell           25           9
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+  getCellAvg: cell           25          10
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1734723E-16
+  getCellAvg: cell           25          11
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           25          12
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1734723E-16
+  getCellAvg: cell           25          13
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1734723E-16
+  getCellAvg: cell           25          14
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           25          15
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           25          16
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.2081668E-16
+  getCellAvg: cell           25          17
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           25          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           25          19
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           25          20
+ triangle sum   0.2590661E-02 cut cell area   0.2592267E-02 dif   0.1605279E-05
+  getCellAvg: cell           25          21
+ triangle sum   0.7559053E-03 cut cell area   0.7662684E-03 dif   0.1036314E-04
+  getCellAvg: cell           26           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           26           2
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           26           3
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           26           4
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           26           5
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           26           6
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           26           7
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           26           8
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           26           9
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.8673617E-17
+  getCellAvg: cell           26          10
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           26          11
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           26          12
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           26          13
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           26          14
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           26          15
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           26          16
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           26          17
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           26          18
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           26          19
+ triangle sum   0.2044255E-02 cut cell area   0.2055624E-02 dif   0.1136884E-04
+  getCellAvg: cell           26          20
+ triangle sum   0.3064036E-03 cut cell area   0.3092019E-03 dif   0.2798352E-05
+  getCellAvg: cell           27           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           27           2
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           27           3
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           27           4
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           27           5
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           27           6
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           27           7
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           27           8
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           27           9
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.8673617E-17
+  getCellAvg: cell           27          10
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           27          11
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           27          12
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           27          13
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           27          14
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           27          15
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           27          16
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.3469447E-17
+  getCellAvg: cell           27          17
+ triangle sum   0.2527067E-02 cut cell area   0.2529923E-02 dif   0.2856210E-05
+  getCellAvg: cell           27          18
+ triangle sum   0.1026667E-02 cut cell area   0.1040932E-02 dif   0.1426474E-04
+  getCellAvg: cell           27          19
+ triangle sum   0.9046553E-05 cut cell area   0.9062089E-05 dif   0.1553592E-07
+  getCellAvg: cell           28           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+  getCellAvg: cell           28           2
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1647987E-16
+  getCellAvg: cell           28           3
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           28           4
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           28           5
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           28           6
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1604619E-16
+  getCellAvg: cell           28           7
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1647987E-16
+  getCellAvg: cell           28           8
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+  getCellAvg: cell           28           9
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+  getCellAvg: cell           28          10
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1734723E-16
+  getCellAvg: cell           28          11
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           28          12
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1734723E-16
+  getCellAvg: cell           28          13
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1734723E-16
+  getCellAvg: cell           28          14
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1387779E-16
+  getCellAvg: cell           28          15
+ triangle sum   0.2528864E-02 cut cell area   0.2532306E-02 dif   0.3441621E-05
+  getCellAvg: cell           28          16
+ triangle sum   0.1284647E-02 cut cell area   0.1297012E-02 dif   0.1236495E-04
+  getCellAvg: cell           28          17
+ triangle sum   0.1202520E-03 cut cell area   0.1210998E-03 dif   0.8477216E-06
+  getCellAvg: cell           29           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           29           2
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           29           3
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           29           4
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           29           5
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           29           6
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           29           7
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7806256E-17
+  getCellAvg: cell           29           8
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           29           9
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.8673617E-17
+  getCellAvg: cell           29          10
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           29          11
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.1040834E-16
+  getCellAvg: cell           29          12
+ triangle sum   0.2737004E-02 cut cell area   0.2737637E-02 dif   0.6326014E-06
+  getCellAvg: cell           29          13
+ triangle sum   0.1976401E-02 cut cell area   0.1986987E-02 dif   0.1058688E-04
+  getCellAvg: cell           29          14
+ triangle sum   0.9461409E-03 cut cell area   0.9572140E-03 dif   0.1107317E-04
+  getCellAvg: cell           29          15
+ triangle sum   0.6701161E-04 cut cell area   0.6744798E-04 dif   0.4363680E-06
+  getCellAvg: cell           30           1
+ triangle sum   0.2499681E-02 cut cell area   0.2508879E-02 dif   0.9197714E-05
+  getCellAvg: cell           30           2
+ triangle sum   0.2783110E-02 cut cell area   0.2783620E-02 dif   0.5096567E-06
+  getCellAvg: cell           30           3
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           30           4
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           30           5
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           30           6
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.7372575E-17
+  getCellAvg: cell           30           7
+ triangle sum   0.2783110E-02 cut cell area   0.2783620E-02 dif   0.5096567E-06
+  getCellAvg: cell           30           8
+ triangle sum   0.2499681E-02 cut cell area   0.2508879E-02 dif   0.9197714E-05
+  getCellAvg: cell           30           9
+ triangle sum   0.2064755E-02 cut cell area   0.2074120E-02 dif   0.9364857E-05
+  getCellAvg: cell           30          10
+ triangle sum   0.1517380E-02 cut cell area   0.1526961E-02 dif   0.9581020E-05
+  getCellAvg: cell           30          11
+ triangle sum   0.8549495E-03 cut cell area   0.8648011E-03 dif   0.9851612E-05
+  getCellAvg: cell           30          12
+ triangle sum   0.1497724E-03 cut cell area   0.1520197E-03 dif   0.2247348E-05
+  getCellAvg: cell           31           2
+ triangle sum   0.4749043E-04 cut cell area   0.4962660E-04 dif   0.2136179E-05
+  getCellAvg: cell           31           3
+ triangle sum   0.2344253E-03 cut cell area   0.2434210E-03 dif   0.8995675E-05
+  getCellAvg: cell           31           4
+ triangle sum   0.3419503E-03 cut cell area   0.3509065E-03 dif   0.8956155E-05
+  getCellAvg: cell           31           5
+ triangle sum   0.3419503E-03 cut cell area   0.3509065E-03 dif   0.8956155E-05
+  getCellAvg: cell           31           6
+ triangle sum   0.2344253E-03 cut cell area   0.2434210E-03 dif   0.8995675E-05
+  getCellAvg: cell           31           7
+ triangle sum   0.4749043E-04 cut cell area   0.4962660E-04 dif   0.2136179E-05
+there are    1 grids with      729 cells at level   1
+  rhodifmax    8.0623380327623639       at i,j=           19          27
+  max threads set to            1
+  
+ Done reading data, starting computation ...  
+  
+ Total mass at initial time:    5.2456876308574589     
+  getCellAvg: cell            1          23
+ triangle sum   0.1274688E-02 cut cell area   0.1261638E-02 dif  -0.1305046E-04
+  getCellAvg: cell            2          23
+ triangle sum   0.8225900E-03 cut cell area   0.8098738E-03 dif  -0.1271625E-04
+  getCellAvg: cell            3          23
+ triangle sum   0.5233491E-03 cut cell area   0.5108478E-03 dif  -0.1250130E-04
+  getCellAvg: cell            4          23
+ triangle sum   0.3743649E-03 cut cell area   0.3619688E-03 dif  -0.1239608E-04
+  getCellAvg: cell            1          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            2          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            3          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            4          24
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            1          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            2          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            3          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            4          25
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            1          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            2          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            3          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            4          26
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.0000000E+00
+  getCellAvg: cell            1          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            2          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            3          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            4          27
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            1          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            2          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            3          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            4          28
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.6938894E-17
+  getCellAvg: cell            1          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            2          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            3          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            4          29
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            1          30
+ triangle sum   0.2494697E-02 cut cell area   0.2503893E-02 dif   0.9195750E-05
+  getCellAvg: cell            2          30
+ triangle sum   0.2781065E-02 cut cell area   0.2781649E-02 dif   0.5845222E-06
+  getCellAvg: cell            3          30
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            4          30
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell            2          31
+ triangle sum   0.4458769E-04 cut cell area   0.4654265E-04 dif   0.1954953E-05
+  getCellAvg: cell            3          31
+ triangle sum   0.2293276E-03 cut cell area   0.2383214E-03 dif   0.8993782E-05
+  getCellAvg: cell            4          31
+ triangle sum   0.3368300E-03 cut cell area   0.3457843E-03 dif   0.8954276E-05
+  getCellAvg: cell           23           1
+ triangle sum   0.1271182E-02 cut cell area   0.1258129E-02 dif  -0.1305329E-04
+  getCellAvg: cell           24           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           25           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+  getCellAvg: cell           26           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           27           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif  -0.6938894E-17
+  getCellAvg: cell           28           1
+ triangle sum   0.2805272E-02 cut cell area   0.2805272E-02 dif   0.1561251E-16
+==> runclaw: Will take data from  /Users/berger/ho_amrclaw_amrcart/examples/ssvRedo
+==> runclaw: Will write output to  /Users/berger/ho_amrclaw_amrcart/examples/ssvRedo/_output
+==> runclaw: Removing all old fort/gauge files in  /Users/berger/ho_amrclaw_amrcart/examples/ssvRedo/_output
+
+==> Running with command:
+    /Users/berger/ho_amrclaw_amrcart/examples/ssvRedo/xamr
+
+ ==> runclaw: *** Runtime error: return code = 8
+ 
+==> runclaw: Done executing /Users/berger/ho_amrclaw_amrcart/examples/ssvRedo/xamr via clawutil.runclaw.py
+==> runclaw: Output is in  /Users/berger/ho_amrclaw_amrcart/examples/ssvRedo/_output
+==> runclaw: *** fortran returncode =  8    aborting

@@ -38,21 +38,25 @@ def setrun(claw_pkg='amrclaw'):
     #------------------------------------------------------------------
 
     probdata = rundata.new_UserData(name='probdata',fname='setprob.data')
-    probdata.add_param('mstage ',2, 'RK method order (coeffs set in setprob)')
-    probdata.add_param('ismp',    1,  ' stabilization method')
+    probdata.add_param('mstage ',1, 'RK method order (coeffs set in setprob)')
+    probdata.add_param('ismp',    0,  ' stabilization method')
     ## 1 = SRD
     ## 2 = DRD
     probdata.add_param('pwconst', False,  ' no slopes in plotting ')
-    probdata.add_param('max1d',36,' max size each dir for grid patches')
+    probdata.add_param('max1d',1900,' max size each dir for grid patches')
     probdata.add_param('nloops',     2,  '# closed loops or segments')
     probdata.add_param('xloop1',    .00001,  ' starting pt x')
     probdata.add_param('yloop1',    .99999, ' starting pt y')
     probdata.add_param('xloop2',    1.384,  ' starting pt x')
     probdata.add_param('yloop2',    0.0,  ' starting pt y')
     probdata.add_param('ghost_ccg',  False,  ' use ghost cells in cutcell/tile gradients')
-    probdata.add_param('limitTile',  1, ' 1 = BJ, 2 = LP') #same used for cell
+    probdata.add_param('limitTile',  0, ' 0=none, 1 = BJ, 2 = LP')
     probdata.add_param('lpChoice',   2,  ' 1 = restrictive, 2 = relaxed, if LP limiter used')
-    probdata.add_param('igradChoice', 2,' 0 = no grad, 1=1st order, 2=ptwise quad, 3=cellavg quad')
+    probdata.add_param('icutSlopes', 2, ' 0=none, 1=1storder, 2=ptwise quad,3=cellavg quad, (not used) 4=iirQuad,5=HO_cell avg quad')
+    probdata.add_param('iregSlopes', 2, ' 1=AG (not used), 2=2nd order central,no limiting, 3=ho quad,4=CentralwithMinModFV2ndOrderCase')
+    probdata.add_param('areaFrac', 0.5, ' merge until volume = areaFrac*dx*dx')
+    probdata.add_param('ghostOut', True,   ' output ghost cells for plotting ')
+    probdata.add_param('preMerge', False,  ' apply SRD to initial conditions')
 
 
     #------------------------------------------------------------------
@@ -92,8 +96,7 @@ def setrun(claw_pkg='amrclaw'):
     #clawdata.num_cells[0] = 324     # mx
     #clawdata.num_cells[1] = 324     # my
     #clawdata.num_cells[0] = 432     # mx
-    #clawdata.num_cells[1] = 432     # my
-    #clawdata.num_cells[0] = 864     # mx
+    #clawdata.num_cells[1] = 432     # my #clawdata.num_cells[0] = 864     # mx
     #clawdata.num_cells[1] = 864     # my
 
     # ---------------
@@ -124,7 +127,7 @@ def setrun(claw_pkg='amrclaw'):
 
     #clawdata.restart = True                # True to restart from prior results
     clawdata.restart = False               # True to restart from prior results
-    clawdata.restart_file = 'fort.chk12000'  # File to use for restart data
+    clawdata.restart_file = 'fort.chk05000'  # File to use for restart data
 
 
     # -------------
@@ -150,8 +153,10 @@ def setrun(claw_pkg='amrclaw'):
 
     elif clawdata.output_style == 3:
         # Output every step_interval timesteps over total_steps timesteps:
-        clawdata.output_step_interval =  10
-        clawdata.total_steps =  10
+        clawdata.output_step_interval = 1000
+        clawdata.total_steps = 1000
+        clawdata.output_step_interval = 1
+        clawdata.total_steps = 1
         #clawdata.output_t0 = True  # output at initial (or restart) time?
         clawdata.output_t0 = False  # output at initial (or restart) time?
 
@@ -243,8 +248,7 @@ def setrun(claw_pkg='amrclaw'):
     # --------------------
 
     # Number of ghost cells (usually 2)
-    #clawdata.num_ghost = 4  # needed for 2 stage RK + delta distrib
-    clawdata.num_ghost = 6  # needed for 2 stage RK + delta distrib
+    clawdata.num_ghost = 4  # needed for 2 stage RK + delta distrib
 
     # Choice of BCs at xlower and xupper:
     #   0 or 'user'     => user specified (must modify bcNamr.f to use this option)

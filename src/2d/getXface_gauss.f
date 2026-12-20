@@ -22,7 +22,8 @@ c
 
       w1 = 0.5d0*(1-dsqrt(3.d0)/3.d0)
       w2 = 0.5d0*(1+dsqrt(3.d0)/3.d0)
-      if (irr(irow,j) .eq. lstgrd .or. irr(irow+1,j) .eq. lstgrd) then  ! face must be regular
+      if (irr(irow,j) .eq. lstgrd .or. irr(irow+1,j) .eq. lstgrd) then  
+      ! face must be regular
              xface = xlow + dfloat(irow)*dx
              y1 = ylow + (dfloat(j)+0.d0)*dy
              y2 = ylow + (dfloat(j)-1.d0)*dy
@@ -30,7 +31,8 @@ c
              yface = 0.5d0*(1+rline(num)) * y1
      .             + 0.5d0*(1-rline(num)) * y2
 
-      else if (IS_CUT(irr(irow,j)) .and. IS_CUT(irr(irow+1,j))) then !use bottom cell to find top face
+      else if (IS_CUT(irr(irow,j)) .and. IS_CUT(irr(irow+1,j))) then 
+      !use bottom cell to find top face
               k = irr(irow,j)
               xreg =  xlow + irow*dx
               do 10 kside = 1, 6

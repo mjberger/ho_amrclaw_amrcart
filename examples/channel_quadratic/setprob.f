@@ -63,17 +63,53 @@ c     # comment lines starting with #:
      &           lpChoice
 
 
-      read(7,*) nTerms
-      write(*,*) "Use ",nTerms," terms in cell gradient"
-      write(outunit,*) "Use ", nTerms," terms in tile gradient"
-      write(*,*)" 2 terms means first order gradient, 5 means 2nd order"
-      write(outunit,*)" 2 means first order gradient, 5 means 2nd order"
+      !read(7,*) nTerms
+      !write(*,*) "Use ",nTerms," terms in cell gradient"
+      !write(outunit,*) "Use ", nTerms," terms in tile gradient"
+      !write(*,*)" 2 terms means first order gradient, 5 means 2nd order"
+      !write(outunit,*)" 2 means first order gradient, 5 means 2nd order"
 
-      read(7,*) numMergeTerms
-      write(*,*) "Use ",numMergeTerms," terms in tile gradient"
-      write(outunit,*) "Use ", numMergeTerms," terms in tile gradient"
-      write(*,*)" 2 terms means first order gradient, 5 means 2nd order"
-      write(outunit,*)" 2 means first order gradient, 5 means 2nd order"
+      !read(7,*) numMergeTerms
+      !write(*,*) "Use ",numMergeTerms," terms in tile gradient"
+      !write(outunit,*) "Use ", numMergeTerms," terms in tile gradient"
+      !write(*,*)" 2 terms means first order gradient, 5 means 2nd order"
+      !write(outunit,*)" 2 means first order gradient, 5 means 2nd order"
+
+      read(7,*) igradChoice
+      write(*,*)" Use ",igradChoice," choice for cut cell gradient"
+      write(*,*)" 0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad."
+      write(outunit,*)" Use ",igradChoice," choice for gradient"
+      write(outunit,*)" 0 = none, 1=1st order, 2=ptwise quad., ",
+     &             " 3 = cell avg.quad.,4 = my orig, 5 = my new ho quad"
+      if (igradChoice .eq. 0) then
+         if (ssw .ne. 0) then
+            write(*,*)" ssw = ",ssw," resetting to 0 to match ",
+     &                " igradChoice =  ", igradChoice
+            ssw = 0.d0
+            nolimiter = .true. ! might as well since no gradients
+         endif
+      endif
+
+      read(7,*) iregSlopes
+      write(*,*)" Use ",iregSlopes," choice for regular cell gradient"
+      write(*,*)" 1=AG , 2=my orig, 3=my new ho quad "
+      write(outunit,*)" Use ",iregSlopes,
+     &                  " choice for regular cell gradient"
+      write(outunit,*)" 1=AG, 2=my orig, 3=my new ho quad"
+
+      read(7,*) areaFrac
+      write(*,*)"merging cell volume fraction = ", areaFrac
+      write(outunit,*)"merging cell volume fraction = ", areaFrac
+
+      read(7,*) ghostOut
+      write(*,*)"Plotting incude ghost cells with ghostOut  = ",ghostOut
+      write(outunit,*)"Plotting incude ghost cells with ghostOut  = ",
+     &                 ghostOut
+
+      read(7,*) preMerge
+      write(*,*)" Setting preMerge = ",preMerge
+      write(outunit,*)" Setting preMerge = ",preMerge
+
 
       iprob = 19
       write(*,*)"Setprob is setting iprob = ",iprob

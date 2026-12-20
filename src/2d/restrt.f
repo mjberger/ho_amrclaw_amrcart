@@ -72,7 +72,7 @@ c     # need to allocate for dynamic memory:
       read(rstunit) poly,ar,points,wt,xcirr,ycirr,
      1              volMerge,xcentMerge,ycentMerge,qmshifts,
      2              dcubicshifts
-      read(rstunit) iidx,jidx,ixg,iyg,nxtirr,svi,svj,ncount
+      read(rstunit) iidx,jidx,ixg,iyg,nxtirr
       read(rstunit) xloops,yloops,nloops,lhead,nplot
 
       close(rstunit) 

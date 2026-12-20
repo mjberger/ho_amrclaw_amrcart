@@ -2,20 +2,22 @@ c
 c---------------------------------------------------------------------
 c
 c
-      subroutine irregflux(q,firreg,irr,mitot,mjtot,dx,dy,
-     &                 lstgrd,xlow,ylow,mptr,qx,qy,lwidth,nvar)
+      subroutine irregflux(qp,firreg,irr,mitot,mjtot,dx,dy,
+     &                 lstgrd,xlow,ylow,mptr,qx,qy,lwidth,nvar,time)
 
       use amr_module
 
       implicit double precision (a-h,o-z)
 
-      dimension q(nvar,mitot,mjtot), irr(mitot,mjtot)
+      dimension qp(nvar,mitot,mjtot), irr(mitot,mjtot)
       dimension qx(nvar,mitot,mjtot),qy(nvar,mitot,mjtot)
       dimension firreg(nvar,-1:irrsize)
 c
-c     # Compute irregular flux in cut cells. Solve Riemann problems
-c     # assume there are less than mtsize irregular cell sides on 
-c     # any particular grid.
+c     # loworder flag indicates if q or qp coming in to this routine.
+c     # for low order, to match orig srd, use qp
+c
+c     # Compute irregular flux in cut cells. old version solved Riemann problems
+c     # new one just uses pressure extrap
 c
 c ###
      
@@ -66,13 +68,9 @@ c     # compute (alf,beta) = unit normal to boundary pointing in.
          alf = (hsy1-hsy2)/rlen
          beta = (hsx2-hsx1)/rlen
 c     
-c     # compute boundary data  - q already has primitive variables 
-c   ACTUALLY q in CONS now, for higher order version. not yet prim
+c   # for high order methods, q in CONS now
+c   # for low order q in primitive vars. 
 
-         rho_c    = q(1,ix0,iy0)
-         u_c      = q(2,ix0,iy0)
-         v_c      = q(3,ix0,iy0)
-         pr_c     = q(4,ix0,iy0)
 
          bxpt = .5d0*(hsx1+hsx2)
          bypt = .5d0*(hsy1+hsy2)
@@ -81,11 +79,15 @@ c   ACTUALLY q in CONS now, for higher order version. not yet prim
          xdif = (bxpt-x0)
          ydif = (bypt-y0)
 
+         rho    = qp(1,ix0,iy0)
+         u      = qp(2,ix0,iy0)
+         v      = qp(3,ix0,iy0)
+         pr     = qp(4,ix0,iy0)
 
-         rho = rho_c + xdif*qx(1,ix0,iy0) + ydif*qy(1,ix0,iy0)
-         u   = u_c +   xdif*qx(2,ix0,iy0) + ydif*qy(2,ix0,iy0)
-         v   = v_c +   xdif*qx(3,ix0,iy0) + ydif*qy(3,ix0,iy0)
-         pr  = pr_c +  xdif*qx(4,ix0,iy0) + ydif*qy(4,ix0,iy0)
+         rho = rho + xdif*qx(1,ix0,iy0) + ydif*qy(1,ix0,iy0)
+         u   = u +   xdif*qx(2,ix0,iy0) + ydif*qy(2,ix0,iy0)
+         v   = v +   xdif*qx(3,ix0,iy0) + ydif*qy(3,ix0,iy0)
+         pr  = pr +  xdif*qx(4,ix0,iy0) + ydif*qy(4,ix0,iy0)
 
 c     
 c     NEW WAY: NO RP, JUST PRESSURE AT BNDRY, NO RP

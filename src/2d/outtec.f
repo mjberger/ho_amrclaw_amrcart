@@ -3,7 +3,7 @@ c -------------------------------------------------------------
 c
       subroutine outtec(q,nvar,mptr,irr,mitot,mjtot,
      1                  lstgrd,dx,dy,xlow,ylow,time,
-     2                  numHoods,ibunit,iir,jjr)
+     2                  ncount,numHoods,ibunit,iir,jjr)
 c
       use amr_module
       implicit double precision (a-h,o-z)
@@ -12,14 +12,16 @@ c
       ! use temporary array for qp to avoid converting back
       dimension qp(nvar,mitot,mjtot), qpt(nvar,mitot,mjtot)  
       integer numHoods(mitot,mjtot), irr(mitot,mjtot) 
+      integer ncount(mitot,mjtot)
       integer iir(mitot,mjtot), jjr(mitot,mjtot) 
       dimension qx(nvar,mitot,mjtot),qy(nvar,mitot,mjtot)
+      dimension qxx(nvar,mitot,mjtot),qxy(nvar,mitot,mjtot)
+      dimension qyy(nvar,mitot,mjtot)
       dimension valprim(4)
       dimension exactsoln(1)
       include "cuserdt.i"
       common /order2/ ssw, quad, nolimiter
       logical  quad, nolimiter
-      logical ghostOut
       logical isAllSolid,checkIfAllSolid
       character ch
 c
@@ -46,10 +48,11 @@ c     tecplot doesnt like zeroes
 c
        qx = 0.d0
        qy = 0.d0
+       qxx = 0.d0
+       qxy = 0.d0
+       qyy = 0.d0
 
-c  if want to output ghost cells too change this flag
-       !ghostOut = .false.
-       ghostOut = .true.
+       ! ghostOut an input param in setrun.py read in setprob.f
        if (ghostOut) then
           ist = 1
           iend = mitot
@@ -69,8 +72,9 @@ c     pwconst =  .false.
       if (pwconst) go to 9
 
       if (ssw .ne. 0.d0) then
-        call qslopes(qp,qpt,qx,qy,qxx,qxy,qyy,mitot,mjtot,irr,lstgrd,
-     &               nghost,dx,dy,xlowb,ylowb,mptr,nvar,iir,jjr)
+        call slopes(q,qp,qx,qy,qxx,qxy,qyy,mitot,mjtot,irr,lstgrd,
+     &               nghost,dx,dy,xlowb,ylowb,mptr,nvar,iir,jjr,
+     &               istage,lowOrder)
       endif
 
  9    continue
@@ -107,7 +111,7 @@ c        # test again for kirr -1 in case want to view in tecplot
             ycen = ycirr(kirr)
             ch = '+'
 c           reconstruct to midpt of solid bndry and output to special file for cylinder case
-            call dumpBndry(qp,qx,qy,irr,mitot,mjtot,i,j,
+            call dumpBndry(qp,qx,qy,qxx,qxy,qyy,mitot,mjtot,i,j,kirr,
      &                     nvar,ibunit,mptr)
          endif
 
@@ -140,7 +144,7 @@ c
          end do
 
          write(14,102) xc,yc,(valprim(ivar),ivar=1,nvar),
-     &                  xcen,ycen,ncount(kirr),numHoods(i,j),i,j,
+     &                  xcen,ycen,ncount(i,j),numHoods(i,j),i,j,
      &                  kirr,volFrac,mptr
  102     format(8e25.15,5i8,1e10.2,i5)
         end do

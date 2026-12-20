@@ -15,6 +15,7 @@ c
       dimension qxx(nvar,mitot,mjtot),qyy(nvar,mitot,mjtot)
       dimension qxy(nvar,mitot,mjtot)
       dimension firreg(nvar,-1:irrsize)
+      dimension Uout(nvar)
 c
 c     # Compute irregular flux in cut cells. Solve Riemann problems
 c     # assume there are less than mtsize irregular cell sides on 
@@ -72,17 +73,18 @@ c     # compute (alf,beta) = unit normal to boundary pointing in.
          alf = (hsy1-hsy2)/rlen
          beta = (hsx2-hsx1)/rlen
 c     
-c     # compute boundary data  - q already has primitive variables 
+c     # compute boundary data  - for higher order schemes,
+c     # q in conserved vars (at least for now) so need to find pressure
 c     
          w1 = 0.5d0*(1-dsqrt(3.d0)/3.d0)
          w2 = 0.5d0*(1+dsqrt(3.d0)/3.d0)
          x0   = xcirr(k)
          y0   = ycirr(k)
 
-         firreg(:,k) = 0.d0   ! initialize since will accumulate at gauss points
+         firreg(:,k) = 0.d0   ! initialize for accumulation at gauss points
          do 33 nn = 1,2
 
-           if(nn .eq. 1) then
+           if (nn .eq. 1) then
              bxpt = w1*hsx1+(1.d0-w1)*hsx2
              bypt = w1*hsy1+(1.d0-w1)*hsy2
            else
@@ -94,44 +96,50 @@ c
            xdif = (bxpt-x0)
            ydif = (bypt-y0)
 
-           rho_c    = q(1,ix0,iy0)
-           rhou_c   = q(2,ix0,iy0)
-           rhov_c   = q(3,ix0,iy0)
-           rhoE_c   = q(4,ix0,iy0)
+c          rho_c    = q(1,ix0,iy0)
+c          rhou_c   = q(2,ix0,iy0)
+c          rhov_c   = q(3,ix0,iy0)
+c          rhoE_c   = q(4,ix0,iy0)
 
 c   evaluate at gauss points on boundary in conserved vars to get
 c   pointwise values, then compute pressure
 
-          rho = rho_c + xdif*qx(1,ix0,iy0) + ydif*qy(1,ix0,iy0)
-     .   + qxx(1,ix0,iy0)*(0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
-     .   + qxy(1,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
-     .   + qyy(1,ix0,iy0)*(0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
+c         rho = rho_c + xdif*qx(1,ix0,iy0) + ydif*qy(1,ix0,iy0)
+c    .   + qxx(1,ix0,iy0)*(0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
+c    .   + qxy(1,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
+c    .   + qyy(1,ix0,iy0)*(0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
 
-          rhou = rhou_c + xdif*qx(2,ix0,iy0) + ydif*qy(2,ix0,iy0)
-     .   + qxx(2,ix0,iy0)*( 0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
-     .   + qxy(2,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
-     .   + qyy(2,ix0,iy0)*( 0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
+c         rhou = rhou_c + xdif*qx(2,ix0,iy0) + ydif*qy(2,ix0,iy0)
+c    .   + qxx(2,ix0,iy0)*( 0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
+c    .   + qxy(2,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
+c    .   + qyy(2,ix0,iy0)*( 0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
 
-          rhov = rhov_c +   xdif*qx(3,ix0,iy0) + ydif*qy(3,ix0,iy0)
-     .   + qxx(3,ix0,iy0)*( 0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
-     .   + qxy(3,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
-     .   + qyy(3,ix0,iy0)*( 0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
+c         rhov = rhov_c +   xdif*qx(3,ix0,iy0) + ydif*qy(3,ix0,iy0)
+c    .   + qxx(3,ix0,iy0)*( 0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
+c    .   + qxy(3,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
+c    .   + qyy(3,ix0,iy0)*( 0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
 
-           rhoE  = rhoE_c +  xdif*qx(4,ix0,iy0) + ydif*qy(4,ix0,iy0)
-     &      + qxx(4,ix0,iy0)*( 0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
-     &      + qxy(4,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
-     &      + qyy(4,ix0,iy0)*( 0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
+c          rhoE  = rhoE_c +  xdif*qx(4,ix0,iy0) + ydif*qy(4,ix0,iy0)
+c    &      + qxx(4,ix0,iy0)*( 0.5d0*xdif**2-(dx**2)*poly(8,1,k)   )
+c    &      + qxy(4,ix0,iy0)*( xdif*ydif-dx*dy*poly(9,1,k) )
+c    &      + qyy(4,ix0,iy0)*( 0.5d0*ydif**2 -(dy**2)*poly(10,1,k) )
 
-c     
+c          rmomsq = (rhou**2 + rhov**2)
+c          pr = 0.4d0*(rhoE - 0.5d0*rmomsq/rho)
+
+      
 c          ##  JUST NEED PRESSURE AT BNDRY
 c     
-           rmomsq = (rhou**2 + rhov**2)
-           pr = 0.4d0*(rhoE - 0.5d0*rmomsq/rho)
+           call evalU(Uout,xdif,ydif,q,qx,qy,qxx,qxy,qyy,ix0,iy0,k,
+     &                mitot,mjtot,nvar)
+           Uoutvel = Uout(2)**2 + Uout(3)**3
+           pr = .4d0*(Uout(4)-0.5d0*Uoutvel/Uout(1))
 
            !firreg(1,k) = firreg(1,k) + 0.5d0*(  0.d0          )
            firreg(2,k) = firreg(2,k) + 0.5d0*(  rlen*alf*pr   )
            firreg(3,k) = firreg(3,k) + 0.5d0*(  rlen*beta*pr  )
            !firreg(4,k) = firreg(4,k) + 0.5d0*(  0.d0          )
+
  33     continue
         k = iabs(nxtirr(k))
       end do

@@ -119,6 +119,8 @@ c
       timeGrdfit2        = 0
       timeRegridding     = 0
       timeRegriddingCPU  = 0.d0
+      timeStepgrid       = 0
+      timeStepgridCPU    = 0.d0
       timeTick           = 0
       timeTickCPU        = 0.d0
       timeUpdating       = 0

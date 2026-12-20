@@ -1,27 +1,31 @@
 c
 c ---------------------------------------------------------------------
 c
-       subroutine mnslopes(irr,mitot,mjtot,lwidth,dx,dy,xlow,ylow,
-     &                    lstgrd,numHoods,mioff,mjoff,
-     &                    qMerge,nvar,gradmx,gradmy)
+       subroutine mnslopes(irr,mitot,mjtot,lwidth,dx,dy,
+     &                     xlow,ylow,
+     &                    lstgrd,numHoods,ncount,areaMin,mioff,mjoff,
+     &                    qMerge,nvar,qmx,qmy)
 
        use amr_module
        implicit double precision (a-h, o-z)
        include "cuserdt.i"
 
        dimension irr(mitot,mjtot)
-       dimension gradmx(nvar,irrsize), gradmy(nvar,irrsize)
+       dimension qmx(nvar,mitot,mjtot), qmy(nvar,mitot,mjtot)
        dimension qMerge(nvar,mitot,mjtot), numHoods(mitot,mjtot)
+       dimension nCount(mitot,mjtot)
        dimension mioff(mitot,mjtot),mjoff(mitot,mjtot)
 
        dimension a(5,5),b(5),rhs(5,nvar)
        dimension nborList(35,2)
        character c2
 
-       logical OUT_OF_RANGE
+       logical IS_OUTSIDE, OUT_OF_RANGE
        logical quad, nolimiter,verbose
        common /order2/ ssw, quad, nolimiter
 
+       IS_OUTSIDE(x,y) = (x .lt. xlower .or. x .gt. xupper .or.
+     .                    y .lt. ylower .or. y .gt. yupper)
 
        OUT_OF_RANGE(i,j) = (i .lt. 1 .or. i .gt. mitot .or.
      .                      j .lt. 1 .or. j .gt. mjtot)
@@ -35,7 +39,7 @@ c
             if (k .eq. -1 .or. k .eq. lstgrd) cycle 
             if (ar(k) .gt. areaMin) cycle  ! wont need gradient
             call getCellCentroid(lstgrd,i,j,xc,yc,xlow,ylow,dx,dy,k)
-            if (OUT_OF_RANGE(i,j)) cycle  
+            if (IS_OUTSIDE(xc,yc) .or. OUT_OF_RANGE(i,j)) cycle  
 
             nborCount = 0 ! if not enough cant use quad, drop to linear
 
@@ -55,6 +59,7 @@ c
                if (koff .eq. -1) go to 22
                call getCellCentroid(lstgrd,i+ioff,j+joff,xcn,ycn,
      &                              xlow,ylow,dx,dy,koff)
+               if (IS_OUTSIDE(xcn,ycn)) go to 22
 
                nborCount = nborCount + 1
                nborList(nborCount,1) = i+ioff
@@ -78,7 +83,7 @@ c
                rhs(2,:) = rhs(2,:) + deltay * 
      .                    (qMerge(:,i+ioff,j+joff) - qMerge(:,i,j))
                ! if (numMergeTerms .eq. 5) then 
-               if (igradChoice .eq. 2) then  ! ptwise quadratic
+               if (icutSlopes .eq. 2) then  ! ptwise quadratic
                   a(1,3) = a(1,3) + deltax*deltax**2
                   a(1,4) = a(1,4) + deltax*deltax*deltay
                   a(1,5) = a(1,5) + deltax*deltay**2
@@ -100,7 +105,7 @@ c
                endif
  22          continue
 
-             if (igradChoice .eq. 1) then ! 1st order gradients, 2 unknowns
+             if (icutSlopes .eq. 1) then ! 1st order gradients, 2 unknowns
                c11 = sqrt(a(1,1))
                c12 = a(1,2) / c11
                c22 = sqrt(a(2,2) - c12**2)
@@ -109,8 +114,8 @@ c
                   do m = 1, nvar
                     b(1) = rhs(1,m) / c11
                     b(2) = (rhs(2,m) - c12*b(1))/c22
-                    gradmy(m,k) = b(2) / c22
-                    gradmx(m,k) = (b(1) - c12*gradmy(m,k))/c11
+                    qmy(m,i,j) = b(2) / c22
+                    qmx(m,i,j) = (b(1) - c12*qmy(m,i,j))/c11
                   end do
                else
                  write(*,*)"found c22=0 for cell ",i,j
@@ -154,8 +159,8 @@ c
                 w2 = (b(2)-c25*w5-c24*w4-c23*w3)/c22
                 w1 = (b(1)-c15*w5-c14*w4-c13*w3-c12*w2)/c11
 
-                gradmy(m,k) = w2
-                gradmx(m,k) = w1
+                qmy(m,i,j) = w2
+                qmx(m,i,j) = w1
              end do
 
              endif

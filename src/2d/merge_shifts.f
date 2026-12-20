@@ -1,5 +1,5 @@
-      subroutine merge_shifts(irr,mitot,mjtot,lwidth,hx,hy,xlow,ylow,
-     . lstgrd, numHoods) 
+      subroutine merge_shifts(ncount,irr,mitot,mjtot,lwidth,hx,hy,
+     &                        xlow,ylow,lstgrd, numHoods) 
 
 ! !   INPUTS:
 ! !   REQUIRED GRID DATA
@@ -23,9 +23,11 @@
       implicit double precision (a-h, o-z)
 
       dimension irr(mitot,mjtot), numHoods(mitot,mjtot)
+      dimension ncount(mitot,mjtot)
 
 
       include "quadrature.i"
+      include "cuserdt.i"
 
 
       ! recompute the shifts
@@ -40,11 +42,16 @@
           shiftmxy = 0.d0
           shiftmyy = 0.d0
 
+          shiftmxxx = 0.d0
+          shiftmxxy = 0.d0
+          shiftmxyy = 0.d0
+          shiftmyyy = 0.d0
+
           x0 = xcentMerge(k)
           y0 = ycentMerge(k)
           arr = volMerge(k)
 
-          do 340 ic = 0, ncount(k) ! my count 1 less than AG
+          do 340 ic = 0, ncount(i,j) ! my count 1 less than AG
 !           AG data structure)
 !           ioff = mi(k,ic)
 !           joff = mj(k,ic)
@@ -102,6 +109,17 @@
                  shiftmyy = shiftmyy + (artri/arr)*wtri(itq)*
      .                       (yval-y0)**2 /(hy**2)
 
+                 if (icutSlopes .ne. 5) cycle 
+                 ! want higher order poly, compute more moments
+                 shiftmxxx = shiftmxxx + (artri/arr)*
+     .                       wtri(itq)*(xval-x0)**3 /(hx**3)
+                 shiftmxxy = shiftmxxy + (artri/arr)*
+     .              wtri(itq)*(yval-y0)*(xval-x0)**2/(hy*hx**2)
+                 shiftmxyy = shiftmxyy + (artri/arr)*
+     .              wtri(itq)*(xval-x0)*(yval-y0)**2 /(hx*hy**2)
+                 shiftmyyy = shiftmyyy + (artri/arr)*
+     .                       wtri(itq)*(yval-y0)**3 /(hy**3)
+
  229         continue ! for each quadrature point on each triangle
  219        continue ! for each triangle
 
@@ -111,6 +129,13 @@
         qmshifts(1,k)  = shiftmxx
         qmshifts(2,k)  = shiftmxy
         qmshifts(3,k)  = shiftmyy
+
+        if (icutSlopes .eq. 5) then
+           qmshifts(4,k) = shiftmxxx  
+           qmshifts(5,k) = shiftmxxy  
+           qmshifts(6,k) = shiftmxyy  
+           qmshifts(7,k) = shiftmyyy  
+        endif
 
  719  continue ! iterate over each cell in the grid
 

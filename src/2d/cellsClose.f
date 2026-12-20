@@ -11,15 +11,26 @@ c
        dimension irr(mitot,mjtot)
 
 
-       do 10 j = lwidth+1, mjtot-lwidth
-       do 10 i = lwidth+1, mitot-lwidth
+       !do 10 j = lwidth+1, mjtot-lwidth
+       !do 10 i = lwidth+1, mitot-lwidth
+       do 10 j = 2, mjtot-1
+       do 10 i = 2, mitot-1
           k = irr(i,j)
-          if (k .eq. -1 .or. k .eq. lstgrd) go to 10
+          !if (k .eq. -1 .or. k .eq. lstgrd) go to 10
+          if (k .eq. -1) go to 10
 c
 c         make sure cut cell closes
 c
           sumx = ffluxlen(i+1,j) - ffluxlen(i,j) 
           sumy = gfluxlen(i,j+1) - gfluxlen(i,j)
+          if (k .eq. lstgrd) then
+            if (dabs(sumx).gt.1.d-14.or. 
+     &          dabs(sumy).gt.1.d-14) then
+              write(*,900) i,j,sumx,sumy
+ 900          format(" full cell ",2i5," doesnt close by ",2e25.15)
+            endif
+            go to 10
+         endif
 
 c         next get length of irregular side
           do 20 kside = 1, 6
@@ -35,12 +46,11 @@ c         next get length of irregular side
  25      rlen = sqrt((y1-y2)**2 + (x1-x2)**2)
          alf = (y2-y1)/rlen
          beta = (x1-x2)/rlen
-         sumx = sumx - alf*rlen
-         sumy = sumy - beta*rlen
-c        if (dabs(sumx).gt.1.d-12*dx .or. dabs(sumy).gt.1.d-12*dy) then
-           write(*,900) i,j,sumx,sumy
- 900       format(" cut cell ",2i5," doesnt close by ",2e25.15)
-c        endif
+         if (dabs(sumx-alf*rlen).gt.1.d-12 .or. 
+     &      dabs(sumy-beta*rlen).gt.1.d-12) then
+           write(*,901) i,j,sumx-alf*rlen,sumy-beta*rlen
+ 901       format(" cut cell ",2i5," doesnt close by ",2e25.15)
+         endif
 c
  10      continue
 

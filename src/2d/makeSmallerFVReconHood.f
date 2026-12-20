@@ -2,7 +2,7 @@ c
 c -------------------------------------------------------------------
 c
       subroutine makeFVReconHood(irr,mitot,mjtot,lwidth,lstgrd,dx,dy,
-     &                           xlow,ylow,iir,jjr,igradChoice)
+     &                           xlow,ylow,iir,jjr,icutSlopes)
 
       use amr_module
 
@@ -20,15 +20,15 @@ c
      .                  j .eq. 1 .or. j .eq.  mjtot)
 
 
-      if (igradChoice .eq. 4) then
+      if (icutSlopes .eq. 4) then
         reconTOLx = 1.5d0*dx  ! equiv to distance between cell center and 
         reconTOLy = 1.5d0*dy  ! neighbor's far edge
         iir = 1
         jjr = 1
         nco = 3
-      else
-        reconTOLx = 2.5d0*dx  ! equiv to distance between cell center and 
-        reconTOLy = 2.5d0*dy  ! neighbor's far edge
+      else if (icutSlopes .eq. 5) then
+        reconTOLx = 2.9d0*dx  ! equiv to distance between cell center and 
+        reconTOLy = 2.9d0*dy  ! neighbor's far edge
         iir = 2
         jjr = 2
         nco = 5

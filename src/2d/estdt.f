@@ -11,11 +11,10 @@ c
        include "cuserdt.i"
 
 c
-
        mine = .false.
 
        if (mine) then
-       dtgrid = rinfinity ! initialize in case all solid cells
+       dt= rinfinity ! initialize in case all solid cells
        speedmax =  0.d0
        do 20 j = lwidth+1, mjtot-lwidth
        do 10 i = lwidth+1, mitot-lwidth
@@ -40,7 +39,8 @@ c
           endif
 
        else ! AG way
-          dtgrid = -rinfinity ! initialize in case all solid cells
+          !dt = -rinfinity ! initialize in case all solid cells
+          dt = rinfinity ! initialize in case all solid cells
           do j = lwidth+1, mjtot-lwidth
           do i = lwidth+1, mitot-lwidth
             if (irr(i,j) .ne. -1) then
@@ -53,11 +53,15 @@ c
                c    = dsqrt(gamma*p/rho)
                sp1 = abs(u)+c
                sp2 = abs(v)+c
-               dtgrid = max(dtgrid, (sp1/dx + sp2/dy))
+               dtx = cflcart*dx/sp1
+               dty = cflcart*dy/sp2
+               !dtgrid = max(dtgrid, (sp1/dx + sp2/dy))
+               dt= min(dt, dtx,dty)
             endif   
           end do 
           end do 
-          dtgrid = cflcart / dtgrid
+          !dtgrid = cflcart / dtgrid
+          dtgrid = dt
        endif
 c
 c      write(*,*) "setting dt = ",dtgrid

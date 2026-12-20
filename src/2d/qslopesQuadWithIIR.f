@@ -35,7 +35,7 @@ c
 
 c   ##########
 c   #  compute slopes for cut cells using least squares approach
-c   #  code for igradChoice  = 4 - fit quadratic using cell averages using iir,jjr  
+c   #  code for icutSlopes  = 4 - fit quadratic using cell averages using iir,jjr  
 c   ##########
 
 c
@@ -48,7 +48,6 @@ c     first save everything into unlim (even though limited already
 c     on flow cells. will add unlimited cut gradients
 
       nTerms = 5 ! for quadratic through cell avg
-      quad = .false.
 
       do 110 iy0 = 1, mjtot
       do 110 ix0 = 1, mitot
@@ -63,8 +62,8 @@ c     on flow cells. will add unlimited cut gradients
          endif
 
          if (k .eq. lstgrd) then
-c           nco = 1
-            nco = 2  ! testing new AG formulation of regular cells that uses 2
+            nco = 1 ! testing new AG formulation of regular cells that uses 2
+            if (icutSlopes .eq. 4) nco = 2
          else
             nco = 2
          endif

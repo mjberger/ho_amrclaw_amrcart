@@ -101,7 +101,10 @@ c          ## use this cell
  14     continue
  15     continue
 
-      if (newend .lt. 7) then  ! repeat with larger offset to find more nbors
+      !if (newend .lt. 7) then  ! repeat with larger offset to find more nbors
+      ! Note that newend=6 means only 5 neighbors (from 2-6) on list.
+      ! this is exactly enough, but may not be enough for stable least squqares
+      if (newend .lt. 6) then  ! repeat with larger offset to find more nbors
          newend = nend  ! reset for another go round with larger nhood
          nco = nco + 1
          !! note that right now using square neighborhood

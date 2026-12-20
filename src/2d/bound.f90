@@ -156,10 +156,10 @@ subroutine bound(time,nvar,ng,valbig,mitot,mjtot,mptr,aux,naux,istage,irr,lstgrd
   ! used to be done from filpatch, but now only for recursive calls with new patch
   ! where the info matches. more efficient to do whole grid at once, and avoid copying
   dt = possk(level)
-  stageTime = time + timeFrac(istage) * dt
   if (istage .eq. 1) then
-  call bc2amr(valbig,aux,mitot,mjtot,nvar,naux,hx,hy,level,stageTime,    &
-              xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
+     stageTime = time + timeFrac(istage) * dt
+     call bc2amr(valbig,aux,mitot,mjtot,nvar,naux,hx,hy,level,stageTime,    &
+                 xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
   endif
 
 end subroutine bound

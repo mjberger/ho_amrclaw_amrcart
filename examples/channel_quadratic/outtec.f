@@ -19,7 +19,6 @@ c
       include "cuserdt.i"
       common /order2/ ssw, quad, nolimiter
       logical  quad, nolimiter
-      logical ghostOut
       logical isAllSolid,checkIfAllSolid
       character ch
 c
@@ -47,9 +46,7 @@ c
        qx = 0.d0
        qy = 0.d0
 
-c  if want to output ghost cells too change this flag
-       !ghostOut = .false.
-       ghostOut = .true.
+c  ghostOut an input param in setrun.py read in setprob.f
        if (ghostOut) then
           ist = 1
           iend = mitot

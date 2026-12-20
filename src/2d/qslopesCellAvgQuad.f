@@ -23,7 +23,7 @@ c
       logical   prflag, quad, enufNbor
       logical all_nbors_exist
       logical IS_EXTERIOR_AND_BAD, IS_EXTERIOR
-      data      prflag/.true./
+      data      prflag/.false./
 
       IS_EXTERIOR(x,y) = (x .lt. 0.d0 .or. x .gt. xprob .or. 
      &                    y .lt. 0.d0 .or. y .gt.  yprob)
@@ -37,7 +37,7 @@ c
 
 c   ##########
 c   #  compute slopes for cut cells using least squares approach
-c   #  code for igradChoice  = 3 - fit quadratic using cell averages 
+c   #  code for icutSlopes  = 3 - fit quadratic using cell averages 
 c   ##########
 
 c
@@ -279,29 +279,4 @@ c
       endif
 c
  99   return
-      end
-c
-c ----------------------------------------------------------
-c
-      logical function all_nbors_exist(i,j,nco,irr,lstgrd,mitot,mjtot)
-
-      dimension irr(mitot,mjtot)
-     
-      all_nbors_exist = .false.  ! initialize
-
-      ! check if index out of bounds
-      if (j-nco .lt. 1 .or. j+nco .gt. mjtot .or. 
-     &    i-nco .lt. 1 .or. i+nco .gt. mitot) return
-
-      ! check for regular stencil
-      do joff = j-nco, j+nco
-      do ioff = i-nco, i+nco
-        k = irr(ioff,joff)
-        if (k .eq. -1) return
-        if (k .ne. lstgrd) return
-      end do
-      end do
-
-      all_nbors_exist = .true. ! if made it to here
-      return
       end

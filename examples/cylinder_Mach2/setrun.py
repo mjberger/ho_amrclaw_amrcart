@@ -51,6 +51,11 @@ def setrun(claw_pkg='amrclaw'):
     #probdata.add_param('nTerms',     5,  ' 2 = first order cell gradient, 5 = second order')
     #probdata.add_param('numMergeTerms', 5,' 2 = first order tile gradient, 5 = second order')
     probdata.add_param('igradChoice', 2,' 0 = no grad, 1=1st order, 2=ptwise quad, 3=cellavg quad')
+    # added these params havent tested
+    probdata.add_param('iregSlopes', 3, ' 1=AG, 2=my orig quad, 3=my new ho quad')
+    probdata.add_param('areaFrac', 0.5, ' merge until volume = areaFrac*dx*dx')
+    probdata.add_param('ghostOut', False,  ' output ghost cells for plotting ')
+    probdata.add_param('preMerge', False,  ' apply SRD to initial conditions')
 
 
     #------------------------------------------------------------------

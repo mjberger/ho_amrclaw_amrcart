@@ -4,7 +4,7 @@ c
 c
 c     =====================================================
        subroutine qinit(meqn,mbc,mx,my,xcorn,ycorn,
-     &                   dx,dy,q,maux,aux,lstgrd,irr)
+     &                   dx,dy,q,maux,aux,lstgrd,irr,start_time)
 c     =====================================================
 c
 c     # Set initial conditions for q.
@@ -22,6 +22,8 @@ c  put these vals in for solid cells
        uSolid   = 0.0d0
        vSolid   = 0.0d0
        pSolid   = 1.0d0
+       xlo_patch = xcorn - mbc*dx
+       ylo_patch = ycorn - mbc*dy
 
 c      use pointwise evaluation of exact solution
 c      for higher order methods would have to compute integral average
@@ -36,18 +38,20 @@ c      for higher order methods would have to compute integral average
              xcen = xcorn + (i-0.5d0)*dx
              ycen = ycorn + (j-0.5d0)*dy
           endif
-          call ssvInit(xcen,ycen,rhot,ut,vt,pt)             
-          if (kuse .eq. -1) then
-            q(1,i,j) = rhoSolid
-            q(2,i,j) = 0.d0
-            q(3,i,j) = 0.d0
-            q(4,i,j) = pSolid/.4d0 
-          else
-            q(1,i,j) = rhot
-            q(2,i,j) = rhot * ut
-            q(3,i,j) = rhot * vt
-            q(4,i,j) = pt/.4d0 + 0.5d0*rhot*(ut**2 + vt**2)
-          endif
+          !call ssvInit(xcen,ycen,rhot,ut,vt,pt)             
+          call getCellAvgState(meqn,xlo_patch,ylo_patch,dx,dy,q(:,i,j), 
+     &                    lstgrd,kuse,i+mbc,j+mbc,start_time)
+          !if (kuse .eq. -1) then
+          !  q(1,i,j) = rhoSolid
+          !  q(2,i,j) = 0.d0
+          !  q(3,i,j) = 0.d0
+          !  q(4,i,j) = pSolid/.4d0 
+          !else
+          !  q(1,i,j) = rhot
+          !  q(2,i,j) = rhot * ut
+          !  q(3,i,j) = rhot * vt
+          !  q(4,i,j) = pt/.4d0 + 0.5d0*rhot*(ut**2 + vt**2)
+          !endif
   20   continue
 
        return

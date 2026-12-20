@@ -64,13 +64,15 @@ c :::::::::::::::::::::::::::::::::::::::;::::::::::::::::::::
               node(storeaux,mptr) = locaux
               ! get space for irr, and for ncount and numhoods too
               ! adding space for recon status 
-              node(permstore,mptr) = igetsp(4*mitot*mjtot) 
+              node(permstore,mptr) = igetsp(5*mitot*mjtot) 
               locirr = node(permstore,mptr)
-              locnumhoods = locirr + mitot*mjtot
+              locncount = locirr + mitot*mjtot
+              locnumhoods = locncount + mitot*mjtot
               lociir = locnumhoods + mitot*mjtot
               locjjr = lociir + mitot*mjtot
               call setirr(mitot,mjtot,mptr,quad,
-     &                    alloc(locirr),alloc(locnumhoods),
+     &                    alloc(locirr),alloc(locncount),
+     &                    alloc(locnumhoods),
      &                    alloc(lociir),alloc(locjjr))
               lstgrd = node(lstptr,mptr)
               ! do it all the time now, needed for RK
@@ -97,6 +99,20 @@ c
      &               lstgrd,alloc(locirr),start_time)
 
 c
+          if (preMerge) then
+             istage = -1  ! fake stage val for debug printing
+             xlow = corn1 - nghost*hx
+             ylow = corn2 - nghost*hy
+             locncount = locirr + mitot*mjtot
+             locnumHoods = locncount + mitot*mjtot
+             locvolMerge = locnumHoods + mitot*mjtot
+             call srd_cellMerge(alloc(loc),nvar,alloc(locirr),
+     &                mitot,mjtot,lstgrd,hx,hy,nghost,xlow,ylow,
+     &                istage,alloc(locncount),alloc(locnumHoods),
+     &                mptr)
+          endif
+
+
           mptr  = node(levelptr, mptr)
       if (mptr .ne. 0) go to 10
 c

@@ -343,10 +343,14 @@ module amr_module
                      points(24,2,irrsize),wt(24,-1:irrsize),          &
                      xcirr(irrsize),ycirr(irrsize),volMerge(irrsize), &
                      xcentMerge(irrsize),ycentMerge(irrsize),         &
-                     qmshifts(3,irrsize), dcubicshifts(4,irrsize)
+                     qmshifts(7,irrsize), dcubicshifts(4,irrsize)
+
+     ! special code for circular bndry. Put in module since compiler
+     ! cant handle multiple locations.
+     real(kind=8) :: rlenalf(irrsize), rlenbeta(irrsize)
      
-     integer ::     ixg(irrsize), iyg(irrsize), nxtirr(irrsize),      &
-                    svi(irrsize), svj(irrsize), ncount(irrsize)
+     integer ::     ixg(irrsize), iyg(irrsize), nxtirr(irrsize)
+                    
      integer ::     iidx(10,irrsize), jidx(10,irrsize)
 
      real(kind=8)   xloops(10), yloops(10)

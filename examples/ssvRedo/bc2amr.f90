@@ -135,12 +135,12 @@ subroutine bc2amr(val,aux,nrow,ncol,meqn,naux, hx, hy, level, time,   &
                  ycen = ylo_patch + (dfloat(j)-.5d0)* hy
                  xcen = xlo_patch + (dfloat(i)-.5d0)* hx
               endif
-              call ssvInit(xcen,ycen,rho,u,v,pr)
-
-              val(1, i, j) = rho
-              val(2, i, j) = rho*u
-              val(3, i, j) = rho*v
-              val(4, i, j) = pr/.4d0 + 0.5d0*rho*(u**2+v**2)
+              call getCellAvgState(meqn,xlo_patch,ylo_patch,hx,hy,val(:,i,j),     &
+                                   lstgrd,kuse,i,j,time)
+              !val(1, i, j) = state(1)
+              !val(2, i, j) = rho*u
+              !val(3, i, j) = rho*v
+              !val(4, i, j) = pr/.4d0 + 0.5d0*rho*(u**2+v**2)
            end do
         end do
 
@@ -198,12 +198,13 @@ subroutine bc2amr(val,aux,nrow,ncol,meqn,naux, hx, hy, level, time,   &
                  ycen = ylo_patch + (dfloat(j)-.5d0)* hy
                  xcen = xlo_patch + (dfloat(i)-.5d0)* hx
               endif
-              call ssvInit(xcen,ycen,rho,u,v,pr)
-
-              val(1, i, j) = rho
-              val(2, i, j) = rho*u
-              val(3, i, j) = rho*v
-              val(4, i, j) = pr/.4d0 + 0.5d0*rho*(u**2+v**2)
+              !call ssvInit(xcen,ycen,rho,u,v,pr)
+              call getCellAvgState(meqn,xlo_patch,ylo_patch,hx,hy,val(:,i,j),    &
+                                   lstgrd,kuse,i,j,time)
+              !val(1, i, j) = rho
+              !val(2, i, j) = rho*u
+              !val(3, i, j) = rho*v
+              !val(4, i, j) = pr/.4d0 + 0.5d0*rho*(u**2+v**2)
            end do
         end do
 
@@ -262,11 +263,13 @@ subroutine bc2amr(val,aux,nrow,ncol,meqn,naux, hx, hy, level, time,   &
                  ycen = ylo_patch + (dfloat(j)-.5d0)* hy
                  xcen = xlo_patch + (dfloat(i)-.5d0)* hx
               endif
-              call ssvInit(xcen,ycen,rho,u,v,pr)
-              val(1,i,j) = rho
-              val(2,i,j) = rho*u
-              val(3,i,j) = rho*v
-              val(4,i,j) = pr/.4d0 + 0.5d0*rho*(u*u+v*v)
+              !call ssvInit(xcen,ycen,rho,u,v,pr)
+              call getCellAvgState(meqn,xlo_patch,ylo_patch,hx,hy,val(:,i,j),    &
+                                   lstgrd,kuse,i,j,time)
+              !val(1,i,j) = rho
+              !val(2,i,j) = rho*u
+              !val(3,i,j) = rho*v
+              !val(4,i,j) = pr/.4d0 + 0.5d0*rho*(u*u+v*v)
            end do
            end do
 
@@ -324,11 +327,13 @@ subroutine bc2amr(val,aux,nrow,ncol,meqn,naux, hx, hy, level, time,   &
                  ycen = ylo_patch + (dfloat(j)-.5d0)* hy
                  xcen = xlo_patch + (dfloat(i)-.5d0)* hx
               endif
-              call ssvInit(xcen,ycen,rho,u,v,pr)
-              val(1,i,j) = rho
-              val(2,i,j) = rho*u
-              val(3,i,j) = rho*v
-              val(4,i,j) = pr/.4d0 + 0.5d0*rho*(u*u+v*v)
+              !call ssvInit(xcen,ycen,rho,u,v,pr)
+              call getCellAvgState(meqn,xlo_patch,ylo_patch,hx,hy,val(:,i,j),    &
+                                   lstgrd,kuse,i,j,time)
+              !val(1,i,j) = rho
+              !val(2,i,j) = rho*u
+              !val(3,i,j) = rho*v
+              !val(4,i,j) = pr/.4d0 + 0.5d0*rho*(u*u+v*v)
            end do
            end do
 

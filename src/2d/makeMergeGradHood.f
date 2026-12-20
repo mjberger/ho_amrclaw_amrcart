@@ -26,8 +26,7 @@ c
         ! to get same as previous behavior uncomment next line
         ! if (numMergeTerms .eq. 2) return  
 
-        numMergeTerms = 5
-        if (numMergeTerms .eq. 2) then
+        if (icutSlopes .eq. 1) then  
           initVal = 1   ! initial neighborhood is 1 to each side
           tolx = 0.5d0 * dx
           toly = 0.5d0 * dy
@@ -39,8 +38,8 @@ c
         mioff = initVal
         mjoff = initVal
 
-        do j = 1, mjtot
-        do i = 1, mitot
+        do j = lwidth-1, mjtot-lwidth+2
+        do i = lwidth-1, mitot-lwidth+2
            k = irr(i,j)
            if (k .eq. -1 .or. k .eq. lstgrd) cycle !default mi/mjoff works
 

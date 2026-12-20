@@ -302,7 +302,8 @@ c       form qMerge vals, these are the same regardless of the order of accuracy
 
 
                  cvm = volmerge(koff) ! off vol merge
-      do 297 ic = 1, ncount(koff) ! compute weighted inner product of monomials on this neighborhood
+
+                do 297 ic = 1, ncount(koff) ! compute weighted inner product of monomials on this neighborhood
                     icurr = iidx(koff,ic)
                     jcurr = jidx(koff,ic)
                     kcurr = irr(icurr,jcurr)

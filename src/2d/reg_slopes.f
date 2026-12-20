@@ -9,6 +9,7 @@ c
 
        dimension q(nvar,mitot,mjtot),qx(nvar,mitot,mjtot),
      &           qy(nvar,mitot,mjtot),irr(mitot,mjtot)
+       dimension qp(nvar,mitot,mjtot)
        dimension qxx(nvar,mitot,mjtot), qyy(nvar,mitot,mjtot)
        dimension qxy(nvar,mitot,mjtot)
        logical  quad, nolimiter
@@ -17,7 +18,7 @@ c
 
 
 c
-c  Set all slopes, even for irregular or solid.
+c  Set slopes for all cells, ignoring irregular or solid.
 c  Will be fixed in slope routines for irregular/solid cells called afterwards
 
 c      # ssw = slope switch (1. for slopes, 0 for donor cell 0 slopes)
@@ -30,12 +31,14 @@ c
 c  now set for quadratic reconstruction. Limiting done elsewhere
 c  initialized in method (in case no slopes at all)
 
+
        hx2 = 2.d0*hx
        hy2 = 2.d0*hy
        hxsq = hx*hx
        hysq = hy*hy
 c
        if (ssw .eq. 0.d0) go to 99
+! THIS is higher order slopes
 c
        do 12 j = 1, mjtot
        do 10 i = 2, mitot-1

@@ -90,6 +90,27 @@ c     # comment lines starting with #:
          endif
       endif
 
+      read(7,*) iregSlopes
+      write(*,*)" Use ",iregSlopes," choice for regular cell gradient"
+      write(*,*)" 1=AG , 2=my orig, 3=my new ho quad "
+      write(outunit,*)" Use ",iregSlopes,
+     &                  " choice for regular cell gradient"
+      write(outunit,*)" 1=AG, 2=my orig, 3=my new ho quad"
+
+      read(7,*) areaFrac
+      write(*,*)"merging cell volume fraction = ", areaFrac
+      write(outunit,*)"merging cell volume fraction = ", areaFrac
+
+      read(7,*) ghostOut
+      write(*,*)"Plotting incude ghost cells with ghostOut  = ",ghostOut
+      write(outunit,*)"Plotting incude ghost cells with ghostOut  = ",
+     &                 ghostOut
+
+      read(7,*) preMerge
+      write(*,*)" Setting preMerge = ",preMerge
+      write(outunit,*)" Setting preMerge = ",preMerge
+
+
       iprob = 19
       write(*,*)"Setprob is setting iprob = ",iprob
       write(outunit,*)"Setprob is setting iprob = ",iprob

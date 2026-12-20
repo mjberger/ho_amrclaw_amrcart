@@ -49,8 +49,13 @@ def setrun(claw_pkg='amrclaw'):
     probdata.add_param('ghost_ccg',  False,  ' use ghost cells in cutcell/tile gradients')
     probdata.add_param('limitTile',  1, ' 1 = BJ, 2 = LP')
     probdata.add_param('lpChoice',   2,  ' 1 = restrictive, 2 = relaxed, if LP limiter used')
-    probdata.add_param('nTerms',     5,  ' 2 = first order cell gradient, 5 = second order')
-    probdata.add_param('numMergeTerms', 5,' 2 = first order tile gradient, 5 = second order')
+    #probdata.add_param('nTerms',     5,  ' 2 = first order cell gradient, 5 = second order')
+    #probdata.add_param('numMergeTerms', 5,' 2 = first order tile gradient, 5 = second order')
+    probdata.add_param('igradChoice', 3, ' 0=none, 1=1storder, 2=ptwise quad,3=cellavg quad, 4=iirQuad,5=HO_cell avg quad')
+    probdata.add_param('iregSlopes', 3, ' 1=AG, 2=my orig quad, 3=my new ho quad')
+    probdata.add_param('areaFrac', 0.5, ' merge until volume = areaFrac*dx*dx')
+    probdata.add_param('ghostOut', False,  ' output ghost cells for plotting ')
+    probdata.add_param('preMerge', False,  ' apply SRD to initial conditions')
 
     # no geometry version
     #probdata.add_param('nloops',    0,  '# this problem rotates the IC, not geom.')

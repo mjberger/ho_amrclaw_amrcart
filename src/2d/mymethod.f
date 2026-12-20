@@ -3,7 +3,7 @@ c -----------------------------------------------------
 c
       subroutine mymethod(q,qold,mitot,mjtot,lwidth,
      &                  dtn,dtnewn,dx,dy,nvar,xlow,ylow,mptr,maux,
-     &                  aux,irr,lstgrd,numHoods,vtime,
+     &                  aux,irr,lstgrd,vtime,
      &                  istage,time,iir,jjr)
 c
 c -----------------------------------------------------
@@ -14,13 +14,13 @@ c
       use amr_module
       implicit double precision (a-h,o-z)
 
+      include "RKmethod.i"
       include "quadrature.i"
+      include "cuserdt.i"
 
       !  q comes in as cell avg 
-      !  qpt is pointwise val
-      dimension q(nvar,mitot,mjtot), qold(nvar,mitot,mjtot)
-      dimension qpt(nvar,mitot,mjtot)
-      dimension dU(nvar,mitot,mjtot)
+      dimension q(nvar,mitot,mjtot),  qold(nvar,mitot,mjtot)
+      dimension dU(nvar,mitot,mjtot), qp(nvar,mitot,mjtot)
       dimension f(nvar,mitot,mjtot),g(nvar,mitot,mjtot)
       dimension qx(nvar,mitot,mjtot),qy(nvar,mitot,mjtot)
       dimension qxx(nvar,mitot,mjtot),qyy(nvar,mitot,mjtot)
@@ -29,19 +29,16 @@ c
       dimension ur(nvar,max(mitot,mjtot)),ul(nvar,max(mitot,mjtot))
       dimension ff(nvar,max(mitot,mjtot))
       dimension ffluxlen(mitot+1,mjtot+1),gfluxlen(mitot+1,mjtot+1)
-      dimension Uout(nvar)
+      dimension Uoutp(nvar), Uoutm(nvar)
       dimension xp(max1d),yp(max1d)
       dimension iir(mitot,mjtot),jjr(mitot,mjtot) 
 
       integer   irr(mitot,mjtot)
-      integer   numHoods(mitot,mjtot)
 
       common   /order2/ ssw,quad,nolimiter
-      include "cuserdt.i"
-      include "RKmethod.i"
 
       logical   debug, vtime 
-      logical   missing
+      logical   missing, lowOrder
       dimension firreg(nvar,-1:irrsize)
       dimension fakeStateCons(4), fakeStatePrim(4)
       data fakeStateCons/1.d0,0.d0,0.d0,2.5d0/
@@ -74,11 +71,6 @@ c        write(*,*) "grid ",mptr," all solid"
          dtnewn = rinfinity     ! output var, need to return someting
          return
        endif
-c      if (numFull .eq. nx*ny) write(*,*) "grid ",mptr," all flow" 
-c      if (numCut+numSolid+numFull .ne. nx*ny) then
-c         write(*,*)"count doesn't work for grid ",mptr
-c      endif
-
 c
       ar(-1) = 1.d0   ! fake value for solid area to avoid zero divides
 c
@@ -94,56 +86,72 @@ c     # initializations
       qyy = 0.d0
       dU = 0.d0
 
-c     if (istage .eq. 3) then 
-c        q = .75d0*qold + .25*q  ! q is q2, stage 2, done this way for srd  
-c     endif
-
 c need routine to set face lengths and  midpoints
          call getirrlen(irr,mitot,mjtot,dtn,dx,dy,lstgrd,
      &               mptr,nvar,ffluxlen,gfluxlen)
 c
 c  turn on for debugging, or could move to regridding section of code
-c        call cellsClose(ffluxlen,gfluxlen,mitot,mjtot,irr,lstgrd,
-c    .                    lwidth)
+        call cellsClose(ffluxlen,gfluxlen,mitot,mjtot,irr,lstgrd,
+     .                    lwidth)
  
-c   ::::: 1 rk stage with linear reconstruction follows ::::::
-c
-c  store primitive variables in f for now
+c   ::::: 1 rk stage with polynomial reconstruction follows ::::::
 c
        !! q comes in as conserved variables. Computes slopes 
-       qpt = q ! initialize in case not calling the routine that converts
-       call qslopes(q,qpt,qx,qy,qxx,qxy,qyy,
+       !!  for lower order finite vol schemes treat cell avg
+       !! as ptwise vals and convert to prim before calling slopes
+       lowOrder = (iregSlopes .ne. 3 .and. icutSlopes .le. 2)
+       if (lowOrder) then
+         ! these options are for lower order scheme and slopes
+         ! operate on primitive vars
+         call vctoprm(q,qp,mitot,mjtot,nvar)
+       endif
+       ! for higher order scheme, qp ignored
+       if (icutSlopes .gt. 0) then
+          call slopes(q,qp,qx,qy,qxx,qxy,qyy,
      &                mitot,mjtot,irr,lstgrd,lwidth,dx,dy,
-     &                 xlow,ylow,mptr,nvar,iir,jjr,istage)
-
-       !! now convert to pointwise primitive values
-       !! for first test reconstruct in conserved vars`
-       !call vctoprm(mitot,mjtot,nvar,
-!    &               dx,dy,lstgrd,xlow,ylow,irr,
-!    &               q,q,qx,qy,qxx,qxy,qyy)
-
-       !! now compute slopes in primitive vars 
-!       call qslopes(q,qx,qy,qxx,qxy,qyy,
-!     &                mitot,mjtot,irr,lstgrd,lwidth,dx,dy,
-!     &                 xlow,ylow,mptr,nvar,iir,jjristage)
-
+     &                xlow,ylow,mptr,nvar,iir,jjr,istage,lowOrder)
+       endif
 
 c
 c  loop through rows of q calculating fluxes one row at time
 c  vertical riemann problem first
 c
-      do 800 jcol = 1, mjtot-1 
-      !do 800 jcol = 1+2*(istage-1), mjtot-1-2*(istage-1) 
 c
          ! would be better for cache  to have nn as inside loop 
          ! but then would need to have multiple vectors to save, call vrm, etc.
+      if (lowOrder) then
+       do jcol = 1, mjtot-1 
+         do  i = lwidth-2, mitot-lwidth+3
+            call getYface(i,jcol,xface,yface,irr,mitot,mjtot,
+     .               xlow,ylow,dx,dy,lstgrd)
+            call getCellCentroid(lstgrd,i,jcol+1,xcentp,ycentp,
+     .                      xlow,ylow,dx,dy,irr(i,jcol+1))
+            call getCellCentroid(lstgrd,i,jcol,xcent,ycent,
+     .                      xlow,ylow,dx,dy,irr(i,jcol))
+             if (gfluxlen(i,jcol+1) .ne. 0.d0) then  ! real face
+                ur(:,i) = qp(:,i,jcol+1) + (xface-xcentp)*qx(:,i,jcol+1)
+     .                                   + (yface-ycentp)*qy(:,i,jcol+1)
+                ul(:,i) = qp(:,i,jcol)   + (xface-xcent)*qx(:,i,jcol)
+     .                                   + (yface-ycent)*qy(:,i,jcol)
+             else
+               ur(:,i) = fakeStatePrim
+               ul(:,i) = fakeStatePrim
+             endif
+         end do
+         call vrm(ur,ul,ff,lwidth-2,mitot-lwidth+3,yrp,msize,mptr)
+         do i = lwidth-2, mitot-lwidth+3
+            g(:,i,jcol+1) = ff(:,i)
+         end do
+       end do
+
+      else  ! higher order, use gauss pts and quadrature rules
+        do 800 jcol = 1, mjtot-1 
          do 512  nn = 1, nlinequad
             do ii = 1, msize
               ur(:,ii) = fakeStateCons(:) !initialize so ghost and missing vals still ok
               ul(:,ii) = fakeStateCons(:) 
             end do
             do 511 i = 1, mitot
-            !do 511 i = 1+2*(istage-1), mitot-2*(istage-1)
                call getYface_gauss(i,jcol,xface,yface,irr,mitot,mjtot,
      &                             xlow,ylow,dx,dy,lstgrd,nn,missing)
                if (missing) cycle
@@ -163,13 +171,13 @@ c
               dxm = xface - xcent
               dym = yface - ycent
 
-              call evalU(Uout,dxp,dyp,dx,dy,qpt,qx,qy,qxx,qxy,qyy,
+              call evalU(Uoutp,dxp,dyp,q,qx,qy,qxx,qxy,qyy,
      &                  i,jcol+1,kp,mitot,mjtot,nvar)
-              ur(:,i) = Uout(:)
+              ur(:,i) = Uoutp(:)
 
-              call evalU(Uout,dxm,dym,dx,dy,qpt,qx,qy,qxx,qxy,qyy,
+              call evalU(Uoutm,dxm,dym,q,qx,qy,qxx,qxy,qyy,
      &                   i,jcol,k,mitot,mjtot,nvar)
-              ul(:,i) = Uout(:)
+              ul(:,i) = Uoutm(:)
 c
 c store fluxes in ff vector, copy into permanent flux array
 c
@@ -181,68 +189,102 @@ c
   720      continue
   512    continue ! end loop over # gauss pts
  800  continue
+      endif
 c
 c
 c    Horizontal riemann problems next
 c
-      do 900 irow = 1, mitot-1
-      !do 900 irow = 1+2*(istage-1), mitot-1-2*(istage-1)
-c
-        do 612  nn = 1, nlinequad
-          do 611 j = 1, mjtot
-          !do 611 j = 1+2*(istage-1), mjtot-2*(istage-1)
-            call getXface_gauss(irow,j,xface,yface,irr,mitot,mjtot,
-     .               xlow,ylow,dx,dy,lstgrd,nn,missing)
-            if (missing) then
-               ur(:,j) = fakeStateCons
-               ul(:,j) = fakeStateCons
-               cycle
-            endif
-
+      if (lowOrder) then
+        do irow = 1, mitot-1
+         do j = lwidth-2, mjtot-lwidth+3
+            call getXface(irow,j,xface,yface,irr,mitot,mjtot,
+     .               xlow,ylow,dx,dy,lstgrd)
             call getCellCentroid(lstgrd,irow+1,j,xcentp,ycentp,
      .                      xlow,ylow,dx,dy,irr(irow+1,j))
             call getCellCentroid(lstgrd,irow,j,xcent,ycent,
      .                      xlow,ylow,dx,dy,irr(irow,j))
+             if (ffluxlen(irow+1,j) .ne. 0.) then ! real face
+                ur(:,j) = qp(:,irow+1,j) + (xface-xcentp)*qx(:,irow+1,j)
+     .                                   + (yface-ycentp)*qy(:,irow+1,j)
+                ul(:,j) = qp(:,irow,j)   + (xface-xcent)*qx(:,irow,j)
+     .                                   + (yface-ycent)*qy(:,irow,j)
+             else
+               ur(:,j) = fakeStatePrim
+               ul(:,j) = fakeStatePrim
+             endif
+        end do
+c
+c solve RP and update fluxes 
+c
+         call vrm(ur,ul,ff,lwidth-2,mjtot-lwidth+3,xrp,msize,mptr)
+         do j = lwidth-2, mjtot-lwidth+3
+            f(:,irow+1,j) = ff(:,j)
+         end do
+      end do  
 
-            kp = irr(irow+1,j)
-            k = irr(irow,j)
+      else  ! high order fv scheme with >1 gauss pt and quadrature rules
+        do 900 irow = 1, mitot-1
+          do 612  nn = 1, nlinequad
+            do 611 j = 1, mjtot
+              call getXface_gauss(irow,j,xface,yface,irr,mitot,mjtot,
+     .                 xlow,ylow,dx,dy,lstgrd,nn,missing)
+              if (missing) then
+                 ur(:,j) = fakeStateCons
+                 ul(:,j) = fakeStateCons
+                 cycle
+              endif
 
-            xp(j) = xface
-            yp(j) = yface
+              call getCellCentroid(lstgrd,irow+1,j,xcentp,ycentp,
+     .                      xlow,ylow,dx,dy,irr(irow+1,j))
+              call getCellCentroid(lstgrd,irow,j,xcent,ycent,
+     .                      xlow,ylow,dx,dy,irr(irow,j))
 
-            dxp = xface-xcentp
-            dyp = yface-ycentp
+              kp = irr(irow+1,j)
+              k = irr(irow,j)
 
-            dxm = xface-xcent
-            dym = yface-ycent
+              xp(j) = xface
+              yp(j) = yface
 
-            call evalU(Uout,dxp,dyp,dx,dy,qpt,qx,qy,qxx,qxy,qyy,
-     &                 irow+1,j,kp,mitot,mjtot,nvar)
-            ur(:,j) = Uout(:) 
+              dxp = xface-xcentp
+              dyp = yface-ycentp
 
-            call evalU(Uout,dxm,dym,dx,dy,qpt,qx,qy,qxx,qxy,qyy,
-     &                 irow,j,k,mitot,mjtot,nvar)
-            ul(:,j) = Uout(:) 
+              dxm = xface-xcent
+              dym = yface-ycent
 
-  611   continue
+              call evalU(Uoutp,dxp,dyp,q,qx,qy,qxx,qxy,qyy,
+     &                   irow+1,j,kp,mitot,mjtot,nvar)
+              ur(:,j) = Uoutp(:) 
+
+              call evalU(Uoutm,dxm,dym,q,qx,qy,qxx,qxy,qyy,
+     &                   irow,j,k,mitot,mjtot,nvar)
+              ul(:,j) = Uoutm(:) 
+
+  611     continue
   
 c
 c store fluxes in ff 
 c
-         call vrmc(ur,ul,ff,1,mjtot,xrp,msize)
+           call vrmc(ur,ul,ff,1,mjtot,xrp,msize)
 c
-         do 721 k = 1, mjtot
-            f(:,irow+1,k) = f(:,irow+1,k) + wline(nn)*ff(:,k)
-  721    continue
-  612  continue  ! end loop over gauss pts
+           do 721 k = 1, mjtot
+              f(:,irow+1,k) = f(:,irow+1,k) + wline(nn)*ff(:,k)
+  721      continue
+  612    continue  ! end loop over gauss pts
 c
- 900  continue
+ 900    continue
+      endif
 c
 c irregflux computes the cut cell bndry flux. since no flow
 c  through bndry use eval pressure there.
-          call irregFlux_gauss(q,firreg,irr,mitot,mjtot,dx,dy,lstgrd,
+          if (lowOrder) then
+            call irregFlux(qp,firreg,irr,mitot,mjtot,dx,dy,lstgrd,
+     &                   xlow,ylow,mptr,qx,qy,
+     &                   lwidth,nvar,time)
+          else
+            call irregFlux_gauss(q,firreg,irr,mitot,mjtot,dx,dy,lstgrd,
      &                   xlow,ylow,mptr,qx,qy,qxx,qxy,qyy,
      &                   lwidth,nvar,time)
+          endif
 c
 c :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 c

@@ -1,0 +1,18 @@
+    iregSlopes:   2  2nd order central diffs (but isn't ptwise central diff for 1st deriv  actually 3rd order due to cancellation)
+                  3  ho quad
+
+    icutSlopes:   1  1st order (least squares ptwise linear fit)
+                  2  least squares using ptwise quadratic
+                  3  least squares quadratic using cell averages 
+                  4  least squares quadratic using iir array for stability with cell averages
+
+loworder path (ireg /= 3, icut < 3) uses convert to prim the usual low order way. Error measured for prim vars
+======================================================================================================
+2,3 doesn't work for edge cells (e.g. i=1) since doesn't have stability/tolerance checking like quad iir version
+
+ Reg          2               2              2                  2
+ Cut          1               2              3                  4 (mstage 1)
+
+27 cells   0.6807304E-02   0.2774138E-02    0.2028203E-01    0.1897219E-02
+           0.5466521E-01   0.2754918E-01    0.9850708E-01    0.2679429E-01
+           0.6841161E-01   0.3314243E-01    0.1668852E+00    0.2718869E-01

@@ -1,0 +1,483 @@
+Mac OS X Darwin x86 TotalView 2020.1.13
+TotalView by Perforce Copyright 2020 Perforce Software, Inc.
+Copyright 2010-2019 by Rogue Wave Software, Inc.
+Copyright 2007-2010 by TotalView Technologies, LLC.
+Copyright 1999-2007 by Etnus, LLC.
+Copyright 1999 by Etnus, Inc.
+Copyright 1996-1998 by Dolphin Interconnect Solutions, Inc.
+Copyright 1989-1996 by BBN Inc.
+Reading symbols for process 1, executing "xamr"
+Library xamr, with 3 asects, was linked at 0x100000000, and initially loaded at 0xff00000090000000
+Reading 377760 bytes of string table...done
+Reading and digesting 42443 loader symbols...done
+Library /usr/lib/dyld(x86_64), with 3 asects, was linked at 0x00000000, and initially loaded at 0xff000000917f7300
+Reading 152536 bytes of string table...done
+Reading and digesting 2734 loader symbols...done
+Skimming 2734 debug symbols...done
+Reading symbols for runtime loader /usr/lib/dyld(x86_64)
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70312'
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70312'
+Library xamr.dSYM/Contents/Resources/DWARF/xamr, with 0 asects, was linked at 0x00000000
+Reading 9686 bytes of string table...done
+Reading and digesting 519 loader symbols...done
+Skimming 519 debug symbols...done
+Skimming 204647 bytes of DWARF '__DWARF,__debug_info' symbols from 'xamr.dSYM/Contents/Resources/DWARF/xamr'...done
+Library /usr/lib/libSystem.B.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff000000918c4600
+Reading 2304 bytes of string table...done
+Reading and digesting 119 loader symbols...done
+Library /usr/lib/system/libcache.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff000000918c7800
+Reading 1944 bytes of string table...done
+Reading and digesting 89 loader symbols...done
+Library /usr/lib/system/libcommonCrypto.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff000000918cea00
+Reading 12488 bytes of string table...done
+Reading and digesting 662 loader symbols...done
+Library /usr/lib/system/libcompiler_rt.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff000000918dcc00
+Reading 14264 bytes of string table...done
+Reading and digesting 533 loader symbols...done
+Library /usr/lib/system/libcopyfile.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff000000918e6e00
+Reading 2592 bytes of string table...done
+Reading and digesting 159 loader symbols...done
+Library /usr/lib/system/libcorecrypto.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff000000918f2000
+Reading 28968 bytes of string table...done
+Reading and digesting 1465 loader symbols...done
+Library /usr/lib/system/libdispatch.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff0000009198e200
+Reading 69352 bytes of string table...done
+Reading and digesting 2109 loader symbols...done
+Library /usr/lib/system/libdyld.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff000000919e8400
+Reading 89776 bytes of string table...done
+Reading and digesting 1711 loader symbols...done
+Library /usr/lib/system/libkeymgr.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a23600
+Reading 696 bytes of string table...done
+Reading and digesting 28 loader symbols...done
+Library /usr/lib/system/liblaunch.dylib(x86_64), with 1 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a25800
+Reading 7608 bytes of string table...done
+Reading and digesting 226 loader symbols...done
+Library /usr/lib/system/libmacho.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a26900
+Reading 2728 bytes of string table...done
+Reading and digesting 123 loader symbols...done
+Library /usr/lib/system/libquarantine.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a2db00
+Reading 3584 bytes of string table...done
+Reading and digesting 132 loader symbols...done
+Library /usr/lib/system/libremovefile.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a31d00
+Reading 1024 bytes of string table...done
+Reading and digesting 66 loader symbols...done
+Library /usr/lib/system/libsystem_asl.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a34f00
+Reading 11856 bytes of string table...done
+Reading and digesting 621 loader symbols...done
+Library /usr/lib/system/libsystem_blocks.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a4f100
+Reading 808 bytes of string table...done
+Reading and digesting 36 loader symbols...done
+Library /usr/lib/system/libsystem_c.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091a51300
+Reading 34544 bytes of string table...done
+Reading and digesting 2514 loader symbols...done
+Library /usr/lib/system/libsystem_configuration.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091ae1500
+Reading 3960 bytes of string table...done
+Reading and digesting 169 loader symbols...done
+Library /usr/lib/system/libsystem_coreservices.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091ae6700
+Reading 2320 bytes of string table...done
+Reading and digesting 124 loader symbols...done
+Library /usr/lib/system/libsystem_darwin.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091aeb900
+Reading 9808 bytes of string table...done
+Reading and digesting 713 loader symbols...done
+Library /usr/lib/system/libsystem_dnssd.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091af7b00
+Reading 2376 bytes of string table...done
+Reading and digesting 111 loader symbols...done
+Library /usr/lib/system/libsystem_featureflags.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091b00d00
+Reading 952 bytes of string table...done
+Reading and digesting 51 loader symbols...done
+Library /usr/lib/system/libsystem_info.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091b03f00
+Reading 23728 bytes of string table...done
+Reading and digesting 1367 loader symbols...done
+Library /usr/lib/system/libsystem_m.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091b55100
+Reading 12464 bytes of string table...done
+Reading and digesting 817 loader symbols...done
+Library /usr/lib/system/libsystem_malloc.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091ba2300
+Reading 14088 bytes of string table...done
+Reading and digesting 640 loader symbols...done
+Library /usr/lib/system/libsystem_networkextension.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091bcd500
+Reading 15528 bytes of string table...done
+Reading and digesting 490 loader symbols...done
+Library /usr/lib/system/libsystem_notify.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091bdd700
+Reading 1960 bytes of string table...done
+Reading and digesting 105 loader symbols...done
+Library /usr/lib/system/libsystem_sandbox.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091be8900
+Reading 4808 bytes of string table...done
+Reading and digesting 193 loader symbols...done
+Library /usr/lib/system/libsystem_secinit.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091beeb00
+Reading 1936 bytes of string table...done
+Reading and digesting 80 loader symbols...done
+Library /usr/lib/system/libsystem_kernel.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091bf2d00
+Reading 33872 bytes of string table...done
+Reading and digesting 1591 loader symbols...done
+Library /usr/lib/system/libsystem_platform.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091c22f00
+Reading 6800 bytes of string table...done
+Reading and digesting 320 loader symbols...done
+Library /usr/lib/system/libsystem_pthread.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091c2d100
+Reading 10544 bytes of string table...done
+Reading and digesting 408 loader symbols...done
+Library /usr/lib/system/libsystem_symptoms.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091c3a300
+Reading 4008 bytes of string table...done
+Reading and digesting 161 loader symbols...done
+Library /usr/lib/system/libsystem_trace.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091c43500
+Reading 16584 bytes of string table...done
+Reading and digesting 679 loader symbols...done
+Library /usr/lib/system/libunwind.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091c5c700
+Reading 7848 bytes of string table...done
+Reading and digesting 173 loader symbols...done
+Library /usr/lib/system/libxpc.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091c63900
+Reading 67216 bytes of string table...done
+Reading and digesting 2364 loader symbols...done
+Library /usr/lib/libobjc.A.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091ca0b00
+Reading 49160 bytes of string table...done
+Reading and digesting 1282 loader symbols...done
+Library /usr/lib/libc++abi.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091cdcd00
+Reading 52576 bytes of string table...done
+Reading and digesting 1116 loader symbols...done
+Library /usr/lib/libc++.1.dylib(x86_64), with 2 asects, was linked at 0x00000000, and initially loaded at 0xff00000091cf6f00
+Reading 166288 bytes of string table...done
+Reading and digesting 3706 loader symbols...done
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70320'
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70320'
+Reading data file: claw.data
+         first 5 lines are comments and will be skipped
+Reading data file: amr.data
+         first 5 lines are comments and will be skipped
+  
+ Running amrclaw ...  
+  
+Reading data file: setprob.data             
+         first 5 lines are comments and will be skipped
+ will use evolution scheme with            1  stages
+ Using stabilization ismp =            0
+ Plotting output with pwconst =  F
+ Using grid patches of size  max1d =          120
+ This geometry has            2  loops
+ Use of ghost cells in gradients =  F
+ Tile limiter: 1 (BJ), 2 (LP) =            0
+ lpChoice (if used): 1 (standard), 2 (relaxed) =            2
+  Use            3  choice for gradient
+  0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad.
+ Setprob is setting iprob =           19
+Reading data file: regions.data
+         first 5 lines are comments and will be skipped
+Reading data file: gauges.data
+         first 5 lines are comments and will be skipped
+Reading data file: adjoint.data
+         first 5 lines are comments and will be skipped
+ rnode allocated...
+ node allocated...
+ listOfGrids allocated...
+ Storage allocated...
+ bndList allocated...
+there are    1 grids with     1892 cells at level   1
+  max threads set to            1
+  
+ Done reading data, starting computation ...  
+  
+ done writing disjointCutPlanes00.dat at time  0.000000000000000E+000
+ Total mass at initial time:   0.455377844872149     
+ AMRCLAW: level  1  dt =  0.8505E-02  final t =  0.850506E-02
+ done writing disjointCutPlanes01.dat at time  8.505063296078101E-003
+Creating checkpoint file at t =  0.850506330E-02  nsteps =     1
+ Done integrating to time   8.505063296078101E-003
+ 
+============================== Timing Data ==============================
+ 
+Integration Time (stepgrid + BC + overhead)
+Level           Wall Time (seconds)    CPU Time (seconds)   Total Cell Updates
+ clock_rate        10000
+  1                     0.017                  0.017            0.189E+04
+total                   0.017                  0.017            0.189E+04
+ 
+All levels:
+stepgrid                0.017                  0.017    
+BC/ghost cells          0.001                  0.001
+Regridding              0.000                  0.000  
+Output (valout)         0.000                  0.000  
+ 
+Total time:             0.215                  0.215  
+Using  1 thread(s)
+ 
+Note: The CPU times are summed over all threads.
+      Total time includes more than the subroutines listed above
+Note: timings are also recorded for each output step
+      in the file timing.csv.
+ 
+=========================================================================
+ 
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70343'
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70343'
+Reading data file: claw.data
+         first 5 lines are comments and will be skipped
+Reading data file: amr.data
+         first 5 lines are comments and will be skipped
+  
+ Running amrclaw ...  
+  
+Reading data file: setprob.data             
+         first 5 lines are comments and will be skipped
+ will use evolution scheme with            1  stages
+ Using stabilization ismp =            0
+ Plotting output with pwconst =  F
+ Using grid patches of size  max1d =          120
+ This geometry has            2  loops
+ Use of ghost cells in gradients =  F
+ Tile limiter: 1 (BJ), 2 (LP) =            0
+ lpChoice (if used): 1 (standard), 2 (relaxed) =            2
+  Use            3  choice for gradient
+  0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad.
+ Setprob is setting iprob =           19
+Reading data file: regions.data
+         first 5 lines are comments and will be skipped
+Reading data file: gauges.data
+         first 5 lines are comments and will be skipped
+Reading data file: adjoint.data
+         first 5 lines are comments and will be skipped
+ rnode allocated...
+ node allocated...
+ listOfGrids allocated...
+ Storage allocated...
+ bndList allocated...
+there are    1 grids with     1892 cells at level   1
+  max threads set to            1
+  
+ Done reading data, starting computation ...  
+  
+ done writing disjointCutPlanes00.dat at time  0.000000000000000E+000
+ Total mass at initial time:   0.455377844872149     
+ AMRCLAW: level  1  dt =  0.8505E-02  final t =  0.850506E-02
+ done writing disjointCutPlanes01.dat at time  8.505063296078101E-003
+Creating checkpoint file at t =  0.850506330E-02  nsteps =     1
+ Done integrating to time   8.505063296078101E-003
+ 
+============================== Timing Data ==============================
+ 
+Integration Time (stepgrid + BC + overhead)
+Level           Wall Time (seconds)    CPU Time (seconds)   Total Cell Updates
+ clock_rate        10000
+  1                     0.018                  0.018            0.189E+04
+total                   0.018                  0.018            0.189E+04
+ 
+All levels:
+stepgrid                0.017                  0.017    
+BC/ghost cells          0.001                  0.001
+Regridding              0.000                  0.000  
+Output (valout)         0.000                  0.000  
+ 
+Total time:             0.207                  0.206  
+Using  1 thread(s)
+ 
+Note: The CPU times are summed over all threads.
+      Total time includes more than the subroutines listed above
+Note: timings are also recorded for each output step
+      in the file timing.csv.
+ 
+=========================================================================
+ 
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70355'
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70355'
+Reading data file: claw.data
+         first 5 lines are comments and will be skipped
+Reading data file: amr.data
+         first 5 lines are comments and will be skipped
+  
+ Running amrclaw ...  
+  
+Reading data file: setprob.data             
+         first 5 lines are comments and will be skipped
+ will use evolution scheme with            1  stages
+ Using stabilization ismp =            0
+ Plotting output with pwconst =  F
+ Using grid patches of size  max1d =          120
+ This geometry has            2  loops
+ Use of ghost cells in gradients =  F
+ Tile limiter: 1 (BJ), 2 (LP) =            0
+ lpChoice (if used): 1 (standard), 2 (relaxed) =            2
+  Use            3  choice for gradient
+  0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad.
+ Setprob is setting iprob =           19
+Reading data file: regions.data
+         first 5 lines are comments and will be skipped
+Reading data file: gauges.data
+         first 5 lines are comments and will be skipped
+Reading data file: adjoint.data
+         first 5 lines are comments and will be skipped
+ rnode allocated...
+ node allocated...
+ listOfGrids allocated...
+ Storage allocated...
+ bndList allocated...
+there are    1 grids with     1892 cells at level   1
+  max threads set to            1
+  
+ Done reading data, starting computation ...  
+  
+ done writing disjointCutPlanes00.dat at time  0.000000000000000E+000
+ Total mass at initial time:   0.455377844872149     
+ AMRCLAW: level  1  dt =  0.8505E-02  final t =  0.850506E-02
+ done writing disjointCutPlanes01.dat at time  8.505063296078101E-003
+Creating checkpoint file at t =  0.850506330E-02  nsteps =     1
+ Done integrating to time   8.505063296078101E-003
+ 
+============================== Timing Data ==============================
+ 
+Integration Time (stepgrid + BC + overhead)
+Level           Wall Time (seconds)    CPU Time (seconds)   Total Cell Updates
+ clock_rate        10000
+  1                     0.017                  0.017            0.189E+04
+total                   0.017                  0.017            0.189E+04
+ 
+All levels:
+stepgrid                0.016                  0.016    
+BC/ghost cells          0.001                  0.001
+Regridding              0.000                  0.000  
+Output (valout)         0.000                  0.000  
+ 
+Total time:             0.200                  0.200  
+Using  1 thread(s)
+ 
+Note: The CPU times are summed over all threads.
+      Total time includes more than the subroutines listed above
+Note: timings are also recorded for each output step
+      in the file timing.csv.
+ 
+=========================================================================
+ 
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70363'
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70363'
+Reading data file: claw.data
+         first 5 lines are comments and will be skipped
+Reading data file: amr.data
+         first 5 lines are comments and will be skipped
+  
+ Running amrclaw ...  
+  
+Reading data file: setprob.data             
+         first 5 lines are comments and will be skipped
+ will use evolution scheme with            1  stages
+ Using stabilization ismp =            0
+ Plotting output with pwconst =  F
+ Using grid patches of size  max1d =          120
+ This geometry has            2  loops
+ Use of ghost cells in gradients =  F
+ Tile limiter: 1 (BJ), 2 (LP) =            0
+ lpChoice (if used): 1 (standard), 2 (relaxed) =            2
+  Use            3  choice for gradient
+  0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad.
+ Setprob is setting iprob =           19
+Reading data file: regions.data
+         first 5 lines are comments and will be skipped
+Reading data file: gauges.data
+         first 5 lines are comments and will be skipped
+Reading data file: adjoint.data
+         first 5 lines are comments and will be skipped
+ rnode allocated...
+ node allocated...
+ listOfGrids allocated...
+ Storage allocated...
+ bndList allocated...
+there are    1 grids with     1892 cells at level   1
+  max threads set to            1
+  
+ Done reading data, starting computation ...  
+  
+ done writing disjointCutPlanes00.dat at time  0.000000000000000E+000
+ Total mass at initial time:   0.455377844872149     
+ AMRCLAW: level  1  dt =  0.8505E-02  final t =  0.850506E-02
+ done writing disjointCutPlanes01.dat at time  8.505063296078101E-003
+Creating checkpoint file at t =  0.850506330E-02  nsteps =     1
+ Done integrating to time   8.505063296078101E-003
+ 
+============================== Timing Data ==============================
+ 
+Integration Time (stepgrid + BC + overhead)
+Level           Wall Time (seconds)    CPU Time (seconds)   Total Cell Updates
+ clock_rate        10000
+  1                     0.018                  0.018            0.189E+04
+total                   0.018                  0.018            0.189E+04
+ 
+All levels:
+stepgrid                0.017                  0.017    
+BC/ghost cells          0.001                  0.001
+Regridding              0.000                  0.000  
+Output (valout)         0.000                  0.000  
+ 
+Total time:             0.203                  0.202  
+Using  1 thread(s)
+ 
+Note: The CPU times are summed over all threads.
+      Total time includes more than the subroutines listed above
+Note: timings are also recorded for each output step
+      in the file timing.csv.
+ 
+=========================================================================
+ 
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70371'
+WARNING: Can't register load address '0x7fff6c92c000' of library '/usr/lib/system/libsystem_malloc.dylib' in process '70371'
+Reading data file: claw.data
+         first 5 lines are comments and will be skipped
+Reading data file: amr.data
+         first 5 lines are comments and will be skipped
+  
+ Running amrclaw ...  
+  
+Reading data file: setprob.data             
+         first 5 lines are comments and will be skipped
+ will use evolution scheme with            1  stages
+ Using stabilization ismp =            0
+ Plotting output with pwconst =  F
+ Using grid patches of size  max1d =          120
+ This geometry has            2  loops
+ Use of ghost cells in gradients =  F
+ Tile limiter: 1 (BJ), 2 (LP) =            0
+ lpChoice (if used): 1 (standard), 2 (relaxed) =            2
+  Use            3  choice for gradient
+  0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad.
+ Setprob is setting iprob =           19
+Reading data file: regions.data
+         first 5 lines are comments and will be skipped
+Reading data file: gauges.data
+         first 5 lines are comments and will be skipped
+Reading data file: adjoint.data
+         first 5 lines are comments and will be skipped
+ rnode allocated...
+ node allocated...
+ listOfGrids allocated...
+ Storage allocated...
+ bndList allocated...
+there are    1 grids with     1892 cells at level   1
+  max threads set to            1
+  
+ Done reading data, starting computation ...  
+  
+ done writing disjointCutPlanes00.dat at time  0.000000000000000E+000
+ Total mass at initial time:   0.455377844872149     
+ AMRCLAW: level  1  dt =  0.8505E-02  final t =  0.850506E-02
+ done writing disjointCutPlanes01.dat at time  8.505063296078101E-003
+Creating checkpoint file at t =  0.850506330E-02  nsteps =     1
+ Done integrating to time   8.505063296078101E-003
+ 
+============================== Timing Data ==============================
+ 
+Integration Time (stepgrid + BC + overhead)
+Level           Wall Time (seconds)    CPU Time (seconds)   Total Cell Updates
+ clock_rate        10000
+  1                     0.017                  0.017            0.189E+04
+total                   0.017                  0.017            0.189E+04
+ 
+All levels:
+stepgrid                0.017                  0.017    
+BC/ghost cells          0.001                  0.001
+Regridding              0.000                  0.000  
+Output (valout)         0.000                  0.000  
+ 
+Total time:             0.207                  0.206  
+Using  1 thread(s)
+ 
+Note: The CPU times are summed over all threads.
+      Total time includes more than the subroutines listed above
+Note: timings are also recorded for each output step
+      in the file timing.csv.
+ 
+=========================================================================
+ 

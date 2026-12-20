@@ -3,7 +3,7 @@ c -------------------------------------------------------------
 c
       subroutine outtec(q,nvar,mptr,irr,mitot,mjtot,
      1                  lstgrd,dx,dy,xlow,ylow,time,
-     2                  ncount,numHoods,ibunit)
+     2                  ncount,numHoods,ibunit,iir,jjr)
 c
       use amr_module
       implicit double precision (a-h,o-z)
@@ -14,14 +14,16 @@ c
       integer ncount(mitot,mjtot), numHoods(mitot,mjtot) 
       integer mioff(mitot,mjtot), mjoff(mitot,mjtot) 
       integer irr(mitot,mjtot) 
+      integer iir(mitot,mjtot),jjr(mitot,mjtot) 
       dimension qx(nvar,mitot,mjtot),qy(nvar,mitot,mjtot)
+      dimension qxx(nvar,mitot,mjtot),qyy(nvar,mitot,mjtot)
+      dimension qxy(nvar,mitot,mjtot)
       dimension valprim(4), errprim(4)
-      dimension exactsoln(1)
-      common /userdt/ cflcart,gamma,gamma1,xprob,yprob,alpha,Re,iprob,
-     .                ismp,gradThreshold,pwconst
+      dimension state(nvar)    
+      include "cuserdt.i"
       common /order2/ ssw, quad, nolimiter
       logical  quad, nolimiter
-      logical pwconst, ghostOut
+      logical lowOrder
       logical isAllSolid,checkIfAllSolid
       character ch
 c
@@ -42,19 +44,20 @@ c     tecplot doesnt like zeroes
 
  8    xlowb = xlow - nghost*dx
       ylowb = ylow - nghost*dy
+      lowOrder = (iregSlopes .ne. 3 .and. icutSlopes .le. 2)
 
-      call makeMergeNHood(irr,nghost,mitot,mjtot,lstgrd,dx,dy,
-     &                    xlowb,ylowb,mptr,mioff,mjoff)
+      ! call to set mioff, mjoff, just for output and debugging
+      call makeMergeGradHood(irr,nghost,mitot,mjtot,lstgrd,
+     &                  dx,dy,xlowb,ylowb,mptr,mioff,mjoff)
 
-      ! output primitive variables, not conserved
-      call vctoprm(q,qp,mitot,mjtot,nvar)
+      if (lowOrder) then
+         call vctoprm(q,qp,mitot,mjtot,nvar)
+      endif
 c
-       qx = 0.d0
-       qy = 0.d0
+       !qx = 0.d0
+       !qy = 0.d0
 
-c  if want to output ghost cells too change this flag
-       ghostOut = .false.
-       !ghostOut = .true.
+c  ghostOut an input param in setrun.py read in setprob.f
        if (ghostOut) then
           ist = 1
           iend = mitot
@@ -67,26 +70,32 @@ c  if want to output ghost cells too change this flag
           jend = mjtot-nghost
        endif
 
-      if (pwconst) go to 9 ! pwconst set in setrun.py, read in setprob.f
+c     if (pwconst) go to 9 ! pwconst set in setrun.py, read in setprob.f
+c  this version does both - use gradients to plot soln, and pwconst for error
 
-      if (ssw .ne. 0.d0) then
+      if (ssw .ne. 0.d0 .and. icutSlopes .gt. 0) then
         istage = 0 ! signifies called from outtec
-        call slopes(qp,qx,qy,mitot,mjtot,irr,lstgrd,nghost,dx,dy,
-     &               xlowb,ylowb,nvar,mptr,istage)
-        call qslopes(qp,qx,qy,mitot,mjtot,irr,lstgrd,nghost,dx,dy,
-     &                 xlowb,ylowb,mptr,nvar,istage)
+        call slopes(q,qp,qx,qy,qxx,qxy,qyy,mitot,mjtot,irr,lstgrd,
+     &              nghost,dx,dy,xlowb,ylowb,mptr,nvar,iir,jjr,
+     &              istage,lowOrder)
+        if (.not. lowOrder) then
+           ! use slopes of conserved vars based on cell avgs to get ptwise vals to convert
+           call cons2prim(q,qp,mitot,mjtot,nvar,qx,qy,qxx,qxy,qyy,
+     &                    irr,lstgrd,xlowb,ylowb,dx,dy)
+        endif
       endif
 
  9    continue
 
 c  count needed for unstructured tec format (so dont have to look up new format)
       nCellsinPlane = 0  
-       do 10 i = ist,iend
+       do 11 i = ist,iend
        do 10 j = jst,jend
          if (irr(i,j) .ne. -1) then
             nCellsinPlane = nCellsinPlane+1
          endif
  10   continue
+ 11   continue
 c
       write(14,103) 4*nCellsinPlane,nCellsinPlane
       write(13,1033) 4*nCellsinPlane,nCellsinPlane
@@ -99,21 +108,25 @@ c
 
 
 c     initialize for error computation
-      volDenErrorL1   = 0.d0
-      volExactDenL1   = 0.d0
-      volDenErrorMax  = 0.d0
-      exactVol        = 0.d0
-      bndryDenErrorL1 = 0.d0
-      bndryExactDenL1 = 0.d0
-      bndryCentExactDenL1 = 0.d0
-      bndryReconErrL1 = 0.d0
-      exactBndry      = 0.d0
-      aftDenErrorL1   = 0.d0
+      err_rhoL1         = 0.d0
+      denErrMax         = 0.d0
+      afterr_rhoL1      = 0.d0
+      volume_rhoL1      = 0.d0
+      bndry_rhoL1       = 0.d0
+      berr_rhoL1        = 0.d0
+      recon_berr_rhoL1  = 0.d0
+      recon_bndry_rhoL1 = 0.d0
+      exactRhoL1        = 0.d0
+      domainArea        = 0.d0
 
+c
+c   convert to prim. Straighten out hwere this is done, and only do for
+c   first and second order finite volume updates
+      call vctoprm(q,qp,mitot,mjtot,nvar)
 
 c  only output real rows and cols, no ghost cells 
 c
-      do 15 j = jst,jend
+      do 16 j = jst,jend
       do 15 i = ist, iend
          kirr = irr(i,j)
          if (kirr .eq. -1) go to 15
@@ -128,7 +141,7 @@ c        # test again for kirr -1 in case want to view in tecplot
             ycen = ycirr(kirr)
             ch = '+'
 c           reconstruct to midpt of solid bndry and output to special file for cylinder case
-            call dumpBndry(qp,qx,qy,irr,mitot,mjtot,i,j,
+            call dumpBndry(qp,qx,qy,qxx,qxy,qyy,mitot,mjtot,i,j,kirr,
      &                     nvar,ibunit,mptr) 
             bLength = getBlength(irr,kirr,mitot,mjtot)
          endif
@@ -156,16 +169,38 @@ c           reconstruct to midpt of solid bndry and output to special file for c
 c
 c  reconstruct to corners so can contour through disjoint dataset
 c
-         do ivar = 1, nvar
-            valprim(ivar) = qp(ivar,i,j)+(xc-xcen)*qx(ivar,i,j) +
-     .                                   (yc-ycen)*qy(ivar,i,j)
-         end do
+         if (lowOrder) then
+            do ivar = 1, nvar
+               valprim(ivar) = qp(ivar,i,j)+(xc-xcen)*qx(ivar,i,j) +
+     .                                      (yc-ycen)*qy(ivar,i,j)
+            end do
+         else
+            xd = xc-xcen
+            yd = yc-ycen
+c           valprim = qp(:,i,j)+xd*qx(:,i,j)+yd*qy(:,i,j)+
+c    &                xd**2*qxx(:,i,j) + xd*yd*qxy(:,i,j) +
+c    &                yd**2*qyy(:,i,j)
+            call evalU(valprim,xd,yd,qp,qx,qy,qxx,qxy,qyy,i,j,kirr,
+     &                 mitot,mjtot,nvar)
+            
+         endif
 
          write(14,102) xc,yc,(valprim(ivar),ivar=1,nvar),
      &                 xcen,ycen,ncount(i,j),numHoods(i,j),i,j,
      &                 kirr,volFrac,mptr,mioff(i,j),mjoff(i,j)
+
+
          ! this computes and  outputs cell centered error for 2nd order scheme
-         call ssvInit(xcen,ycen,rhot,ut,vt,pt) 
+            ! always called with cell centroid for pw const error
+            ! now does cell average
+            call getCellAvgState(nvar,xlowb,ylowb,dx,dy,state,
+     &                           lstgrd,kirr,i,j,time)
+         !call ssvInit(xcen,ycen,rhot,ut,vt,pt) 
+         rhot = state(1)
+         ut = state(2)/rhot
+         vt = state(3)/rhot
+         pt = (state(4) - 0.5d0*rhot*(ut*ut+vt*vt))*0.4d0
+
          errprim(1) = qp(1,i,j) - rhot
          errprim(2) = qp(2,i,j) - ut
          errprim(3) = qp(3,i,j) - vt
@@ -176,29 +211,58 @@ c
  102    format(8e25.15,5i8,1e10.2,3i5)
         end do
 
-c       add this point to error computation, get exact solution at bndry too
-        volDenErrorL1 = volDenErrorL1 + ar(kirr)*abs(errprim(1))
-        volExactDenL1 = volExactDenL1 + ar(kirr)*rhot
-        exactVol =  exactVol + ar(kirr)
-        volDenErrorMax = max(volDenErrorMax,abs(errprim(1)))
-
-        if (kirr .ne. lstgrd) then ! compute bndry error, 1st at  at centroids
-         bndryDenErrorL1 = bndryDenErrorL1 + bLength*abs(errprim(1))
-         bndryCentExactDenL1 = bndryCentExactDenL1 + bLength*abs(rhot)
-                                   ! now with reconstruction
+        denCent = qp(1,i,j)  ! redo without gradient for error calc
+        densityError = denCent - rhot
+        denErrMax = max(denErrMax, abs(densityError))
+        aftdensityError = (denCent - rhot)/rhot
+        volume_rhoL1 = volume_rhoL1 + ar(kirr)*rhot
+        domainArea = domainArea + ar(kirr)
+        err_rhoL1 = err_rhoL1 + ar(kirr)*abs(densityError)
+        afterr_rhoL1 = afterr_rhoL1+ar(kirr)*abs(aftDensityError)
+        exactRhoL1 = exactRhoL1 + ar(kirr)*rhot
+        if (kirr .ne. lstgrd) then ! compute bndry errors
+           ! first error at bndry cell centroids
+           berr_rhoL1 = berr_rhoL1 + bLength*abs(densityError)
+           bndry_rhoL1 = bndry_rhoL1 + bLength*abs(rhot)
+           ! next reconstruct to bndry
          call getBndryPt(xb,yb,irr(i,j))
          call ssvInit(xb,yb,recon_rhot,recon_ut,recon_vt,recon_pt)
-         bndryExactDenL1 = bndryExactDenL1 + bLength*abs(recon_rhot)
-         rhoBndry = qp(1,i,j)+(xb-xcen)*qx(1,i,j)+(yb-ycen)*qy(1,i,j)
-         bndryReconErrL1 = bndryReconErrL1 + 
-     .                     bLength*abs(rhoBndry-recon_rhot)
-         exactBndry = exactBndry + bLength
-
-                                   ! finally in weird aftosmis pointwise way
-         aftDenErrorL1 = aftDenErrorL1 + ar(kirr)*(errprim(1)/rhot)
+           rhoBndry = denCent + (xb-xcen)*qx(1,i,j) +
+     &                              (yb-ycen)*qy(1,i,j)
+           denError = rhoBndry - recon_rhot
+           recon_berr_rhoL1 = recon_berr_rhoL1 +
+     .                        bLength*abs(denError)
+           recon_bndry_rhoL1 = recon_bndry_rhoL1 +
+     .                         bLength*abs(recon_rhot)
         endif
 
  15    continue
+ 16    continue
+
+       write(*,*)
+       write(*,100) err_rhoL1,afterr_rhoL1
+       write(*,108) denErrMax
+       write(outunit,100) err_rhoL1,afterr_rhoL1
+       write(outunit,108) denErrMax
+       write(*,101) berr_rhoL1, berr_rhoL1/bndry_rhoL1
+       write(outunit,101)berr_rhoL1, berr_rhoL1/bndry_rhoL1
+       write(*,105)recon_berr_rhoL1,recon_berr_rhoL1/recon_bndry_rhoL1
+       write(outunit,105)recon_berr_rhoL1,
+     &                   recon_berr_rhoL1/recon_bndry_rhoL1
+       write(*,106) exactRhoL1
+       write(outunit,106) exactRhoL1
+       write(*,107) domainArea
+       write(outunit,107) domainArea
+ 100   format("L1 error    in density ",e15.7,
+     &        " aft ptwise vol error ",e15.7)
+ 108   format("max error   in density ",e15.7)
+ 101   format("bndry error in density ",e15.7,
+     &        " ptwise bndry err ",e15.7)
+ 105   format("reconstructed bndry err",e15.7,
+     &        " reconstructed ptwise bndry err ",e15.7)
+ 106   format("L1 norm of exact density = ",e15.7)
+ 107   format("Domain area  = ",e15.7)
+
 c
 c write mesh
 c
@@ -209,31 +273,6 @@ c
  104      format(4i10)
           ico = ico + 4
        end do
-
-c output errors
-      write(outunit,600) volDenErrorL1,volExactDenL1,
-     .  volDenErrorL1/volExactDenL1,exactVol,volDenErrorMax
- 600  format("L1 density volume error ", e15.7,/,
-     .       "L1 density exact soln   ", e15.7,/,
-     .       "L1 Relative density error",e15.7,/,
-     .       "Computed volume          ",e15.7,/,
-     .       "Max density error        ",e15.7,//)
-      write(outunit,601) bndryDenErrorL1, bndryCentExactDenL1,
-     .                   bndryDenErrorL1/bndryCentExactDenL1
- 601  format("L1 Bndry Density Error   ",e15.7,/,
-     .       "L1 Bndry exact soln      ",e15.7,/,
-     .       "L1 relative density error",e15.7,//)
-      write(outunit,602) bndryReconErrL1, bndryExactDenL1,
-     .                   bndryReconErrL1/bndryExactDenL1
- 602  format("L1 Recon2Bndry   Error   ",e15.7,/,
-     .       "L1 Bndry exact soln      ",e15.7,/,
-     .       "L1 reconstructed relative  error",e15.7,//)
-
-      write(outunit,603) exactBndry
- 603  format("Length of Bndry segments ", e15.7,//)
-
-      write(outunit,604) aftDenErrorL1
- 604  format("Aftosmis relative error  ",e15.7)
 
       return
       end

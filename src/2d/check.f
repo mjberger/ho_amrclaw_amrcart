@@ -85,7 +85,7 @@ c
       write(chkunit) poly,ar,points,wt,xcirr,ycirr,
      1               volMerge,xcentMerge,ycentMerge,qmshifts,
      2               dcubicshifts
-      write(chkunit) iidx,jidx,ixg,iyg,nxtirr,svi,svj,ncount
+      write(chkunit) iidx,jidx,ixg,iyg,nxtirr
       write(chkunit) xloops,yloops,nloops,lhead,nplot
 c
       close(chkunit)

@@ -9,7 +9,7 @@ c
      .                ismp,gradThreshold,pwconst
       common /order2/ ssw, quad, nolimiter
       logical         flag,pwconst,quad,nolimiter
-      character*23  filename 
+      character*23  filename,filename2 
       character*11   filebndry
 c
 c dumptec = make tecplot file for finest level soln values over entire domain
@@ -23,10 +23,10 @@ c
       open(13,file=filename,status='unknown',form='formatted')
       write(13,100) 
 
-      filename = 'disjointCutPlanesxx.dat'
-      filename(18:18) = '0'
-      filename(19:19) = char(ichar('0')+nplot)
-      open(14,file=filename,status='unknown',form='formatted')
+      filename2 = 'disjointCutPlanesxx.dat'
+      filename2(18:18) = '0'
+      filename2(19:19) = char(ichar('0')+nplot)
+      open(14,file=filename2,status='unknown',form='formatted')
       write(14,100) 
  100  format('TITLE = "Extracted cutting Planes through mesh"' )
 
@@ -70,12 +70,14 @@ c     fill ghost cells if need them for output or to compute gradients
               locirr = node(permstore,mptr)
               locncount = locirr + mitot*mjtot
               locnumHoods = locncount + mitot*mjtot
+              locreconx = locnumHoods + mitot*mjtot
+              locrecony = locreconx + mitot*mjtot
 
               call outtec(alloc(locnew),nvar,mptr,
      1                    alloc(locirr),mitot,mjtot,
      2                    lstgrd,hx,hy,xlow,ylow,time,
      3                    alloc(locncount),alloc(locnumHoods),
-     4                    ibunit)
+     4                    ibunit,alloc(locreconx),alloc(locrecony))
 c
               mptr = node(levelptr,mptr)
           go to 20
@@ -85,6 +87,7 @@ c
       close(14)
       close(24)
       write(*,*)"done writing ",filename," at time",time
+      write(*,*)"done writing ",filename2," at time",time
 c
  99   return
       end
