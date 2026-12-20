@@ -28,7 +28,11 @@ c
        !rho = y**3 + 0.5d0
 
        !rho = sin(x) + cos(y)
-       rho = y**2  + 3.d0*x*y + 0.5*x + 1.d0
+       ! quadratic density: scheme reproduces it to roundoff (exactness test)
+       !rho = y**2  + 3.d0*x*y + 0.5*x + 1.d0
+       ! smooth non-polynomial density: use for convergence-rate tests
+       pi = 3.14159265358979d0
+       rho = sin(2.d0*pi*x)*cos(2.d0*pi*y) + 2.d0
 
        state(1) = rho
        state(2) = rho*u

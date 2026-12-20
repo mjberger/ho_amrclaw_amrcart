@@ -26,11 +26,13 @@ OVERWRITE ?= True                   # False ==> make a copy of OUTDIR first
 
 # Compiler flags can be specified here or set as an environment variable
 #FC = ifort
-FC = gfortran-8
-#FC = ifort
-#FFLAGS ?= -O -C -CB -CU -fpe0 -ftrapuv 
+#FC = gfortran-8
+FC = gfortran
+#FFLAGS ?= -O -C -CB -CU -fpe0 -ftrapuv
 #FFLAGS ?= -O2 -C -CB -CU -fpe0 -ftrapuv -qopenmp  -mcmodel=large
-FFLAGS ?= -g -fbounds-check -gno-strict-dwarf  -ffpe-trap=invalid,overflow,zero 
+# -fallow-argument-mismatch is needed by gfortran >= 10 for the old-style
+# alloc(loc) array arguments used throughout amrclaw
+FFLAGS ?= -g -fbounds-check -gno-strict-dwarf  -ffpe-trap=invalid,overflow,zero -fallow-argument-mismatch
 
 # ---------------------------------
 # package sources for this program:
@@ -63,11 +65,12 @@ SOURCES = \
   fbody.f \
   bc2amr.f90 \
   channelInit.f \
+  $(AMRLIB)/getCellAvgState.f \
+  $(AMRLIB)/vrmc_llf.f \
+  $(AMRLIB)/vrm_llf.f \
+  $(AMRLIB)/mymethod.f \
   $(AMRLIB)/fixed_vector_lim_allineq.f \
   $(AMRLIB)/fixed2_Simplex_allineq.f \
-  $(AMRLIB)/vrmc_llf.f \
-  $(AMRLIB)/mymethod.f \
-  $(AMRLIB)/SRD_cellMerge.f \
   outtec.f \
   dumptec.f \
 

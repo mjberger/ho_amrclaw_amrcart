@@ -3,7 +3,7 @@ c -------------------------------------------------------------
 c
       subroutine outtec(q,nvar,mptr,irr,mitot,mjtot,
      1                  lstgrd,dx,dy,xlow,ylow,time,
-     2                  numHoods,ibunit,iir,jjr,
+     2                  ncount,numHoods,ibunit,iir,jjr,
      3                  volDenErrorL1,volExactDenL1,exactVol,
      4                  volDenErrorMax,bndryDenErrorL1,bndryDenExactL1,
      5                  bndryDenErrorMax,imax,jmax,mptrmax)
@@ -16,6 +16,7 @@ c
       ! use temporary array for qp to avoid converting back
       dimension qp(nvar,mitot,mjtot)  
       integer numHoods(mitot,mjtot), irr(mitot,mjtot) 
+      integer ncount(mitot,mjtot)
       integer iir(mitot,mjtot), jjr(mitot,mjtot) 
       dimension qx(nvar,mitot,mjtot),qy(nvar,mitot,mjtot)
       dimension qxx(nvar,mitot,mjtot),qyy(nvar,mitot,mjtot)
@@ -53,8 +54,7 @@ c     tecplot doesnt like zeroes
       ylowb = ylow - nghost*dy
 
       ! output primitive variables, not conserved  LATER
-      !call vctoprm(q,qp,mitot,mjtot,nvar)
-      qp = q
+      call vctoprm(q,qp,mitot,mjtot,nvar)
 c
        qx = 0.d0
        qy = 0.d0
@@ -62,7 +62,7 @@ c
        qxy = 0.d0
        qyy = 0.d0
 
-c  if want to output ghost cells too change this flag
+c  ghostOut an input param in setrun.py read in setprob.f
        if (ghostOut) then
           ist = 1
           iend = mitot
@@ -78,9 +78,9 @@ c  if want to output ghost cells too change this flag
 c    pwconst set in setrun.py. For debugging sometimes need slopes off
       if (pwconst) go to 9 
 
-      if (ssw .ne. 0.d0) then
-        istage = 1
-        call qslopes(qp,qx,qy,qxx,qxy,qyy,mitot,mjtot,irr,lstgrd,
+      if (ssw .ne. 0.d0 .and. icutSlopes .gt. 0) then
+        istage = 0
+        call slopes(q,qp,qx,qy,qxx,qxy,qyy,mitot,mjtot,irr,lstgrd,
      &               nghost,dx,dy,xlowb,ylowb,mptr,nvar,iir,jjr,istage)
       endif
 
@@ -125,8 +125,8 @@ c        # test again for kirr -1 in case want to view in tecplot
             ycen = ycirr(kirr)
             ch = '+'
 c           reconstruct to midpt of solid bndry and output to special file for cylinder case
-            call dumpBndry(qp,qx,qy,qxx,qxy,qyy,irr,mitot,mjtot,i,j,
-     &                     nvar,ibunit,mptr) 
+            call dumpBndry(qp,qx,qy,qxx,qxy,qyy,mitot,mjtot,i,j,kirr,
+     &                     nvar,ibunit,mptr)
             bLength = getBlength(irr,kirr,mitot,mjtot)
          endif
 
@@ -165,7 +165,7 @@ c
      &                 kirr,volFrac,mptr
          else
          write(14,102) xc,yc,(valprim(ivar),ivar=1,nvar),
-     &                 xcen,ycen,ncount(kirr),numHoods(i,j),
+     &                 xcen,ycen,ncount(i,j),numHoods(i,j),
      &                 iir(i,j),jjr(i,j),i,j,
      &                 kirr,volFrac,mptr
          endif
@@ -184,7 +184,7 @@ c
      &                  kirr,0.d0,mptr
          else
          write(13,102) xc,yc,(errprim(ivar),ivar=1,nvar),
-     &                  xcen,ycen,ncount(kirr),numHoods(i,j),
+     &                  xcen,ycen,ncount(i,j),numHoods(i,j),
      &                  iir(i,j),jjr(i,j),i,j,
      &                  kirr,volFrac,mptr
         endif

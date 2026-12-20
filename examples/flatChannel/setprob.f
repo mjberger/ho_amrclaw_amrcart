@@ -5,9 +5,9 @@
       character(len=25) fname
 c
       logical nolimiter, quad
-      common /RKmethod/ coeff(5), mstage
       common /order2/ ssw, quad, nolimiter
       include "cuserdt.i"
+      include "RKmethod.i"
 c
       iunit = 7
       fname = 'setprob.data'
@@ -22,10 +22,17 @@ c     # comment lines starting with #:
       if (mstage .eq. 1) then
          coeff(1) = 1.d0
       else if (mstage .eq. 2) then
-         coeff(1) = 0.5d0
+         coeff(1) = 1.0d0
          coeff(2) = 1.0d0
+         timeFrac(1) = 0.d0
+         timeFrac(2) = 1.d0
+         timeFrac(3) = 1.d0
       else if (mstage .eq. 3) then
          coeff(1:3) = 1.0d0
+         timeFrac(1) = 0.0d0
+         timeFrac(2) = 1.0d0
+         timeFrac(3) = 0.5d0
+         timeFrac(4) = 1.0d0
       endif
 
 
@@ -77,24 +84,41 @@ c     # comment lines starting with #:
       !write(*,*)" 2 terms = 1st order gradient, 5 = 2nd order"
       !write(outunit,*)" 2 terms = 1st order gradient, 5 = 2nd order"
 
-      read(7,*) igradChoice
-      write(*,*)" Use ",igradChoice," choice for gradient"
+      read(7,*) icutSlopes
+      write(*,*)" Use ",icutSlopes," choice for cut cell gradient"
       write(*,*)" 0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad."
-      write(outunit,*)" Use ",igradChoice," choice for gradient"
+      write(outunit,*)" Use ",icutSlopes," choice for gradient"
       write(outunit,*)" 0 = none, 1=1st order, 2=ptwise quad., ",
-     &                " 3 = cell avg.quad."
-      if (igradChoice .eq. 0) then
+     &             " 3 = cell avg.quad.,4 = my orig, 5 = my new ho quad"
+      if (icutSlopes .eq. 0) then
          if (ssw .ne. 0) then
             write(*,*)" ssw = ",ssw," resetting to 0 to match ",
-     &                " igradChoice =  ", igradChoice
+     &                " icutSlopes =  ", icutSlopes
             ssw = 0.d0
             nolimiter = .true. ! might as well since no gradients
          endif
       endif
 
+      read(7,*) iregSlopes
+      write(*,*)" Use ",iregSlopes," choice for regular cell gradient"
+      write(*,*)" 1=AG , 2=my orig, 3=my new ho quad "
+      write(outunit,*)" Use ",iregSlopes,
+     &                  " choice for regular cell gradient"
+      write(outunit,*)" 1=AG, 2=my orig, 3=my new ho quad"
+
       read(7,*) areaFrac
       write(*,*)"merging cell volume fraction = ", areaFrac
       write(outunit,*)"merging cell volume fraction = ", areaFrac
+
+      read(7,*) ghostOut
+      write(*,*)"Plotting incude ghost cells with ghostOut  = ",ghostOut
+      write(outunit,*)"Plotting incude ghost cells with ghostOut  = ",
+     &                 ghostOut
+
+      read(7,*) preMerge
+      write(*,*)" Setting preMerge = ",preMerge
+      write(outunit,*)" Setting preMerge = ",preMerge
+
 
       iprob = 19
       write(*,*)"Setprob is setting iprob = ",iprob

@@ -53,9 +53,11 @@ def setrun(claw_pkg='amrclaw'):
     probdata.add_param('ghost_ccg',  False,  ' use ghost cells in cutcell/tile gradients')
     probdata.add_param('limitTile',  0, ' 1 = BJ, 2 = LP')
     probdata.add_param('lpChoice',   2, ' 1 = restrictive, 2 = relaxed, if LP limiter use')
-    probdata.add_param('igradChoice', 3, ' 0=none, 1=1storder, 2=ptwise quad,3=cellavg quad, 4=iirQuad')
+    probdata.add_param('icutSlopes', 5, ' 0=none, 1=1storder, 2=ptwise quad,3=cellavg quad, 4=iirQuad,5=HO_cell avg quad')
+    probdata.add_param('iregSlopes', 3, ' 1=AG, 2=my orig quad, 3=my new ho quad')
     probdata.add_param('areaFrac', 0.5, ' merge until volume = areaFrac*dx*dx')
-    probdata.add_param('ghostOut', False,  ' output ghost cells for plotting ')
+    probdata.add_param('ghostOut', True,  ' output ghost cells for plotting ')
+    probdata.add_param('preMerge', False,  ' apply SRD to initial conditions')
 
 
     #------------------------------------------------------------------
@@ -91,12 +93,14 @@ def setrun(claw_pkg='amrclaw'):
     clawdata.num_cells[1] = 44      # my
     #clawdata.num_cells[0] = 86      # mx
     #clawdata.num_cells[1] = 88      # my
-    #clawdata.num_cells[0] = 4*172     # mx
-    #clawdata.num_cells[1] = 4*176     # my
-    #clawdata.num_cells[0] = 3*129     # mx
-    #clawdata.num_cells[1] = 3*132     # my
+    #clawdata.num_cells[0] = 172     # mx
+    #clawdata.num_cells[1] = 176     # my
     #clawdata.num_cells[0] = 688     # mx
     #clawdata.num_cells[1] = 704     # my
+    #clawdata.num_cells[0] = 2*688     # mx
+    #clawdata.num_cells[1] = 2*704     # my
+    #clawdata.num_cells[0] = 2*172     # mx
+    #clawdata.num_cells[1] = 2*176     # my
 
 
     # ---------------
@@ -137,15 +141,17 @@ def setrun(claw_pkg='amrclaw'):
     # Specify at what times the results should be written to fort.q files.
     # Note that the time integration stops after the final output time.
 
-    clawdata.output_style = 3
+    # 1 = run to tfinal (convergence test: sine density advected to t=0.5)
+    # 3 = a fixed number of steps (quick check: one step)
+    clawdata.output_style = 1
 
     if clawdata.output_style==1:
         # Output ntimes frames at equally spaced times up to tfinal:
         # Can specify num_output_times = 0 for no output
         clawdata.num_output_times = 1
         clawdata.tfinal = .50
-        clawdata.output_t0 = True  # output at initial (or restart) time?
-        #clawdata.output_t0 = False  # output at initial (or restart) time?
+        #clawdata.output_t0 = True  # output at initial (or restart) time?
+        clawdata.output_t0 = False  # output at initial (or restart) time?
 
     elif clawdata.output_style == 2:
         # Specify a list or numpy array of output times:
@@ -156,8 +162,8 @@ def setrun(claw_pkg='amrclaw'):
         # Output every step_interval timesteps over total_steps timesteps:
         clawdata.output_step_interval = 1
         clawdata.total_steps = 1
-        clawdata.output_t0 = True  # output at initial (or restart) time?
-        #clawdata.output_t0 = False  # output at initial (or restart) time?
+        #clawdata.output_t0 = True  # output at initial (or restart) time?
+        clawdata.output_t0 = False  # output at initial (or restart) time?
 
 
     clawdata.output_format = 'ascii'       # 'ascii', 'binary', 'netcdf'
@@ -250,7 +256,11 @@ def setrun(claw_pkg='amrclaw'):
 
     # Number of ghost cells (usually 2)
     #clawdata.num_ghost = 8  # needed for 2 stage RK + delta distrib
-    clawdata.num_ghost = 11  # needed for 2 stage RK + delta distrib
+    # 11 were needed when physical BCs were set at RK stage 1 only and the
+    # ghost cells evolved with the scheme; bound.f90 now sets stage-consistent
+    # ghost data at every stage, so 4 (the 5-wide stencil) suffice.
+    #clawdata.num_ghost = 11  # needed for 2 stage RK + delta distrib
+    clawdata.num_ghost = 4
     #clawdata.num_ghost = 6  # needed for 2 stage RK + delta distrib
     #clawdata.num_ghost =  3  # needed for 2 stage RK + delta distrib
 
@@ -283,7 +293,7 @@ def setrun(claw_pkg='amrclaw'):
     # Specify when checkpoint files should be created that can be
     # used to restart a computation.
 
-    clawdata.checkpt_style = 1
+    clawdata.checkpt_style = -3
 
     if clawdata.checkpt_style == 0:
         # Do not checkpoint at all
@@ -300,7 +310,7 @@ def setrun(claw_pkg='amrclaw'):
     elif clawdata.checkpt_style == 3:
         # Checkpoint every checkpt_interval timesteps (on Level 1)
         # and at the final time.
-        clawdata.checkpt_interval = 1
+        clawdata.checkpt_interval = 100
 
     # ---------------
     # AMR parameters:

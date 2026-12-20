@@ -1,33 +1,128 @@
-Run started at 2020-09-16-16:12EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-16-16:32EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-16-16:34EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-16-16:37EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-21-14:22EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-21-14:25EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-22-15:56EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-22-16:07EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-22-17:40EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/channel
-Run started at 2020-09-23-17:01EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/flatChannel
-Run started at 2020-09-23-17:02EDT
-from RUNDIR =
-   /Users/berger/ho_amrclaw-amrcart/examples/flatChannel
+Reading data file: claw.data
+         first 5 lines are comments and will be skipped
+Reading data file: amr.data
+         first 5 lines are comments and will be skipped
+  
+ Running amrclaw ...  
+  
+Reading data file: setprob.data             
+         first 5 lines are comments and will be skipped
+ will use evolution scheme with            3  stages
+ Using stabilization ismp =            0
+ Plotting output with pwconst =  T
+ Using grid patches of size  max1d =          740
+ This geometry has            2  loops
+ Use of ghost cells in gradients =  F
+ Tile limiter: 1 (BJ), 2 (LP) =            0
+ lpChoice (if used): 1 (standard), 2 (relaxed) =            2
+  Use            5  choice for cut cell gradient
+  0=none, 1=1st order, 2=ptwise quad.,3=cell avg.quad.
+  Use            3  choice for regular cell gradient
+  1=AG , 2=my orig, 3=my new ho quad 
+ merging cell volume fraction =   0.50000000000000000     
+ Plotting incude ghost cells with ghostOut  =  F
+  Setting preMerge =  F
+ Setprob is setting iprob =           19
+Reading data file: regions.data
+         first 5 lines are comments and will be skipped
+Reading data file: gauges.data
+         first 5 lines are comments and will be skipped
+Reading data file: adjoint.data
+         first 5 lines are comments and will be skipped
+ rnode allocated...
+ node allocated...
+ listOfGrids allocated...
+ Storage allocated...
+ bndList allocated...
+ exactCircle  F
+there are    1 grids with     1892 cells at level   1
+  max threads set to            1
+  
+ Done reading data, starting computation ...  
+  
+ Total mass at initial time:    1.3762761931569003     
+ AMRCLAW: level  1  dt =  0.1043E-01  final t =  0.104261E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.208451E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.312692E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.416887E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.521109E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.625312E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.729521E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.833735E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.937934E-01
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.104216E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.114636E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.125060E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.135480E+00
+ AMRCLAW: level  1  dt =  0.1043E-01  final t =  0.145905E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.156324E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.166747E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.177167E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.187589E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.198009E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.208430E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.218852E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.229272E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.239695E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.250114E+00
+ AMRCLAW: level  1  dt =  0.1043E-01  final t =  0.260540E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.270960E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.281384E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.291803E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.302226E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.312646E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.323067E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.333488E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.343908E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.354331E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.364751E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.375175E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.385595E+00
+ AMRCLAW: level  1  dt =  0.1043E-01  final t =  0.396020E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.406439E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.416863E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.427283E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.437705E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.448125E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.458546E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.468968E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.479388E+00
+ AMRCLAW: level  1  dt =  0.1042E-01  final t =  0.489811E+00
+ AMRCLAW: level  1  dt =  0.1019E-01  final t =  0.500000E+00
+ done writing disjointCutPlanes00.dat at time  0.50000000000000000     
+L1 density volume error   0.1083451E-03
+L1 density exact soln     0.1377087E+01
+L1 Relative density error  0.7867698E-04
+Computed volume            0.6883409E+00
+
+
+L1 bndry density error   0.2961875E-02
+L1 bndry density exact   0.3906185E+01
+Max bndry density error  0.3760428E-02 at    37    9 on grid     1
+Creating checkpoint file at t =  0.500000000E+00  nsteps =    48
+ Done integrating to time   0.50000000000000000     
+
+============================== Timing Data ==============================
+
+Integration Time (stepgrid + BC + overhead)
+Level           Wall Time (seconds)    CPU Time (seconds)   Total Cell Updates
+ clock_rate         1000
+  1                     0.803                  0.804            0.272E+06
+total                   0.803                  0.804            0.272E+06
+
+All levels:
+stepgrid                0.266                  0.265    
+BC/ghost cells          0.013                  0.007
+Regridding              0.000                  0.000  
+Output (valout)         0.000                  0.000  
+
+Total time:             0.837                  0.837  
+Using  1 thread(s)
+
+Note: The CPU times are summed over all threads.
+      Total time includes more than the subroutines listed above
+Note: timings are also recorded for each output step
+      in the file timing.csv.
+
+=========================================================================
+

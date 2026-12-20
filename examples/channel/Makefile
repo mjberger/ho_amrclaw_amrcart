@@ -25,17 +25,21 @@ OVERWRITE ?= True                   # False ==> make a copy of OUTDIR first
 # Environment variable FC should be set to fortran compiler, e.g. gfortran
 
 # Compiler flags can be specified here or set as an environment variable
-FC = gfortran-8
 #FC = ifort
-#FFLAGS ?= -O -C -CB -CU -fpe0 -ftrapuv 
+#FC = gfortran-8
+FC = gfortran
+#FFLAGS ?= -O -C -CB -CU -fpe0 -ftrapuv
 #FFLAGS ?= -O2 -C -CB -CU -fpe0 -ftrapuv -qopenmp  -mcmodel=large
-FFLAGS ?= -g -fbounds-check -gno-strict-dwarf  -ffpe-trap=invalid,overflow,zero 
+# -fallow-argument-mismatch is needed by gfortran >= 10 for the old-style
+# alloc(loc) array arguments used throughout amrclaw
+FFLAGS ?= -g -fbounds-check -gno-strict-dwarf  -ffpe-trap=invalid,overflow,zero -fallow-argument-mismatch
 
 # ---------------------------------
 # package sources for this program:
 # ---------------------------------
 
 #AMRLIB = $(CLAW)/amrclaw/src/2d
+#AMRLIB = /Users/berger/ho_amrclaw-amrcart/src/2d
 AMRLIB = /Users/berger/ho_amrclaw_amrcart/src/2d
 include $(AMRLIB)/Makefile.amr_2d
 
@@ -61,16 +65,15 @@ SOURCES = \
   fbody.f \
   bc2amr.f90 \
   channelInit.f \
+  $(AMRLIB)/getCellAvgState.f \
   $(AMRLIB)/vrmc_llf.f \
+  $(AMRLIB)/vrm_llf.f \
   $(AMRLIB)/mymethod.f \
-  $(AMRLIB)/SRD_cellMerge.f \
   $(AMRLIB)/fixed_vector_lim_allineq.f \
   $(AMRLIB)/fixed2_Simplex_allineq.f \
   outtec.f \
   dumptec.f \
 
-#  $(AMRLIB)/SRD_normalWithGhostQuadratic.f \
-#  $(AMRLIB)/SRD_quadratic.f \
 #  $(AMRLIB)/lp_qslopesWithGhostAvgQuadratic.f \
 #  $(AMRLIB)/lp_qslopesPtQuad2.f \
 #  $(AMRLIB)/SRD_normal2.f \

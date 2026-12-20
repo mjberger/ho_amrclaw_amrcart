@@ -132,7 +132,7 @@ c          ##  JUST NEED PRESSURE AT BNDRY
 c     
            call evalU(Uout,xdif,ydif,q,qx,qy,qxx,qxy,qyy,ix0,iy0,k,
      &                mitot,mjtot,nvar)
-           Uoutvel = Uout(2)**2 + Uout(3)**3
+           Uoutvel = Uout(2)**2 + Uout(3)**2
            pr = .4d0*(Uout(4)-0.5d0*Uoutvel/Uout(1))
 
            !firreg(1,k) = firreg(1,k) + 0.5d0*(  0.d0          )

@@ -38,23 +38,29 @@ def setrun(claw_pkg='amrclaw'):
     #------------------------------------------------------------------
 
     probdata = rundata.new_UserData(name='probdata',fname='setprob.data')
-    probdata.add_param('mstage ',1, 'RK method order (coeffs set in setprob)')
+    probdata.add_param('mstage ',3, 'RK method order (coeffs set in setprob)')
     probdata.add_param('ismp',    0,  ' stabilization method')
-    ## 0 = none
     ## 1 = SRD
+    ## 2 = DRD
     #probdata.add_param('pwconst', True,  ' no slopes in plotting ')
-    probdata.add_param('pwconst', False,  ' no slopes in plotting ')
-    probdata.add_param('max1d', 120,' max size each dir for grid patches')
+    probdata.add_param('pwconst', True,  ' no slopes in plotting ')
+    probdata.add_param('max1d', 740,' max size each dir for grid patches')
     probdata.add_param('nloops',     2,  '# closed loops or segments')
-    probdata.add_param('xloop1',    0.,  ' starting pt x')
-    probdata.add_param('yloop1',    .11, ' starting pt y')
-    probdata.add_param('xloop2',    .999999,  ' starting pt x')
-    probdata.add_param('yloop2',    .81,  ' starting pt y')
+    # points on each wall of the flat channel; must match fbody.f
+    # (walls at 4.5/44 and 35.5/44: middle of a cell on the 43x44 grid,
+    #  so cut fractions are 1/2 on every odd refinement 1,3,5,7,9)
+    probdata.add_param('xloop1',    0.5,  ' starting pt x')
+    probdata.add_param('yloop1',    4.5/44., ' starting pt y')
+    probdata.add_param('xloop2',    0.5,  ' starting pt x')
+    probdata.add_param('yloop2',    35.5/44.,  ' starting pt y')
     probdata.add_param('ghost_ccg',  False,  ' use ghost cells in cutcell/tile gradients')
     probdata.add_param('limitTile',  0, ' 1 = BJ, 2 = LP')
     probdata.add_param('lpChoice',   2, ' 1 = restrictive, 2 = relaxed, if LP limiter use')
-    probdata.add_param('igradChoice', 3, ' 0=none, 1=1storder, 2=ptwise quad,3=cellavg quad')
+    probdata.add_param('icutSlopes', 5, ' 0=none, 1=1storder, 2=ptwise quad,3=cellavg quad, 4=iirQuad,5=HO_cell avg quad')
+    probdata.add_param('iregSlopes', 3, ' 1=AG, 2=my orig quad, 3=my new ho quad')
     probdata.add_param('areaFrac', 0.5, ' merge until volume = areaFrac*dx*dx')
+    probdata.add_param('ghostOut', False,  ' output ghost cells for plotting ')
+    probdata.add_param('preMerge', False,  ' apply SRD to initial conditions')
 
 
     #------------------------------------------------------------------
@@ -129,14 +135,16 @@ def setrun(claw_pkg='amrclaw'):
     # Specify at what times the results should be written to fort.q files.
     # Note that the time integration stops after the final output time.
 
-    clawdata.output_style = 3
+    # 1 = run to tfinal (convergence test: sine density advected to t=0.5)
+    # 3 = a fixed number of steps (quick check: one step)
+    clawdata.output_style = 1
 
     if clawdata.output_style==1:
         # Output ntimes frames at equally spaced times up to tfinal:
         # Can specify num_output_times = 0 for no output
-        clawdata.num_output_times = 16
-        clawdata.tfinal = 4.0
-        clawdata.output_t0 = True  # output at initial (or restart) time?
+        clawdata.num_output_times = 1
+        clawdata.tfinal = 0.5
+        clawdata.output_t0 = False  # output at initial (or restart) time?
 
     elif clawdata.output_style == 2:
         # Specify a list or numpy array of output times:
@@ -147,8 +155,8 @@ def setrun(claw_pkg='amrclaw'):
         # Output every step_interval timesteps over total_steps timesteps:
         clawdata.output_step_interval = 1
         clawdata.total_steps = 1
-        clawdata.output_t0 = True  # output at initial (or restart) time?
-        #clawdata.output_t0 = False  # output at initial (or restart) time?
+        #clawdata.output_t0 = True  # output at initial (or restart) time?
+        clawdata.output_t0 = False  # output at initial (or restart) time?
 
 
     clawdata.output_format = 'ascii'       # 'ascii', 'binary', 'netcdf'
@@ -179,8 +187,7 @@ def setrun(claw_pkg='amrclaw'):
 
     # Initial time step for variable dt.
     # (If dt_variable==0 then dt=dt_initial for all steps)
-    #clawdata.dt_initial = 2.000000e-02
-    clawdata.dt_initial = .022720930233
+    clawdata.dt_initial = 2.000000e-02
 
     # Max time step to be allowed if variable dt used:
     clawdata.dt_max = 1.000000e+99
@@ -240,7 +247,7 @@ def setrun(claw_pkg='amrclaw'):
     # --------------------
 
     # Number of ghost cells (usually 2)
-    clawdata.num_ghost = 6  # needed for 2 stage RK + delta distrib
+    clawdata.num_ghost = 4  # needed for 2 stage RK + delta distrib
 
     # Choice of BCs at xlower and xupper:
     #   0 or 'user'     => user specified (must modify bcNamr.f to use this option)

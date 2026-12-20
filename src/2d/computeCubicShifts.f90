@@ -27,7 +27,7 @@
        shiftyyy = 0.d0
 
        x0 = xcirr(kirr)
-       y0 = xcirr(kirr)
+       y0 = ycirr(kirr)
        arr = ar(kirr)
 
        ivert = 1

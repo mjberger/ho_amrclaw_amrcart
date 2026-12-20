@@ -89,14 +89,15 @@ c    &                    alloc(locirr),lstgrd)
 
               ! remember got 3 times size of irr to include other arrays
               locirr = node(permstore,mptr)
-              locnumHoods = locirr + mitot*mjtot
+              locncount = locirr + mitot*mjtot
+              locnumHoods = locncount + mitot*mjtot
               locreconx = locnumHoods + mitot*mjtot
               locrecony = locreconx + mitot*mjtot
 
               call outtec(alloc(locnew),nvar,mptr,
      1                    alloc(locirr),mitot,mjtot,
      2                    lstgrd,hx,hy,xlow,ylow,time,
-     3                    alloc(locnumHoods),
+     3                    alloc(locncount),alloc(locnumHoods),
      4                    ibunit,alloc(locreconx),alloc(locrecony),
      5                    volDenErrorL1,volExactDenL1,exactVol,
      6                    volDenErrorMax,bndryDenErrorL1,
@@ -115,6 +116,8 @@ c
       
 c
 c  output errors
+      write(*,600) volDenErrorL1,volExactDenL1,
+     .     volDenErrorL1/volExactDenL1,exactVol
       write(outunit,600) volDenErrorL1,volExactDenL1,
      .     volDenErrorL1/volExactDenL1,exactVol
       
@@ -123,6 +126,8 @@ c  output errors
      .       "L1 Relative density error",e15.7,/,
      .       "Computed volume          ",e15.7,//)
 
+      write(*,601) bndryDenErrorL1,bndryDenExactL1,
+     &                   bndryDenErrorMax,imax,jmax,mptrmax
       write(outunit,601) bndryDenErrorL1,bndryDenExactL1,
      &                   bndryDenErrorMax,imax,jmax,mptrmax
  601  format("L1 bndry density error ",e15.7,/,

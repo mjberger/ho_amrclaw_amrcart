@@ -68,6 +68,7 @@ subroutine bound(time,nvar,ng,valbig,mitot,mjtot,mptr,aux,naux,istage,irr,lstgrd
   integer :: ilo, ihi, jlo, jhi, level  ! rect(4)
   real(kind=8) :: xleft, xright, ybot, ytop, hx, hy, xl, xr, yb, yt, dt, stageTime
   real(kind=8) :: xloWithGhost,  xhiWithGhost,  yloWithGhost, yhiWithGhost
+  real(kind=8) :: tmp1(nvar,mitot,mjtot), tmp2(nvar,mitot,mjtot)
   logical      :: patchOnly
 
   include "RKmethod.i"
@@ -155,10 +156,46 @@ subroutine bound(time,nvar,ng,valbig,mitot,mjtot,mptr,aux,naux,istage,irr,lstgrd
   ! set all exterior (physical)  boundary conditions for this grid at once
   ! used to be done from filpatch, but now only for recursive calls with new patch
   ! where the info matches. more efficient to do whole grid at once, and avoid copying
+  !
+  ! Physical boundary conditions are reset at every RK stage.  The ghost
+  ! values must match what the RK *stage* holds, not the exact solution at
+  ! the stage time (Carpenter, Gottlieb, Abarbanel, Don 1995): for the SSP
+  ! 3-stage method with exact data g(t),
+  !     stage 1 input  q^n      = g(t)
+  !     stage 2 input  q^(1)    = g + dt g_t              ~ -2 g(t) + 4 g(t+dt/2) - g(t+dt)
+  !     stage 3 input  q^(2)    = g + dt/2 g_t + dt^2/4 g_tt ~ ( g(t) + g(t+dt) )/2
+  !     after the step q^{n+1}  = g(t+dt)
+  ! The combinations are exact when g is quadratic in t and O(dt^3) otherwise.
+  ! Using g(t+dt) at stage 2 and g(t+dt/2) at stage 3 instead leaves an
+  ! O(dt^2) mismatch at the inflow that destroys the third order there.
+  ! bc2amr only changes ghost cells and is linear in the data, so the
+  ! combinations are formed on whole-grid copies; interior values cancel back.
+  ! istage > mstage is the post-step refill (used before SRD).
   dt = possk(level)
-  if (istage .eq. 1) then
-     stageTime = time + timeFrac(istage) * dt
-     call bc2amr(valbig,aux,mitot,mjtot,nvar,naux,hx,hy,level,stageTime,    &
+  if (mstage .ge. 2 .and. istage .eq. 2) then
+     tmp1 = valbig
+     tmp2 = valbig
+     call bc2amr(tmp1,aux,mitot,mjtot,nvar,naux,hx,hy,level,time,            &
+                 xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
+     call bc2amr(tmp2,aux,mitot,mjtot,nvar,naux,hx,hy,level,time+0.5d0*dt,   &
+                 xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
+     call bc2amr(valbig,aux,mitot,mjtot,nvar,naux,hx,hy,level,time+dt,       &
+                 xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
+     valbig = -2.d0*tmp1 + 4.d0*tmp2 - valbig
+  else if (mstage .eq. 3 .and. istage .eq. 3) then
+     tmp1 = valbig
+     call bc2amr(tmp1,aux,mitot,mjtot,nvar,naux,hx,hy,level,time,            &
+                 xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
+     call bc2amr(valbig,aux,mitot,mjtot,nvar,naux,hx,hy,level,time+dt,       &
+                 xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
+     valbig = 0.5d0*(tmp1 + valbig)
+  else
+     if (istage .eq. 1) then
+        stageTime = time
+     else
+        stageTime = time + dt     ! post-step refill
+     endif
+     call bc2amr(valbig,aux,mitot,mjtot,nvar,naux,hx,hy,level,stageTime,     &
                  xloWithGhost,xhiWithGHost,yloWithGhost,yhiWithGhost,irr,lstgrd)
   endif
 

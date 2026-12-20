@@ -16,6 +16,7 @@ c setup merging neighborhoods for cut cells - how far in each direction
 c
        areaMin = areaFrac*hx*hy
        numHoods = 1  !initialization  - every cell is its own nhood, at least, maybe more
+       ncount = 0    ! cut cells larger than areaMin are never set below and must be 0
 
        do j = 1,mjtot
        do i = 1,mitot
